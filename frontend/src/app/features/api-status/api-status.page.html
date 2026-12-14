@@ -1,0 +1,229 @@
+<section class="api-status">
+  <header class="hero">
+    <p class="kicker"><span class="kicker-line"></span>API compartilhada v1</p>
+    <h2 class="title"><span class="top">Status da API.</span><span class="bottom">Dados reais dos lutadores.</span></h2>
+    <p class="lead">Visão real do que está salvo na API v1: saúde, qualidade e o cadastro de cada lutador importado.</p>
+    <div class="sync-bar" style="margin-top:1rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;">
+      <button type="button" class="btn-sync" [disabled]="syncing()" (click)="syncNow()"
+              style="background:#e10600;color:#fff;border:0;padding:.65rem 1.15rem;border-radius:8px;font-weight:700;cursor:pointer;">
+        {{ syncing() ? 'Atualizando API...' : 'Atualizar API (Novas Lutas)' }}
+      </button>
+      @if (syncMessage()) { <span style="font-size:.9rem;color:#d4d4d8;">{{ syncMessage() }}</span> }
+    </div>
+  </header>
+
+  <div class="metrics">
+    <div class="metric"><span class="label">API</span><span class="value" [class.ok]="health()?.status==='ok' || health()?.status==='UP'" [class.bad]="health()?.status==='DOWN'">{{ health()?.status || '...' }}</span><span class="sub">backend :8080</span></div>
+    <div class="metric"><span class="label">Lutadores na API</span><span class="value accent">{{ quality()?.totalAthletes ?? athletes().length }}</span><span class="sub">registros no banco</span></div>
+    <div class="metric"><span class="label">Completude média</span><span class="value">{{ pctPlain(quality()?.completenessPct) }}</span><span class="sub">perfil preenchido</span></div>
+    <div class="metric"><span class="label">Com proveniência</span><span class="value">{{ quality()?.withProvenance ?? 0 }}</span><span class="sub">com origem rastreada</span></div>
+    <div class="metric"><span class="label">Lutas (consistência)</span><span class="value">{{ consistency()?.totalFights ?? 0 }}</span><span class="sub">{{ consistency()?.missingEventDate ?? 0 }} sem data</span></div>
+    <div class="metric"><span class="label">Conflitos abertos</span><span class="value" [class.warn]="conflicts().length>0">{{ conflicts().length }}</span><span class="sub">precisam revisão</span></div>
+  </div>
+
+  @if (error()) { <div class="error-banner">{{ error() }}</div> }
+  @if (loading()) { <div class="loading">Carregando dados da API...</div> }
+
+  <div class="layout">
+    <div class="panel list-panel">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">Lutadores</p>
+          <h3>Cadastro na API</h3>
+        </div>
+        <span class="count">{{ athletes().length }}</span>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.87 10.6l4.26 4.27 1.42-1.42-4.27-4.26A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+        <input type="text" placeholder="Buscar por nome ou apelido..." [ngModel]="q()" (ngModelChange)="q.set($event); search($event)" />
+      </div>
+      <div class="athlete-list">
+        @for (a of athletes(); track a.publicId) {
+          <button class="athlete-row" [class.selected]="selected()?.publicId===a.publicId" (click)="select(a)">
+            <img class="avatar" [src]="photo(a)" [alt]="a.name" loading="lazy" (error)="onImgError($event)" />
+            <span class="athlete-main">
+              <span class="athlete-name">{{ a.name }}</span>
+              <span class="athlete-meta">{{ a.nickname || 'Sem apelido' }} · {{ a.division || 'Divisão não informada' }}</span>
+            </span>
+            <span class="athlete-record">{{ record(a) }}</span>
+          </button>
+        }
+        @if (!loading() && !athletes().length) {
+          <div class="empty">Nenhum lutador encontrado na API.</div>
+        }
+      </div>
+    </div>
+
+    <div class="panel detail-panel">
+      @if (selected()) {
+        <div class="profile">
+          <img class="profile-photo" [src]="photo(selected())" [alt]="selected()!.name" (error)="onImgError($event)" />
+          <div class="profile-main">
+            <p class="panel-kicker">Lutador selecionado</p>
+            <h3 class="profile-name">{{ selected()!.name }}</h3>
+            <p class="profile-nick">{{ selected()!.nickname || 'Sem apelido' }}</p>
+            <div class="tags">
+              <span class="tag">{{ selected()!.division || 'Sem divisão' }}</span>
+              <span class="tag">{{ statusLabel(selected()!.status) }}</span>
+              @if (selected()!.nationality) {
+                <span class="tag">
+                  @if (flagUrl(selected()!.nationality); as fUrl) { <img [src]="fUrl" [alt]="selected()!.nationality" style="width:15px;height:10px;vertical-align:middle;margin-right:4px;border-radius:2px;" /> }
+                  {{ selected()!.nationality }}
+                </span>
+              }
+              @if (selected()!.stance) { <span class="tag">{{ selected()!.stance }}</span> }
+              @if (selected()!.rankingPosition != null) { <span class="tag">#{{ selected()!.rankingPosition }}</span> }
+              @if (selected()!.champion) { <span class="tag">Campeão</span> } @else if (selected()!.formerChampion) { <span class="tag">Ex-campeão</span> }
+            </div>
+          </div>
+          <div class="profile-record">
+            <span class="record-num">{{ record(selected()) }}</span>
+            <span class="record-lbl">Cartel (W-L-D)</span>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="info-card">
+            <h4>Perfil</h4>
+            <dl class="dl">
+              <div><dt>ID público</dt><dd class="mono">{{ selected()!.publicId }}</dd></div>
+              <div><dt>Nome</dt><dd>{{ selected()!.name || '-' }}</dd></div>
+              <div><dt>Apelido</dt><dd>{{ selected()!.nickname || '-' }}</dd></div>
+              <div>
+                <dt>Nacionalidade</dt>
+                <dd>
+                  @if (flagUrl(selected()!.nationality); as fUrl) { <img [src]="fUrl" [alt]="selected()!.nationality" style="width:16px;height:11px;vertical-align:middle;margin-right:5px;border-radius:2px;" /> }
+                  {{ selected()!.nationality || '-' }}
+                </dd>
+              </div>
+              <div><dt>Data de nascimento</dt><dd>{{ fmtDate(selected()!.birthDate) }}</dd></div>
+              <div><dt>Idade</dt><dd>{{ age(selected()!.birthDate) }}</dd></div>
+              <div><dt>Altura</dt><dd>{{ selected()!.heightCm != null ? selected()!.heightCm + ' cm' : '-' }}</dd></div>
+              <div><dt>Peso</dt><dd>{{ selected()!.weightKg != null ? selected()!.weightKg + ' kg' : '-' }}</dd></div>
+              <div><dt>Envergadura</dt><dd>{{ selected()!.reachCm != null ? selected()!.reachCm + ' cm' : '-' }}</dd></div>
+              <div><dt>Divisão</dt><dd>{{ selected()!.division || '-' }}</dd></div>
+              <div><dt>Base (stance)</dt><dd>{{ selected()!.stance || '-' }}</dd></div>
+              <div><dt>Status</dt><dd>{{ statusLabel(selected()!.status) }}</dd></div>
+              <div><dt>Estilo de luta</dt><dd>{{ selected()!.fightingStyle || '-' }}</dd></div>
+              <div><dt>Equipe</dt><dd>{{ selected()!.team || '-' }}</dd></div>
+              <div><dt>Naturalidade</dt><dd>{{ selected()!.birthplace || '-' }}</dd></div>
+              <div><dt>Ranking</dt><dd>{{ selected()!.rankingPosition != null ? ('#' + selected()!.rankingPosition) : '-' }}</dd></div>
+              <div><dt>Campeão</dt><dd>{{ selected()!.champion ? 'Sim' : (selected()!.champion === false ? 'Não' : '-') }}</dd></div>
+            </dl>
+          </div>
+
+          <div class="info-card">
+            <h4>Origem e qualidade</h4>
+            <div class="completeness">
+              <div class="bar"><div class="bar-fill" [style.width.%]="completenessPct(completeness())"></div></div>
+              <span class="pct">{{ completenessPct(completeness()) | number:'1.0-1' }}%</span>
+            </div>
+            <dl class="dl">
+              <div><dt>Fonte</dt><dd>{{ selected()!.provenance?.sourceName || '-' }}</dd></div>
+              <div><dt>URL fonte</dt><dd class="mono break">{{ selected()!.provenance?.sourceUrl || '-' }}</dd></div>
+              <div><dt>Coletado em</dt><dd>{{ fmtDateTime(selected()!.provenance?.collectedAt) }}</dd></div>
+              <div><dt>Validado em</dt><dd>{{ fmtDateTime(selected()!.provenance?.validatedAt) }}</dd></div>
+              <div><dt>Atualizado em</dt><dd>{{ fmtDateTime(selected()!.updatedAt) }}</dd></div>
+              <div><dt>Foto</dt><dd>{{ selected()!.photoUrl && !selected()!.photoUrl.includes('placeholder') ? 'URL cadastrada' : 'Sem foto (placeholder)' }}</dd></div>
+              <div><dt>Licença da foto</dt><dd>{{ selected()!.photoLicense || 'Não informada' }}</dd></div>
+            </dl>
+            @if (missingFields(completeness()).length) {
+              <p class="missing-label">Campos faltando ({{ missingFields(completeness()).length }})</p>
+              <div class="chips">
+                @for (f of missingFields(completeness()); track f) { <span class="chip">{{ f }}</span> }
+              </div>
+            } @else {
+              <p class="ok-msg">Nenhum campo obrigatório faltando.</p>
+            }
+          </div>
+
+          <div class="info-card">
+            <h4>Cartel e estatísticas</h4>
+            <dl class="dl">
+              <div><dt>Vitórias</dt><dd>{{ wins(selected()) }}</dd></div>
+              <div><dt>Derrotas</dt><dd>{{ losses(selected()) }}</dd></div>
+              <div><dt>Empates</dt><dd>{{ draws(selected()) }}</dd></div>
+              <div><dt>No Contest</dt><dd>{{ ncs(selected()) }}</dd></div>
+              <div><dt>Lutas consideradas (stats)</dt><dd>{{ stats()?.fightsConsidered ?? '-' }}</dd></div>
+              <div><dt>Precisão golpes sig. (média)</dt><dd>{{ pct(stats()?.striking?.significantStrikeAccuracyAvg) }}</dd></div>
+              <div><dt>Quedas (acerto)</dt><dd>{{ pct(stats()?.grappling?.takedownAccuracyPct) }}</dd></div>
+              <div><dt>Finalizações tentadas</dt><dd>{{ stats()?.grappling?.submissionAttempts ?? '-' }}</dd></div>
+              <div><dt>Controle (seg.)</dt><dd>{{ stats()?.grappling?.controlSeconds ?? '-' }}</dd></div>
+            </dl>
+            <div class="subhead"><h4>Médias de carreira</h4></div>
+            @if (stats()?.career) {
+              <dl class="dl">
+                <div><dt>Golpes sig. por min</dt><dd>{{ num(stats()!.career.sigStrikesPerMin) }}</dd></div>
+                <div><dt>Precisão de golpes</dt><dd>{{ pct(stats()!.career.strikingAccuracyPct) }}</dd></div>
+                <div><dt>Golpes absorvidos/min</dt><dd>{{ num(stats()!.career.strikesAbsorbedPerMin) }}</dd></div>
+                <div><dt>Defesa de golpes</dt><dd>{{ pct(stats()!.career.strikingDefensePct) }}</dd></div>
+                <div><dt>Quedas por 15 min</dt><dd>{{ num(stats()!.career.takedownsPer15) }}</dd></div>
+                <div><dt>Precisão de quedas</dt><dd>{{ pct(stats()!.career.takedownAccuracyPct) }}</dd></div>
+                <div><dt>Defesa de quedas</dt><dd>{{ pct(stats()!.career.takedownDefensePct) }}</dd></div>
+                <div><dt>Finalizações por 15 min</dt><dd>{{ num(stats()!.career.submissionsPer15) }}</dd></div>
+                <div><dt>Knockdowns por 15 min</dt><dd>{{ num(stats()!.career.knockdownsPer15) }}</dd></div>
+                <div><dt>Controle por luta (s)</dt><dd>{{ num(stats()!.career.controlPerFight) }}</dd></div>
+                <div><dt>Tempo médio de luta (min)</dt><dd>{{ num(stats()!.career.avgFightTimeMin) }}</dd></div>
+              </dl>
+            } @else {
+              <p class="muted">Sem médias de carreira para este lutador.</p>
+            }
+          </div>
+
+          <div class="info-card">
+            <h4>Últimas lutas ({{ fights().length }})</h4>
+            <ul class="mini-list">
+              @for (f of fights(); track f.publicId) {
+                <li>
+                  <span class="res" [class.win]="f.result==='WIN'" [class.loss]="f.result==='LOSS'" [class.draw]="f.result==='DRAW'">{{ resultLabel(f.result) }}</span>
+                  <span class="mini-main">{{ f.opponentName || 'Adversário não informado' }}</span>
+                  <span class="mini-sub">
+                    {{ f.methodLabel || f.method || 'Método não informado' }}
+                    @if (f.roundEnded) { · R{{ f.roundEnded }} }
+                    @if (f.timeEnded) { ({{ f.timeEnded }}) }
+                    @if (f.promotion) { · {{ f.promotion }} }
+                    @if (f.titleFight) { · Cinturão }
+                    @if (f.eventName) { · {{ f.eventName }} }
+                    @if (f.eventDate) { · {{ fmtDate(f.eventDate) }} }
+                  </span>
+                </li>
+              }
+              @if (!fights().length) { <li><span class="mini-main muted">Nenhuma luta registrada para este lutador.</span></li> }
+            </ul>
+          </div>
+        </div>
+      } @else {
+        <div class="empty-detail">
+          <p class="panel-kicker">Detalhe</p>
+          <h3>Selecione um lutador</h3>
+          <p class="muted">Clique em um lutador da lista para ver os dados reais vindos da API.</p>
+        </div>
+      }
+
+      <div class="panel small-panel">
+        <div class="panel-head"><div><p class="panel-kicker">Qualidade da base</p><h3>Resumo</h3></div></div>
+        <div class="two-col">
+          <div>
+            <div class="subhead"><h4>Cobertura</h4></div>
+            <ul class="mini-list">
+              <li><span class="mini-main">Total de lutadores</span><span class="mini-sub">{{ quality()?.totalAthletes ?? 0 }}</span></li>
+              <li><span class="mini-main">Com proveniência</span><span class="mini-sub">{{ quality()?.withProvenance ?? 0 }}</span></li>
+              <li><span class="mini-main">Sem nacionalidade</span><span class="mini-sub">{{ quality()?.missingNationality ?? 0 }}</span></li>
+              <li><span class="mini-main">Sem divisão</span><span class="mini-sub">{{ quality()?.missingDivision ?? 0 }}</span></li>
+              <li><span class="mini-main">Sem foto</span><span class="mini-sub">{{ quality()?.missingPhotoUrl ?? 0 }}</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="subhead"><h4>Consistência</h4></div>
+            <ul class="mini-list">
+              <li><span class="mini-main">Total de lutas</span><span class="mini-sub">{{ consistency()?.totalFights ?? 0 }}</span></li>
+              <li><span class="mini-main">Sem data de evento</span><span class="mini-sub">{{ consistency()?.missingEventDate ?? 0 }}</span></li>
+              <li><span class="mini-main">Divergências espelhadas</span><span class="mini-sub">{{ consistency()?.mirroredResultMismatches ?? 0 }}</span></li>
+            </ul>
+            <p class="muted foot-note">Fotos reais exigem fonte licenciada (API-25). O dataset UFCStats importado não fornece fotos; a UI usa placeholder local até haver fonte licenciada.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

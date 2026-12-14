@@ -1,0 +1,87 @@
+﻿<section class="dashboard">
+  <section class="hero">
+    <div class="hero-main">
+      <p class="kicker">
+        <span class="kicker-line"></span>
+        {{ i18n.lang() === 'en' ? 'Command Center' : 'Central de Comando' }}
+      </p>
+
+      <h2 class="hero-title">
+        <span>{{ i18n.lang() === 'en' ? 'Build official cards.' : 'Monte cards oficiais.' }}</span>
+        <span class="hero-title-bottom">{{ i18n.lang() === 'en' ? 'Simulate every round.' : 'Simule cada combate.' }}</span>
+      </h2>
+
+      <p class="hero-lead">
+        {{ i18n.lang() === 'en'
+          ? 'Matchmaking, fighter rankings, bout simulation and UFC-style poster PDFs in one place.'
+          : 'Matchmaking, rankings atualizados, simulação de lutas e geração de pôsteres em PDF em um só lugar.' }}
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" routerLink="/card-creator">
+          <span>{{ i18n.lang() === 'en' ? 'Open Card Creator' : 'Abrir Criador de Cards' }}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5"/></svg>
+        </a>
+        <a class="btn-secondary" routerLink="/saved-cards">
+          {{ i18n.lang() === 'en' ? 'Saved Cards' : 'Ver Cards Salvos' }}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-label">{{ i18n.lang() === 'en' ? 'Fighters in DB' : 'Lutadores na base' }}</span>
+        <strong class="stat-num">{{ athletesCount() ?? '—' }}</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">{{ i18n.lang() === 'en' ? 'Saved Cards' : 'Cards salvos' }}</span>
+        <strong class="stat-num stat-accent">{{ cardsCount() ?? '—' }}</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">API UFC</span>
+        <strong class="stat-status" [class.online]="apiOnline() === true" [class.offline]="apiOnline() === false">
+          <span class="dot"></span>
+          {{ apiOnline() === true ? 'Online' : apiOnline() === false ? 'Offline' : '...' }}
+        </strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="modules-grid">
+    <a class="module-card primary" routerLink="/card-creator">
+      <div class="card-top">
+        <span class="card-index">01</span>
+        <span class="card-badge">{{ i18n.lang() === 'en' ? 'Matchmaking & PDF' : 'Matchmaking & PDF' }}</span>
+      </div>
+      <h3>{{ i18n.lang() === 'en' ? 'Card Creator' : 'Criador de Cards' }}</h3>
+      <p>{{ i18n.lang() === 'en'
+        ? 'Assemble Main Card, Prelims and Early Prelims, compare fighters and export the official poster.'
+        : 'Monte Card Principal, Preliminar e Iniciais, compare valências, simule lutas e gere o poster em PDF.' }}</p>
+      <span class="card-cta">{{ i18n.lang() === 'en' ? 'Open module →' : 'Acessar módulo →' }}</span>
+    </a>
+
+    <a class="module-card" routerLink="/saved-cards">
+      <div class="card-top">
+        <span class="card-index">02</span>
+        <span class="card-badge">{{ i18n.lang() === 'en' ? 'Library' : 'Biblioteca' }}</span>
+      </div>
+      <h3>{{ i18n.lang() === 'en' ? 'Created Cards' : 'Cards Criados' }}</h3>
+      <p>{{ i18n.lang() === 'en'
+        ? 'Browse your saved events, reopen any card for editing or print the poster directly.'
+        : 'Acesse todos os seus eventos salvos, reabra para editar ou gere o pôster oficial direto.' }}</p>
+      <span class="card-cta">{{ i18n.lang() === 'en' ? 'View cards →' : 'Ver cards →' }}</span>
+    </a>
+
+    <a class="module-card" routerLink="/api-status">
+      <div class="card-top">
+        <span class="card-index">03</span>
+        <span class="card-badge">{{ i18n.lang() === 'en' ? 'Data & Sync' : 'Dados & Sync' }}</span>
+      </div>
+      <h3>{{ i18n.lang() === 'en' ? 'API & Fighters' : 'Status da API' }}</h3>
+      <p>{{ i18n.lang() === 'en'
+        ? 'Inspect fighter profiles, career records and sync the latest UFC events.'
+        : 'Consulte perfis completos, cartéis da carreira e sincronize os resultados mais recentes do UFC.' }}</p>
+      <span class="card-cta">{{ i18n.lang() === 'en' ? 'Open inspector →' : 'Abrir inspetor →' }}</span>
+    </a>
+  </section>
+</section>

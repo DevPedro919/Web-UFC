@@ -1,0 +1,781 @@
+<section class="creator-page">
+  <header class="page-hero">
+    <div class="hero-copy">
+      <p class="kicker"><span class="kicker-line"></span>Módulo 01 · {{ eventName() || 'Novo Evento' }}</p>
+      <h2 class="title">{{ i18n.t('cc.titlePre') }} <span class="accent">{{ i18n.t('cc.titleAccent') }}</span></h2>
+      <p class="lead">
+        {{ eventType() === 'NUMERADO' ? 'PPV Numerado' : 'Fight Night' }} · {{ eventCity() || 'Cidade' }}, {{ eventCountry() || 'País' }} ·
+        <strong>{{ fights().length }}</strong> {{ fights().length === 1 ? 'luta' : 'lutas' }}
+      </p>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn-ghost" (click)="viewMode.set(viewMode() === 'focused' ? 'all' : 'focused')">
+        {{ viewMode() === 'focused' ? i18n.t('cc.viewAll') : i18n.t('cc.viewFocused') }}
+      </button>
+      <button type="button" class="btn-ghost" (click)="generatePosterPdf()">{{ i18n.t('cc.genPdf') }}</button>
+      <button type="button" class="btn-ghost" (click)="newBlankCard()">{{ i18n.t('cc.newCard') }}</button>
+      <button type="button" class="btn-primary" [disabled]="busy()" (click)="saveCard()">
+        {{ busy() ? i18n.t('cc.saving') : (editingCardId() ? i18n.t('cc.saveNew') : i18n.t('cc.save')) }}
+      </button>
+    </div>
+  </header>
+
+  <nav class="stage-bar" aria-label="Etapas do criador de cards">
+    <button type="button" [class.active]="activeSection() === 1 && viewMode() === 'focused'" (click)="selectSection(1, 'sec-event')">
+      <span class="step-num">1</span> {{ i18n.t('cc.step1') }}
+    </button>
+    <button type="button" [class.active]="activeSection() === 2 && viewMode() === 'focused'" (click)="selectSection(2, 'sec-card')">
+      <span class="step-num">2</span> {{ i18n.t('cc.step2') }} <span class="pill">{{ fights().length }}</span>
+    </button>
+    <button type="button" [class.active]="activeSection() === 3 && viewMode() === 'focused'" (click)="selectSection(3, 'sec-fighters')">
+      <span class="step-num">3</span> {{ i18n.t('cc.step3') }}
+    </button>
+    <button type="button" [class.active]="activeSection() === 4 && viewMode() === 'focused'" (click)="selectSection(4, 'sec-analysis')">
+      <span class="step-num">4</span> {{ i18n.t('cc.step4') }}
+    </button>
+    <button type="button" [class.active]="activeSection() === 5 && viewMode() === 'focused'" (click)="selectSection(5, 'sec-sim')">
+      <span class="step-num">5</span> {{ i18n.t('cc.step5') }}
+    </button>
+    <button type="button" [class.active]="activeSection() === 6 && viewMode() === 'focused'" (click)="selectSection(6, 'sec-history')">
+      <span class="step-num">6</span> {{ i18n.t('cc.step6') }} <span class="pill">{{ savedCards().length }}</span>
+    </button>
+  </nav>
+
+  @if (banner()) { <div class="alert ok">{{ banner() }}</div> }
+  @if (errorBanner()) { <div class="alert err">{{ errorBanner() }}</div> }
+
+  <!-- 1. EVENTO E ARENA -->
+  @if (isSectionVisible(1)) {
+    <section id="sec-event" class="section-box">
+      <div class="sec-head">
+        <div><p class="sec-kicker">Etapa 1 · Configuração do Evento</p><h3>Evento &amp; Localização</h3></div>
+      </div>
+      <div class="grid-3">
+        <label class="field"><span>Nome do evento</span><input type="text" [ngModel]="eventName()" (ngModelChange)="eventName.set($event)" /></label>
+        <label class="field"><span>Tipo</span>
+          <select [ngModel]="eventType()" (ngModelChange)="eventType.set($event)">
+            <option value="NUMERADO">Numerado (PPV)</option>
+            <option value="FIGHT_NIGHT">Fight Night</option>
+          </select>
+        </label>
+        <label class="field"><span>Data do evento</span><input type="date" [ngModel]="eventDate()" (ngModelChange)="eventDate.set($event)" /></label>
+        <label class="field"><span>País</span><input type="text" [ngModel]="eventCountry()" (ngModelChange)="eventCountry.set($event)" /></label>
+        <label class="field"><span>Cidade</span><input type="text" [ngModel]="eventCity()" (ngModelChange)="eventCity.set($event)" /></label>
+        <label class="field"><span>Arena</span>
+          <div class="inline-row">
+            <select [ngModel]="selectedArenaId()" (ngModelChange)="onArenaChange($event)" style="flex:1">
+              <option value="">-- Sem arena fixa --</option>
+              @for (ar of arenas(); track ar.publicId) {
+                <option [value]="ar.publicId">{{ ar.name }} ({{ ar.city || '-' }})</option>
+              }
+            </select>
+            <button type="button" class="btn-small" (click)="showNewArena.set(!showNewArena())">+ Nova</button>
+          </div>
+        </label>
+      </div>
+
+      @if (selectedArenaHistory(); as ah) {
+        <div class="arena-banner">
+          <div><span class="arena-kicker">Arena selecionada</span><strong>{{ ah.arena.name }}</strong></div>
+          <div><span class="arena-kicker">Capacidade</span><strong>{{ ah.arena.capacity ? (ah.arena.capacity | number) + ' lugares' : 'N/D' }}</strong></div>
+          <div><span class="arena-kicker">Estrutura</span><strong>{{ ah.arena.structure || 'N/D' }}</strong></div>
+          <div><span class="arena-kicker">Histórico UFC</span><strong>{{ ah.arenaEventsCount }} na arena · {{ ah.cityEventsCount }} na cidade</strong></div>
+        </div>
+      }
+
+      @if (showNewArena()) {
+        <div class="sub-box">
+          <h4>Cadastrar nova arena</h4>
+          <div class="grid-3">
+            <label class="field"><span>Nome</span><input type="text" [(ngModel)]="newArena().name" /></label>
+            <label class="field"><span>Cidade</span><input type="text" [(ngModel)]="newArena().city" /></label>
+            <label class="field"><span>País</span><input type="text" [(ngModel)]="newArena().country" /></label>
+            <label class="field"><span>Capacidade</span><input type="number" [(ngModel)]="newArena().capacity" /></label>
+            <label class="field"><span>Estrutura</span><input type="text" [(ngModel)]="newArena().structure" /></label>
+            <div class="field-end"><button type="button" class="btn-primary" (click)="submitNewArena()">Salvar Arena</button></div>
+          </div>
+        </div>
+      }
+
+      @if (viewMode() === 'focused') {
+        <div class="stage-footer">
+          <span></span>
+          <button type="button" class="btn-primary" (click)="selectSection(2)">Próxima etapa: Montar Card →</button>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- 2. MONTAGEM DO CARD -->
+  @if (isSectionVisible(2)) {
+    <section id="sec-card" class="section-box">
+      <div class="sec-head">
+        <div><p class="sec-kicker">Etapa 2 · Card Builder</p><h3>Montagem das Lutas</h3></div>
+        <div class="inline-row">
+          <span class="badge">{{ fights().length }} lutas no card</span>
+          @if (fights().length) {
+            <button type="button" class="btn-small" (click)="analyzeFullCard(); selectSection(4, 'sec-analysis')">Analisar Card →</button>
+          }
+        </div>
+      </div>
+
+      <div class="builder-split">
+        <div class="picker-col">
+          <div class="filters">
+            <input type="text" placeholder="Buscar lutador (nome, apelido, país)..." [ngModel]="filterQuery()" (ngModelChange)="filterQuery.set($event); searchAthletes()" />
+            <div class="filter-row">
+              <select [ngModel]="filterDivision()" (ngModelChange)="filterDivision.set($event); searchAthletes()">
+                <option value="">Todas divisões</option>
+                @for (d of divisions(); track d.division) { <option [value]="d.division">{{ d.division }}</option> }
+              </select>
+              <select [ngModel]="filterStatus()" (ngModelChange)="filterStatus.set($event); searchAthletes()">
+                <option value="">Status</option>
+                <option value="ACTIVE">Ativo</option>
+                <option value="INACTIVE">Inativo</option>
+                <option value="RETIRED">Aposentado</option>
+              </select>
+            </div>
+            <label class="chk"><input type="checkbox" [ngModel]="filterChampionOnly()" (ngModelChange)="filterChampionOnly.set($event); searchAthletes()" /> Mostrar apenas campeões</label>
+          </div>
+
+          <div class="fighter-pool">
+            @for (a of athletes(); track a.publicId) {
+              <div class="pool-row" [class.picked]="fighterA()?.publicId === a.publicId || fighterB()?.publicId === a.publicId">
+                <img [src]="photo(a)" [alt]="a.name" loading="lazy" (error)="onImgError($event)" />
+                <div class="pool-info">
+                  <strong>{{ a.name }}</strong>
+                  <span>
+                    {{ a.division || '-' }} · {{ recordText(a) }}
+                    @if (a.champion) { · <b class="gold">🏆 C</b> } @else if (a.rankingPosition) { · #{{ a.rankingPosition }} }
+                  </span>
+                </div>
+                <div class="pool-btns">
+                  <button type="button" class="btn-corner a" [class.on]="fighterA()?.publicId === a.publicId" (click)="pickCorner('A', a)">A</button>
+                  <button type="button" class="btn-corner b" [class.on]="fighterB()?.publicId === a.publicId" (click)="pickCorner('B', a)">B</button>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="matchup-col">
+          <div class="faceoff-stage">
+            <div class="corner-card corner-a">
+              <span class="corner-tag red">CORNER A</span>
+              @if (fighterA(); as a) {
+                <div class="corner-head">
+                  <img [src]="photo(a)" [alt]="a.name" (error)="onImgError($event)" />
+                  <div>
+                    <h4>{{ a.name }}</h4>
+                    <p class="nick">{{ a.nickname || 'Sem apelido' }}</p>
+                    <div class="mini-tags">
+                      <span>{{ a.division || '-' }}</span>
+                      <span>{{ recordText(a) }}</span>
+                      @if (a.champion) { <span class="gold">🏆 C</span> }
+                      @if (mediaRank(a) && !a.champion) { <span>{{ i18n.t('cc.mediaRank') }} #{{ mediaRank(a) }}</span> }
+                      @if (metaRank(a)) { <span class="gold">{{ i18n.t('cc.metaRank') }} #{{ metaRank(a) }}</span> }
+                    </div>
+                  </div>
+                </div>
+                <div class="tape-row">
+                  <span>
+                    @if (flagUrl(a.nationality); as fUrl) { <img [src]="fUrl" [alt]="a.nationality || ''" style="width:16px;height:11px;vertical-align:middle;margin-right:4px;border-radius:2px;" /> }
+                    {{ a.nationality || '-' }}
+                  </span>
+                  <span>{{ a.age ? a.age + ' anos' : '-' }}</span>
+                  <span>{{ a.heightCm ? a.heightCm + ' cm' : '-' }}</span>
+                  <span>Env. {{ a.reachCm ? a.reachCm + ' cm' : '-' }}</span>
+                </div>
+                <div class="last5-dots">
+                  @for (f of recentFightsA(); track f.publicId) {
+                    <span class="dot-res" [class.win]="f.result==='WIN'" [class.loss]="f.result==='LOSS'" [title]="(f.opponentName || '') + ' (' + (f.methodLabel || f.method || '') + ')'">
+                      {{ f.result === 'WIN' ? 'V' : (f.result === 'LOSS' ? 'D' : 'E') }} · {{ f.opponentName }}
+                    </span>
+                  }
+                </div>
+              } @else {
+                <div class="empty-corner">Escolha o Lutador A na coluna à esquerda</div>
+              }
+            </div>
+
+            <div class="vs-emblem"><span>VS</span></div>
+
+            <div class="corner-card corner-b">
+              <span class="corner-tag blue">CORNER B</span>
+              @if (fighterB(); as b) {
+                <div class="corner-head">
+                  <img [src]="photo(b)" [alt]="b.name" (error)="onImgError($event)" />
+                  <div>
+                    <h4>{{ b.name }}</h4>
+                    <p class="nick">{{ b.nickname || 'Sem apelido' }}</p>
+                    <div class="mini-tags">
+                      <span>{{ b.division || '-' }}</span>
+                      <span>{{ recordText(b) }}</span>
+                      @if (b.champion) { <span class="gold">🏆 C</span> }
+                      @if (mediaRank(b) && !b.champion) { <span>{{ i18n.t('cc.mediaRank') }} #{{ mediaRank(b) }}</span> }
+                      @if (metaRank(b)) { <span class="gold">{{ i18n.t('cc.metaRank') }} #{{ metaRank(b) }}</span> }
+                    </div>
+                  </div>
+                </div>
+                <div class="tape-row">
+                  <span>
+                    @if (flagUrl(b.nationality); as fUrl) { <img [src]="fUrl" [alt]="b.nationality || ''" style="width:16px;height:11px;vertical-align:middle;margin-right:4px;border-radius:2px;" /> }
+                    {{ b.nationality || '-' }}
+                  </span>
+                  <span>{{ b.age ? b.age + ' anos' : '-' }}</span>
+                  <span>{{ b.heightCm ? b.heightCm + ' cm' : '-' }}</span>
+                  <span>Env. {{ b.reachCm ? b.reachCm + ' cm' : '-' }}</span>
+                </div>
+                <div class="last5-dots">
+                  @for (f of recentFightsB(); track f.publicId) {
+                    <span class="dot-res" [class.win]="f.result==='WIN'" [class.loss]="f.result==='LOSS'" [title]="(f.opponentName || '') + ' (' + (f.methodLabel || f.method || '') + ')'">
+                      {{ f.result === 'WIN' ? 'V' : (f.result === 'LOSS' ? 'D' : 'E') }} · {{ f.opponentName }}
+                    </span>
+                  }
+                </div>
+              } @else {
+                <div class="empty-corner">Escolha o Lutador B na coluna à esquerda</div>
+              }
+            </div>
+          </div>
+
+          <div class="bout-config">
+            <select [ngModel]="draftBoutType()" (ngModelChange)="draftBoutType.set($event)">
+              <option value="MAIN_EVENT">Main Event</option>
+              <option value="CO_MAIN_EVENT">Co-Main Event</option>
+              <option value="MAIN_CARD">Main Card</option>
+              <option value="PRELIMS">Prelims</option>
+              <option value="EARLY_PRELIMS">Early Prelims</option>
+            </select>
+            <select [ngModel]="draftRounds()" (ngModelChange)="draftRounds.set(+$event)">
+              <option [value]="3">3 Rounds</option>
+              <option [value]="5">5 Rounds</option>
+            </select>
+            <select [ngModel]="draftFightStatus()" (ngModelChange)="draftFightStatus.set($event)">
+              <option value="CONFIRMED">🟢 Confirmada</option>
+              <option value="RUMORED">🔵 Rumor</option>
+              <option value="SPECULATED">🟡 Especulada</option>
+              <option value="DREAM">⚪ Dream Matchup</option>
+            </select>
+            <label class="chk"><input type="checkbox" [ngModel]="draftTitleFight()" (ngModelChange)="draftTitleFight.set($event)" /> 🏆 Cinturão</label>
+            <label class="chk"><input type="checkbox" [ngModel]="draftIsBackup()" (ngModelChange)="draftIsBackup.set($event)" /> Backup</label>
+            <button type="button" class="btn-primary" (click)="addFightToCard()">
+              {{ editingFightTempId() ? '✓ Salvar Alterações' : '+ Adicionar ao Card' }}
+            </button>
+            @if (editingFightTempId()) {
+              <button type="button" class="btn-ghost" (click)="cancelEditFight()">Cancelar</button>
+            }
+          </div>
+
+          <div class="card-toolbar">
+            <strong>Ordem do Card <small class="muted">(arraste ou use ↑ ↓)</small></strong>
+            <select [ngModel]="cardStatusFilter()" (ngModelChange)="cardStatusFilter.set($event)">
+              <option value="ALL">Todos status</option>
+              <option value="CONFIRMED">Confirmadas</option>
+              <option value="RUMORED">Rumores</option>
+              <option value="SPECULATED">Especuladas</option>
+              <option value="DREAM">Dream</option>
+            </select>
+          </div>
+
+          <div class="card-fights">
+            @if (mainCardFights().length) {
+              <div class="segment-group">
+                <div class="segment-header"><span>CARD PRINCIPAL</span><small>Main Event sempre no topo</small></div>
+                @for (f of mainCardFights(); track f.tempId; let idx = $index) {
+                  <div class="fight-item grouped" [class.title-bout]="f.titleFight" [class.is-main]="f.boutType === 'MAIN_EVENT'" [class.is-editing]="editingFightTempId() === f.tempId">
+                    <span class="order-num">#{{ idx + 1 }}</span>
+                    <div class="fight-body">
+                      <strong>{{ f.fighterA.name }} <span class="vs-inline">vs</span> {{ f.fighterB.name }}</strong>
+                      <div class="fight-chips">
+                        <span class="chip">{{ boutLabel(f.boutType) }}</span>
+                        <span class="chip">{{ f.division }}</span>
+                        <span class="chip">{{ f.scheduledRounds }}R</span>
+                        <span class="chip">{{ statusBadgeLabel(f.fightStatus) }}</span>
+                        @if (f.titleFight) { <span class="chip gold">🏆 Cinturão</span> }
+                        @if (f.isBackup) { <span class="chip warn">BACKUP</span> }
+                      </div>
+                    </div>
+                    <div class="fight-actions">
+                      <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">✎</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)">↑</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)">↓</button>
+                      <button type="button" class="btn-tiny danger" (click)="removeFightById(f.tempId)">✕</button>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (prelimsFights().length) {
+              <div class="segment-divider"><span>CARD PRELIMINAR</span></div>
+              <div class="segment-group">
+                @for (f of prelimsFights(); track f.tempId; let idx = $index) {
+                  <div class="fight-item grouped" [class.title-bout]="f.titleFight" [class.is-editing]="editingFightTempId() === f.tempId">
+                    <span class="order-num">P{{ idx + 1 }}</span>
+                    <div class="fight-body">
+                      <strong>{{ f.fighterA.name }} <span class="vs-inline">vs</span> {{ f.fighterB.name }}</strong>
+                      <div class="fight-chips">
+                        <span class="chip">{{ boutLabel(f.boutType) }}</span>
+                        <span class="chip">{{ f.division }}</span>
+                        <span class="chip">{{ f.scheduledRounds }}R</span>
+                        <span class="chip">{{ statusBadgeLabel(f.fightStatus) }}</span>
+                        @if (f.isBackup) { <span class="chip warn">BACKUP</span> }
+                      </div>
+                    </div>
+                    <div class="fight-actions">
+                      <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">✎</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)">↑</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)">↓</button>
+                      <button type="button" class="btn-tiny danger" (click)="removeFightById(f.tempId)">✕</button>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (earlyPrelimsFights().length) {
+              <div class="segment-divider"><span>PRELIMINARES INICIAIS</span></div>
+              <div class="segment-group">
+                @for (f of earlyPrelimsFights(); track f.tempId; let idx = $index) {
+                  <div class="fight-item grouped" [class.title-bout]="f.titleFight" [class.is-editing]="editingFightTempId() === f.tempId">
+                    <span class="order-num">E{{ idx + 1 }}</span>
+                    <div class="fight-body">
+                      <strong>{{ f.fighterA.name }} <span class="vs-inline">vs</span> {{ f.fighterB.name }}</strong>
+                      <div class="fight-chips">
+                        <span class="chip">{{ boutLabel(f.boutType) }}</span>
+                        <span class="chip">{{ f.division }}</span>
+                        <span class="chip">{{ f.scheduledRounds }}R</span>
+                        <span class="chip">{{ statusBadgeLabel(f.fightStatus) }}</span>
+                        @if (f.isBackup) { <span class="chip warn">BACKUP</span> }
+                      </div>
+                    </div>
+                    <div class="fight-actions">
+                      <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">✎</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)">↑</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)">↓</button>
+                      <button type="button" class="btn-tiny danger" (click)="removeFightById(f.tempId)">✕</button>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+
+            @if (!filteredFights().length) { <p class="muted">Nenhuma luta no card ainda. Selecione A e B acima para começar.</p> }
+          </div>
+        </div>
+      </div>
+
+      @if (viewMode() === 'focused') {
+        <div class="stage-footer">
+          <button type="button" class="btn-ghost" (click)="selectSection(1)">← Evento &amp; Arena</button>
+          <button type="button" class="btn-primary" (click)="selectSection(3)">Próxima: Valências &amp; Comparador →</button>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- 3. LUTADORES, VALÊNCIAS & COMPARADOR -->
+  @if (isSectionVisible(3)) {
+    <section id="sec-fighters" class="section-box">
+      <div class="sec-head">
+        <div><p class="sec-kicker">Etapa 3 · Inteligência Esportiva</p><h3>Valências (IA), Evolução &amp; Comparador</h3></div>
+        <div class="inline-row">
+          @if (fights().length) {
+            <select [ngModel]="selectedValenceFightId()" (ngModelChange)="selectCardFightForComparison($event)">
+              <option value="">Escolher luta do card para analisar...</option>
+              @for (f of filteredFights(); track f.tempId) {
+                <option [value]="f.tempId">{{ boutLabel(f.boutType) }}: {{ f.fighterA.name }} vs {{ f.fighterB.name }}</option>
+              }
+            </select>
+          }
+          @if (fighterA(); as fa) { <button type="button" class="btn-small" (click)="inspectAthlete(fa)">Ver {{ fa.name }}</button> }
+          @if (fighterB(); as fb) { <button type="button" class="btn-small" (click)="inspectAthlete(fb)">Ver {{ fb.name }}</button> }
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="sub-box">
+          @if (inspectedAthlete(); as ia) {
+            <div class="insp-head">
+              <img [src]="photo(ia)" [alt]="ia.name" (error)="onImgError($event)" />
+              <div>
+                <h4>{{ ia.name }}</h4>
+                <span class="ai-tag">Modelo Estatístico/IA · Confiança: {{ inspectedValences()?.confidence || 'N/D' }}</span>
+              </div>
+            </div>
+            @if (inspectedValences(); as v) {
+              <div class="bars-list">
+                @for (item of valenceList(v); track item.label) {
+                  <div class="bar-row">
+                    <span>{{ item.label }}</span>
+                    <div class="bar-track"><div class="bar-fill" [style.width.%]="item.value ?? 0"></div></div>
+                    <strong>{{ item.value ?? 'N/D' }}</strong>
+                  </div>
+                }
+              </div>
+            }
+            @if (inspectedStats()?.career; as c) {
+              <div class="official-stats">
+                <span class="sub-lbl">Estatísticas Oficiais (UFCStats)</span>
+                <p class="meta-line">SLpM: <b>{{ c.sigStrikesPerMin ?? '-' }}</b> · Precisão: <b>{{ c.strikingAccuracyPct ?? '-' }}%</b> · TD/15m: <b>{{ c.takedownsPer15 ?? '-' }}</b> · Def. TD: <b>{{ c.takedownDefensePct ?? '-' }}%</b></p>
+              </div>
+            }
+            @if (inspectedEvolution()?.fightTimeline?.length) {
+              <span class="sub-lbl">Evolução recente ({{ inspectedEvolution().fightTimeline.length }} lutas)</span>
+              <div class="evo-list">
+                @for (pt of inspectedEvolution().fightTimeline.slice(-5); track pt.fightPublicId) {
+                  <span>{{ pt.eventDate }} vs {{ pt.opponentName }} ({{ pt.result }}) · Golpes sig.: {{ pt.significantStrikesLanded ?? '-' }}</span>
+                }
+              </div>
+            }
+          } @else {
+            <p class="muted">Selecione um lutador na etapa anterior para ver suas valências e evolução.</p>
+          }
+        </div>
+
+        <div class="sub-box">
+          <h4>Comparador Lado a Lado &amp; Estilos</h4>
+          @if (comparison(); as cmp) {
+            <div class="cmp-banner">
+              <strong>{{ cmp.athleteA.name }}</strong>
+              <span class="vs-inline">VS</span>
+              <strong>{{ cmp.athleteB.name }}</strong>
+            </div>
+            <div class="tape-compare">
+              <div><span>Envergadura</span><strong>{{ cmp.summary.reachAdvantage }}</strong></div>
+              <div><span>Altura</span><strong>{{ cmp.summary.heightAdvantage }}</strong></div>
+              <div><span>Experiência</span><strong>{{ cmp.summary.experienceAdvantage }}</strong></div>
+              <div><span>Dinâmica</span><strong class="gold">{{ cmp.styleInteraction?.matchupType }}</strong></div>
+            </div>
+            <ul class="bullets">
+              @for (k of cmp.keyFactors; track k) { <li>{{ k }}</li> }
+            </ul>
+          } @else {
+            <p class="muted">Selecione Corner A e Corner B na etapa Montar Card para comparar automaticamente.</p>
+          }
+        </div>
+      </div>
+
+      @if (viewMode() === 'focused') {
+        <div class="stage-footer">
+          <button type="button" class="btn-ghost" (click)="selectSection(2)">← Montar Card</button>
+          <button type="button" class="btn-primary" (click)="selectSection(4)">Próxima: Análises &amp; Matchmaking →</button>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- 4. ANÁLISES & MATCHMAKING (1 VIEW AT A TIME) -->
+  @if (isSectionVisible(4)) {
+    <section id="sec-analysis" class="section-box">
+      <div class="sec-head">
+        <div><p class="sec-kicker">Etapa 4 · Só uma visão por vez</p><h3>Análises &amp; Matchmaking</h3></div>
+        <button type="button" class="btn-primary" [disabled]="busy()" (click)="analyzeFullCard()">
+          {{ busy() ? 'Analisando...' : 'Calcular Nota do Card' }}
+        </button>
+      </div>
+
+      <div class="sub-tabs" role="tablist">
+        <button type="button" [class.active]="analysisTab() === 'report'" (click)="analysisTab.set('report')">Relatório do Card</button>
+        <button type="button" [class.active]="analysisTab() === 'matchmaking'" (click)="analysisTab.set('matchmaking')">Matchmaking do Lutador</button>
+        <button type="button" [class.active]="analysisTab() === 'suggestions'" (click)="analysisTab.set('suggestions')">Fortalecer Card ({{ cardSuggestions().length }})</button>
+        <button type="button" [class.active]="analysisTab() === 'fight'" (click)="analysisTab.set('fight')">Análise da Luta Atual</button>
+      </div>
+
+      @if (analysisTab() === 'report') {
+        @if (cardReport(); as cr) {
+          <div class="score-cards">
+            <div class="score-card main"><span>Nota Geral do Evento</span><strong>{{ cr.overallScore }}/100</strong><small>Inclui 10% localização</small></div>
+            <div class="score-card"><span>Nota Esportiva (RN-06)</span><strong>{{ cr.sportingScore }}/100</strong><small>Sem localização</small></div>
+            <div class="score-card"><span>Localização</span><strong>{{ cr.locationScore }}/100</strong><small>{{ cr.location?.city || '-' }}</small></div>
+            <div class="score-card"><span>Main / Co-Main</span><strong>{{ cr.mainEventScore }} / {{ cr.coMainScore }}</strong><small>Profundidade: {{ cr.depthScore }}</small></div>
+          </div>
+
+          <div class="two-col">
+            <div class="sub-box">
+              <h4>Destaques do Relatório</h4>
+              <ul class="bullets">
+                <li><strong>Melhor luta:</strong> {{ cr.bestFight }}</li>
+                <li><strong>Mais equilibrada:</strong> {{ cr.mostBalancedFight }}</li>
+                <li><strong>Maior entretenimento:</strong> {{ cr.mostEntertainingFight }}</li>
+                <li><strong>Mais importante:</strong> {{ cr.mostImportantFight }}</li>
+                @for (s of cr.strengths; track s) { <li>✅ {{ s }}</li> }
+                @for (w of cr.weaknesses; track w) { <li>⚠️ {{ w }}</li> }
+              </ul>
+            </div>
+            <div class="sub-box">
+              <h4>Notas &amp; Realismo por Luta</h4>
+              @for (fb of cr.fights; track fb.fightPublicId) {
+                <div class="mini-fight-score">
+                  <strong>{{ fb.fighterAName }} vs {{ fb.fighterBName }}</strong>
+                  <span>Nota: <b>{{ fb.overallScore }}</b>/100 · {{ realismLabel(fb.realismLevel) }} ({{ fb.realismScore }}%)</span>
+                </div>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="empty-stage">
+            <p>Clique em <strong>Calcular Nota do Card</strong> acima para gerar o relatório completo (Nota Geral, Nota Esportiva e Localização).</p>
+          </div>
+        }
+      }
+
+      @if (analysisTab() === 'matchmaking') {
+        <div class="sub-box">
+          <div class="sec-head">
+            <h4>Adversários sugeridos para: <span class="accent">{{ matchmakingTarget()?.name || 'Selecione um lutador' }}</span></h4>
+          </div>
+          @if (matchmakingSuggestions().length) {
+            <div class="mm-grid">
+              @for (m of matchmakingSuggestions(); track m.opponentPublicId) {
+                <div class="mm-card">
+                  <div class="mm-top">
+                    <strong>{{ m.opponentName }}</strong>
+                    <span class="mm-score">{{ m.matchmakingScore }}/100</span>
+                  </div>
+                  <span class="muted">{{ m.division }} · @if (m.champion) { 🏆 Campeão } @else if (m.rankingPosition) { #{{ m.rankingPosition }} } @else { Unranked }</span>
+                  <div class="mm-metrics">
+                    <span>{{ realismLabel(m.realismLevel) }} ({{ m.realismScore }}%)</span>
+                    <span>Equilíbrio: {{ m.competitiveBalance }}%</span>
+                  </div>
+                  <button type="button" class="btn-small" (click)="pairWithSuggestedOpponent(m.opponentPublicId)">Montar este confronto →</button>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="muted">Selecione um lutador na etapa Montar Card para ver sugestões de matchmaking compatíveis.</p>
+          }
+        </div>
+      }
+
+      @if (analysisTab() === 'suggestions') {
+        <div class="sub-box">
+          <h4>Sugestões para Fortalecer o Card (RF-20)</h4>
+          @if (cardSuggestions().length) {
+            @for (s of cardSuggestions(); track s.fighterAPublicId + s.fighterBPublicId) {
+              <div class="mini-fight-score">
+                <div>
+                  <strong>{{ s.fighterAName }} vs {{ s.fighterBName }}</strong>
+                  <span class="muted"> · {{ s.division }} · Score {{ s.matchmakingScore }}/100 · {{ realismLabel(s.realismLevel) }}</span>
+                </div>
+                <button type="button" class="btn-small" (click)="addSuggestedFight(s)">+ Adicionar ao Card</button>
+              </div>
+            }
+          } @else {
+            <p class="muted">Clique em <strong>Calcular Nota do Card</strong> para gerar sugestões baseadas nos lutadores disponíveis.</p>
+          }
+        </div>
+      }
+
+      @if (analysisTab() === 'fight') {
+        @if (fightAnalysisPreview(); as fa) {
+          <div class="sub-box">
+            <div class="sec-head">
+              <h4>{{ fa.fighterAName }} vs {{ fa.fighterBName }}</h4>
+              <span class="mm-score">{{ fa.score }}/100</span>
+            </div>
+            <p class="meta-line">{{ fa.justification }}</p>
+            <div class="bars-list">
+              @for (c of criteriaList(fa.criteria); track c.label) {
+                <div class="bar-row">
+                  <span>{{ c.label }} ({{ c.weight }}%)</span>
+                  <div class="bar-track"><div class="bar-fill" [style.width.%]="c.score"></div></div>
+                  <strong>{{ c.score }}</strong>
+                </div>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="empty-stage"><p>Selecione Corner A e Corner B na etapa Montar Card para analisar a luta.</p></div>
+        }
+      }
+
+      @if (viewMode() === 'focused') {
+        <div class="stage-footer">
+          <button type="button" class="btn-ghost" (click)="selectSection(3)">← Valências &amp; Comparador</button>
+          <button type="button" class="btn-primary" (click)="selectSection(5)">Próxima: Simulador 1.000x →</button>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- 5. SIMULADOR 1.000x -->
+  @if (isSectionVisible(5)) {
+    <section id="sec-sim" class="section-box">
+      <div class="sec-head">
+        <div><p class="sec-kicker">Etapa 5 · Motor Monte Carlo Reproduzível</p><h3>Simulador 1.000x</h3></div>
+        <div class="inline-row">
+          <label class="inline-lbl">Seed: <input type="number" [ngModel]="simSeed()" (ngModelChange)="simSeed.set(+$event)" /></label>
+          <label class="inline-lbl">Execuções: <input type="number" [ngModel]="simIterations()" (ngModelChange)="simIterations.set(+$event)" /></label>
+          <button type="button" class="btn-ghost" (click)="simulateCurrentMatchup()">Simular Luta Atual</button>
+          <button type="button" class="btn-primary" (click)="simulateFullCard()">Simular Card Completo</button>
+        </div>
+      </div>
+
+      @if (singleFightSim(); as sf) {
+        @let win = declaredWinner(sf);
+        <div class="sim-showcase">
+          <div class="winner-banner">
+            <img [src]="win.photoUrl" [alt]="win.name" (error)="onImgError($event)" />
+            <div class="winner-info">
+              <span class="winner-kicker">VENCEDOR DECLARADO NA SIMULAÇÃO</span>
+              <h4>{{ win.name }} <span class="winner-pct">{{ win.prob }}%</span></h4>
+              <p>Método mais provável: <strong>{{ sf.mostLikelyMethod }}</strong> · Round estimado: <strong>R{{ sf.estimatedRound }}</strong> · Confiança: <strong>{{ sf.confidence }}</strong></p>
+            </div>
+            <div class="sim-meta-pill">{{ sf.iterations }}x · Seed {{ sf.seed }}</div>
+          </div>
+
+          <div class="prob-header">
+            <strong class="red">{{ sf.fighterAName }} ({{ sf.probabilityA }}% · {{ sf.winsA }}V)</strong>
+            <span class="muted">Empates: {{ sf.draws }}</span>
+            <strong class="blue">{{ sf.fighterBName }} ({{ sf.probabilityB }}% · {{ sf.winsB }}V)</strong>
+          </div>
+          <div class="prob-split">
+            <div class="prob-a" [style.width.%]="sf.probabilityA"></div>
+            <div class="prob-b" [style.width.%]="sf.probabilityB"></div>
+          </div>
+
+          <div class="two-col">
+            <div class="sub-box">
+              <h4>Distribuição por Método</h4>
+              <div class="bars-list">
+                @for (m of methodBars(sf.methodDistribution, sf.iterations); track m.label) {
+                  <div class="bar-row">
+                    <span>{{ m.label }}</span>
+                    <div class="bar-track"><div class="bar-fill" [style.width.%]="m.pct"></div></div>
+                    <strong>{{ m.pct }}%</strong>
+                  </div>
+                }
+              </div>
+            </div>
+            <div class="sub-box">
+              <h4>Distribuição por Round</h4>
+              <div class="bars-list">
+                @for (r of roundBars(sf.roundDistribution, sf.iterations); track r.round) {
+                  <div class="bar-row">
+                    <span>{{ r.round }}</span>
+                    <div class="bar-track"><div class="bar-fill" [style.width.%]="r.pct"></div></div>
+                    <strong>{{ r.pct }}%</strong>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+          <p class="muted">{{ sf.disclaimer }}</p>
+        </div>
+      }
+
+      @if (simJob(); as sj) {
+        <div class="sub-box">
+          <div class="progress-head">
+            <span>Status: <strong>{{ sj.status }}</strong> · Seed {{ sj.seed }}</span>
+            <strong>{{ sj.progressPct }}%</strong>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" [style.width.%]="sj.progressPct"></div></div>
+          @if (sj.result?.fights; as simFights) {
+            <div class="sim-results">
+              @for (item of simFights; track item.fightPublicId) {
+                @let w = declaredWinner(item.simulation);
+                @let aWon = item.simulation.probabilityA >= item.simulation.probabilityB;
+                <div class="sim-card-row">
+                  <div class="sim-fighters">
+                    <div class="sim-side" [class.is-winner]="aWon" [class.is-underdog]="!aWon">
+                      <img [src]="fighterPhotoById(item.simulation.fighterAPublicId)" [alt]="item.simulation.fighterAName" (error)="onImgError($event)" />
+                      <div>
+                        <strong>{{ item.simulation.fighterAName }}</strong>
+                        <span class="red">{{ item.simulation.probabilityA }}%</span>
+                      </div>
+                    </div>
+                    <div class="sim-winner-chip">
+                      <small>{{ i18n.lang() === 'en' ? 'Projected Winner' : 'Vencedor' }}</small>
+                      <strong>🏆 {{ w.name }}</strong>
+                      <span class="win-prob-pill">{{ w.prob }}%</span>
+                    </div>
+                    <div class="sim-side right" [class.is-winner]="!aWon" [class.is-underdog]="aWon">
+                      <div>
+                        <strong>{{ item.simulation.fighterBName }}</strong>
+                        <span class="blue">{{ item.simulation.probabilityB }}%</span>
+                      </div>
+                      <img [src]="fighterPhotoById(item.simulation.fighterBPublicId)" [alt]="item.simulation.fighterBName" (error)="onImgError($event)" />
+                    </div>
+                  </div>
+                  <div class="prob-split">
+                    <div class="prob-a" [style.width.%]="item.simulation.probabilityA"></div>
+                    <div class="prob-b" [style.width.%]="item.simulation.probabilityB"></div>
+                  </div>
+                </div>
+              }
+            </div>
+            <p class="muted">{{ sj.result.disclaimer }}</p>
+          }
+        </div>
+      } @else if (!singleFightSim()) {
+        <div class="empty-stage"><p>Escolha <strong>Simular Luta Atual</strong> ou <strong>Simular Card Completo</strong> para rodar 1.000 execuções estatísticas.</p></div>
+      }
+
+      @if (viewMode() === 'focused') {
+        <div class="stage-footer">
+          <button type="button" class="btn-ghost" (click)="selectSection(4)">← Análises &amp; Matchmaking</button>
+          <button type="button" class="btn-primary" (click)="selectSection(6)">Próxima: Salvos &amp; Versões →</button>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- 6. HISTÓRICO & VERSÕES -->
+  @if (isSectionVisible(6)) {
+    <section id="sec-history" class="section-box">
+      <div class="sec-head"><div><p class="sec-kicker">Etapa 6 · RF-28 a RF-31</p><h3>Cards Salvos &amp; Histórico de Versões</h3></div></div>
+      <div class="two-col">
+        <div class="sub-box">
+          <h4>Cards Salvos ({{ savedCards().length }})</h4>
+          @for (c of savedCards(); track c.publicId) {
+            <div class="mini-fight-score">
+              <span><strong>{{ c.name }}</strong> ({{ c.fights?.length || 0 }} lutas)</span>
+              <div class="inline-row">
+                <button type="button" class="btn-small" (click)="openSavedCard(c.publicId)">Abrir</button>
+                <button type="button" class="btn-tiny danger" (click)="deleteSavedCard(c.publicId)">✕</button>
+              </div>
+            </div>
+          }
+          @if (!savedCards().length) { <p class="muted">Nenhum card salvo ainda.</p> }
+        </div>
+
+        <div class="sub-box">
+          <h4>Versões do Card Atual ({{ versions().length }})</h4>
+          @for (v of versions(); track v.versionNumber) {
+            <div class="mini-fight-score">
+              <span><strong>v{{ v.versionNumber }}</strong> · Geral: {{ v.overallScore ?? '-' }} · Esportiva: {{ v.sportingScore ?? '-' }}</span>
+              <small class="muted">{{ v.changeSummary }}</small>
+            </div>
+          }
+          @if (versions().length >= 2) {
+            <div class="inline-row" style="margin-top:.5rem;">
+              <select [ngModel]="compareFrom()" (ngModelChange)="compareFrom.set(+$event)">
+                @for (v of versions(); track v.versionNumber) { <option [value]="v.versionNumber">v{{ v.versionNumber }}</option> }
+              </select>
+              <span>vs</span>
+              <select [ngModel]="compareTo()" (ngModelChange)="compareTo.set(+$event)">
+                @for (v of versions(); track v.versionNumber) { <option [value]="v.versionNumber">v{{ v.versionNumber }}</option> }
+              </select>
+              <button type="button" class="btn-small" (click)="compareSelectedVersions()">Comparar Versões</button>
+            </div>
+          }
+          @if (versionDiff(); as vd) {
+            <div class="diff-box">
+              <p>Delta Nota Geral: <strong>{{ vd.overallScoreDelta ?? '-' }}</strong> · Delta Esportiva: <strong>{{ vd.sportingScoreDelta ?? '-' }}</strong></p>
+              <p>Adicionadas: {{ vd.addedFights.join(', ') || 'Nenhuma' }} · Removidas: {{ vd.removedFights.join(', ') || 'Nenhuma' }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+      @if (viewMode() === 'focused') {
+        <div class="stage-footer">
+          <button type="button" class="btn-ghost" (click)="selectSection(5)">← Simulador 1.000x</button>
+          <span></span>
+        </div>
+      }
+    </section>
+  }
+</section>

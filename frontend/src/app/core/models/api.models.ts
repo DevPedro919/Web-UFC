@@ -1,0 +1,12 @@
+﻿export interface ApiMeta { page:number; size:number; totalElements:number; totalPages:number; }
+export interface ApiResponse<T> { data:T; meta?:ApiMeta; timestamp:string; }
+export interface ApiListResponse<T> { data:T[]; meta?:ApiMeta; timestamp:string; }
+export interface Provenance { sourceName?:string|null; sourceUrl?:string|null; collectedAt?:string|null; sourceSyncedAt?:string|null; validationStatus?:string|null; }
+export interface Athlete { publicId:string; name:string; nickname?:string|null; division?:string|null; nationality?:string|null; stance?:string|null; heightCm?:number|null; reachCm?:number|null; weightKg?:number|null; birthDate?:string|null; photoUrl?:string|null; status?:string|null; wins?:number|null; losses?:number|null; draws?:number|null; noContests?:number|null; fightingStyle?:string|null; team?:string|null; birthplace?:string|null; sourceName?:string|null; sourceUrl?:string|null; sourceSyncedAt?:string|null; }
+export interface FightRecord { publicId:string; opponentName?:string|null; opponentPublicId?:string|null; eventName?:string|null; eventDate?:string|null; result?:string|null; method?:string|null; methodLabel?:string|null; round?:number|null; time?:string|null; isTitleFight?:boolean|null; }
+export interface AthleteStats { wins?:number|null; losses?:number|null; draws?:number|null; significantStrikingAccuracy?:number|null; takedownAccuracy?:number|null; takedownDefense?:number|null; submissionAttempts?:number|null; }
+export interface QualitySummary { totalAthletes:number; averageCompleteness:number; missingPhoto:number; missingRecord:number; }
+export interface Completeness { athletePublicId:string; completenessScore:number; missingFields:string[]; sourceName?:string|null; sourceSyncedAt?:string|null; hasLicensedPhoto:boolean; }
+export interface IngestionRun { id:number; source:string; startedAt?:string|null; finishedAt?:string|null; status:string; createdCount:number; updatedCount:number; conflictCount:number; errorCount:number; message?:string|null; }
+export interface ConflictItem { id:number; entityType:string; entityPublicId?:string|null; fieldName:string; existingValue?:string|null; existingSource?:string|null; incomingValue?:string|null; incomingSource?:string|null; status:string; createdAt?:string|null; }
+export interface ConsistencyReport { totalAthletes:number; duplicateNameNationalityGroups:number; athletesMissingFights:number; missingEventDate:number; missingMethod:number; mirroredResultMismatches:number; issues:string[]; }

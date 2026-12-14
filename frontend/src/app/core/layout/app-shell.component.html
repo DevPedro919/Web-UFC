@@ -1,0 +1,75 @@
+<div class="app-shell" [class.collapsed]="collapsed()">
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="octagon"></span>
+          <span class="brand-initials">UA</span>
+        </div>
+        @if (!collapsed()) {
+          <div class="brand-text">
+            <span class="brand-name">UFC <strong>Analytics</strong></span>
+            <span class="brand-tag">{{ i18n.t('nav.brandTag') }}</span>
+          </div>
+        }
+      </div>
+      <button class="collapse-btn" type="button" (click)="toggleSidebar()"
+        [attr.aria-label]="collapsed() ? 'Expandir menu' : 'Recolher menu'"
+        [attr.aria-expanded]="!collapsed()"
+        [attr.title]="collapsed() ? 'Expandir menu' : 'Recolher menu'">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          @if (collapsed()) { <path d="m9 6 6 6-6 6" /> } @else { <path d="m15 6-6 6 6 6" /> }
+        </svg>
+      </button>
+    </div>
+    <div class="sidebar-divider">
+      <span class="divider-line"></span>
+      @if (!collapsed()) { <span class="divider-label">Menu</span> }
+      <span class="divider-line"></span>
+    </div>
+    <nav class="nav" aria-label="Navegação principal">
+      @for (m of modules; track m.id) {
+        <a class="nav-item" [routerLink]="m.path" routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: m.path === '/dashboard' }"
+           [attr.title]="collapsed() ? m.name : null">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path [attr.d]="iconFor(m.icon)" /></svg>
+          </span>
+          @if (!collapsed()) {
+            <span class="nav-label">{{ i18n.navName(m.id, m.name) }}</span>
+            @if (m.id === 'card-creator') { <span class="nav-pill live">{{ i18n.t('nav.active') }}</span> } @if (m.id === 'api-status') { <span class="nav-pill live">API</span> }
+          }
+        </a>
+      }
+    </nav>
+    <div class="sidebar-spacer"></div>
+    <div class="sidebar-footer">
+      <div class="footer-badge">
+        <span class="dot"></span>
+        @if (!collapsed()) { <div class="footer-copy"><span class="footer-text">{{ i18n.t('nav.version') }}</span><span class="footer-sub">{{ i18n.t('nav.platformSub') }}</span></div> }
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left"><span class="eyebrow">{{ i18n.t('nav.panel') }}</span><h1 class="page-title">{{ pageTitle() }}</h1></div>
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" [attr.aria-label]="i18n.lang() === 'en' ? 'Language' : 'Idioma'">
+          <button type="button" class="lang-btn" [class.active]="i18n.lang() === 'pt'" (click)="i18n.setLang('pt')">PT</button>
+          <button type="button" class="lang-btn" [class.active]="i18n.lang() === 'en'" (click)="i18n.setLang('en')">EN</button>
+        </div>
+        <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-label]="theme() === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'" [attr.title]="theme() === 'dark' ? 'Mudar para Tema Claro' : 'Mudar para Tema Escuro'">
+          <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            @if (theme() === 'dark') { <path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12Zm0-16v2m0 16v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M2 12h2m16 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" /> }
+            @else { <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8Z" /> }
+          </svg>
+          @if (!collapsed()) {
+            <span class="theme-label">{{ theme() === 'dark' ? (i18n.lang() === 'en' ? 'Dark Mode' : 'Tema Escuro') : (i18n.lang() === 'en' ? 'Light Mode' : 'Tema Claro') }}</span>
+          }
+        </button>
+        <div class="topbar-tag"><span class="topbar-tag-dot"></span><span>UFC Analytics</span></div>
+      </div>
+    </header>
+    <main class="content"><router-outlet /></main>
+  </div>
+</div>
