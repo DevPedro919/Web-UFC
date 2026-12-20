@@ -6,11 +6,9 @@ import com.ufc.analytics.shared.domain.DataConflict;
 import com.ufc.analytics.shared.domain.FightRecord;
 import com.ufc.analytics.shared.exception.ResourceNotFoundException;
 import com.ufc.analytics.shared.repository.AthleteRepository;
-import com.ufc.analytics.shared.repository.AthleteValenceRepository;
 import com.ufc.analytics.shared.repository.AuditEntryRepository;
 import com.ufc.analytics.shared.repository.DataConflictRepository;
 import com.ufc.analytics.shared.repository.FightRecordRepository;
-import com.ufc.analytics.shared.repository.RankingEntryRepository;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -22,21 +20,15 @@ public class DataGovernanceService {
     private final DataConflictRepository conflictRepository;
     private final AthleteRepository athleteRepository;
     private final FightRecordRepository fightRecordRepository;
-    private final RankingEntryRepository rankingEntryRepository;
-    private final AthleteValenceRepository valenceRepository;
     private final AuditEntryRepository auditRepository;
 
     public DataGovernanceService(DataConflictRepository conflictRepository,
                                  AthleteRepository athleteRepository,
                                  FightRecordRepository fightRecordRepository,
-                                 RankingEntryRepository rankingEntryRepository,
-                                 AthleteValenceRepository valenceRepository,
                                  AuditEntryRepository auditRepository) {
         this.conflictRepository = conflictRepository;
         this.athleteRepository = athleteRepository;
         this.fightRecordRepository = fightRecordRepository;
-        this.rankingEntryRepository = rankingEntryRepository;
-        this.valenceRepository = valenceRepository;
         this.auditRepository = auditRepository;
     }
 

@@ -44,22 +44,28 @@ public class AthleteController {
     }
 
     @GetMapping
-    @Operation(summary = "Lista/busca atletas", description = "Busca por nome, apelido ou nacionalidade com filtros por categoria, situação, campeão/ex-campeão e ordenação padronizada (API-27, API-34).")
+    @Operation(summary = "Lista/busca atletas", description = "Busca por nome, apelido ou nacionalidade com filtros por categoria, situacao, campeao/ex-campeao, nacionalidade e ordenacao padronizada.")
     public ApiResponse<List<AthleteDto>> list(
             @RequestParam(required = false) String q,
             @RequestParam(required = false) String division,
             @RequestParam(required = false) AthleteStatus status,
             @RequestParam(required = false) Boolean champion,
             @RequestParam(required = false) Boolean formerChampion,
+            @RequestParam(required = false) String nationality,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size,
             @RequestParam(defaultValue = "name") String sort,
             @RequestParam(defaultValue = "asc") String dir) {
-        Page<AthleteDto> result = athleteService.search(q, division, status, champion, formerChampion, page, size, sort, dir);
+        Page<AthleteDto> result = athleteService.search(q, division, status, champion, formerChampion, nationality, page, size, sort, dir);
         return ApiResponse.of(result.getContent(),
                 new ApiResponse.Meta(result.getNumber(), result.getSize(), result.getTotalElements(), result.getTotalPages()));
     }
 
+    @GetMapping("/nationalities")
+    @Operation(summary = "Lista nacionalidades disponiveis", description = "Retorna as nacionalidades distintas cadastradas para uso em filtros do simulador/card builder.")
+    public ApiResponse<List<String>> nationalities() {
+        return ApiResponse.of(athleteService.listNationalities());
+    }
     @GetMapping("/{publicId}")
     @Operation(summary = "Perfil do atleta")
     public ApiResponse<AthleteDto> get(@PathVariable String publicId) {

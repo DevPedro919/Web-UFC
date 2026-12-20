@@ -22,17 +22,33 @@ public interface AthleteRepository extends JpaRepository<Athlete, Long> {
               and (:status is null or a.status = :status)
               and (:champion is null or coalesce(a.champion, false) = :champion)
               and (:formerChampion is null or coalesce(a.formerChampion, false) = :formerChampion)
+              and (:nationality is null or :nationality = ''
+                    or (:nationality = '__MISSING__' and (a.nationality is null or trim(a.nationality) = ''))
+                    or (:nationality <> '__MISSING__' and lower(a.nationality) = lower(:nationality)))
             """)
     Page<Athlete> search(@Param("q") String q,
                          @Param("division") String division,
                          @Param("status") AthleteStatus status,
                          @Param("champion") Boolean champion,
                          @Param("formerChampion") Boolean formerChampion,
+                         @Param("nationality") String nationality,
                          Pageable pageable);
 
     default Page<Athlete> search(String q, String division, AthleteStatus status, Pageable pageable) {
-        return search(q, division, status, null, null, pageable);
+        return search(q, division, status, null, null, null, pageable);
     }
+
+    default Page<Athlete> search(String q, String division, AthleteStatus status,
+                                 Boolean champion, Boolean formerChampion, Pageable pageable) {
+        return search(q, division, status, champion, formerChampion, null, pageable);
+    }
+
+    @Query("""
+            select distinct a.nationality from Athlete a
+            where a.nationality is not null and trim(a.nationality) <> ''
+            order by a.nationality asc
+            """)
+    java.util.List<String> findDistinctNationalities();
 
     @Query("""
             select a.division,

@@ -62,4 +62,16 @@ public interface FightRecordRepository extends JpaRepository<FightRecord, Long> 
             order by f.eventDate desc
             """)
     List<Object[]> findAllUfcFightResultsOrdered();
+
+    @Query("""
+            select f from FightRecord f
+            join fetch f.athlete a
+            where f.eventDate is not null
+              and f.eventName is not null
+              and (f.isUfcFight = true or f.contenderSeries = true)
+              and f.eventDate <= :today
+            order by f.eventDate desc, f.id desc
+            """)
+    List<FightRecord> findRecentEventFights(@Param("today") LocalDate today, Pageable pageable);
 }
+

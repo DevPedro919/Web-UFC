@@ -135,7 +135,14 @@
                 <option value="RETIRED">Aposentado</option>
               </select>
             </div>
-            <label class="chk"><input type="checkbox" [ngModel]="filterChampionOnly()" (ngModelChange)="filterChampionOnly.set($event); searchAthletes()" /> Mostrar apenas campeões</label>
+            <div class="filter-row">
+              <select [ngModel]="filterNationality()" (ngModelChange)="filterNationality.set($event); searchAthletes()">
+                <option value="">Todas nacionalidades</option>
+                <option value="__MISSING__">Sem país cadastrado</option>
+                @for (n of nationalityOptions(); track n) { <option [value]="n">{{ n }}</option> }
+              </select>
+              <label class="chk"><input type="checkbox" [ngModel]="filterChampionOnly()" (ngModelChange)="filterChampionOnly.set($event); searchAthletes()" /> Mostrar apenas campeões</label>
+            </div>
           </div>
 
           <div class="fighter-pool">
@@ -145,7 +152,7 @@
                 <div class="pool-info">
                   <strong>{{ a.name }}</strong>
                   <span>
-                    {{ a.division || '-' }} · {{ recordText(a) }}
+                    {{ a.division || '-' }} · {{ a.nationality || 'Sem país' }} · {{ recordText(a) }}
                     @if (a.champion) { · <b class="gold">🏆 C</b> } @else if (a.rankingPosition) { · #{{ a.rankingPosition }} }
                   </span>
                 </div>
@@ -154,6 +161,8 @@
                   <button type="button" class="btn-corner b" [class.on]="fighterB()?.publicId === a.publicId" (click)="pickCorner('B', a)">B</button>
                 </div>
               </div>
+            } @empty {
+              <div class="empty-stage">Nenhum lutador encontrado com os filtros selecionados.</div>
             }
           </div>
         </div>
@@ -283,24 +292,40 @@
               <div class="segment-group">
                 <div class="segment-header"><span>CARD PRINCIPAL</span><small>Main Event sempre no topo</small></div>
                 @for (f of mainCardFights(); track f.tempId; let idx = $index) {
-                  <div class="fight-item grouped" [class.title-bout]="f.titleFight" [class.is-main]="f.boutType === 'MAIN_EVENT'" [class.is-editing]="editingFightTempId() === f.tempId">
+                  <div class="fight-item grouped fight-card" [class.title-bout]="f.titleFight" [class.is-main]="f.boutType === 'MAIN_EVENT'" [class.is-editing]="editingFightTempId() === f.tempId">
                     <span class="order-num">#{{ idx + 1 }}</span>
-                    <div class="fight-body">
-                      <strong>{{ f.fighterA.name }} <span class="vs-inline">vs</span> {{ f.fighterB.name }}</strong>
-                      <div class="fight-chips">
-                        <span class="chip">{{ boutLabel(f.boutType) }}</span>
-                        <span class="chip">{{ f.division }}</span>
-                        <span class="chip">{{ f.scheduledRounds }}R</span>
-                        <span class="chip">{{ statusBadgeLabel(f.fightStatus) }}</span>
-                        @if (f.titleFight) { <span class="chip gold">🏆 Cinturão</span> }
-                        @if (f.isBackup) { <span class="chip warn">BACKUP</span> }
+                    <div class="fight-matchup">
+                      <div class="fight-fighter side-a">
+                        <img class="fight-avatar" [src]="photo(f.fighterA)" [alt]="f.fighterA.name" loading="lazy" (error)="onImgError($event)" />
+                        <div class="fight-fighter-meta">
+                          <strong>{{ f.fighterA.name }}</strong>
+                          <small>{{ f.fighterA.nationality || f.fighterA.division || 'Corner A' }}</small>
+                        </div>
+                      </div>
+                      <div class="fight-center">
+                        <span class="vs-badge">VS</span>
+                        <div class="fight-chips">
+                          <span class="chip chip-bout">{{ boutLabel(f.boutType) }}</span>
+                          <span class="chip">{{ f.division }}</span>
+                          <span class="chip">{{ f.scheduledRounds }}R</span>
+                          <span class="chip" [class.chip-confirmed]="f.fightStatus==='CONFIRMED'" [class.chip-rumor]="f.fightStatus==='RUMORED'" [class.chip-dream]="f.fightStatus==='DREAM'">{{ statusBadgeLabel(f.fightStatus) }}</span>
+                          @if (f.titleFight) { <span class="chip gold">Cinturão</span> }
+                          @if (f.isBackup) { <span class="chip warn">BACKUP</span> }
+                        </div>
+                      </div>
+                      <div class="fight-fighter side-b">
+                        <div class="fight-fighter-meta align-right">
+                          <strong>{{ f.fighterB.name }}</strong>
+                          <small>{{ f.fighterB.nationality || f.fighterB.division || 'Corner B' }}</small>
+                        </div>
+                        <img class="fight-avatar" [src]="photo(f.fighterB)" [alt]="f.fighterB.name" loading="lazy" (error)="onImgError($event)" />
                       </div>
                     </div>
                     <div class="fight-actions">
-                      <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">✎</button>
-                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)">↑</button>
-                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)">↓</button>
-                      <button type="button" class="btn-tiny danger" (click)="removeFightById(f.tempId)">✕</button>
+                      <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">Editar</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)" title="Mover para cima">↑</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)" title="Mover para baixo">↓</button>
+                      <button type="button" class="btn-tiny danger" (click)="removeFightById(f.tempId)" title="Remover">✕</button>
                     </div>
                   </div>
                 }
@@ -308,26 +333,42 @@
             }
 
             @if (prelimsFights().length) {
-              <div class="segment-divider"><span>CARD PRELIMINAR</span></div>
               <div class="segment-group">
+                <div class="segment-header"><span>CARD PRELIMINAR</span><small>Prelims em ordem</small></div>
                 @for (f of prelimsFights(); track f.tempId; let idx = $index) {
-                  <div class="fight-item grouped" [class.title-bout]="f.titleFight" [class.is-editing]="editingFightTempId() === f.tempId">
+                  <div class="fight-item grouped fight-card" [class.title-bout]="f.titleFight" [class.is-editing]="editingFightTempId() === f.tempId">
                     <span class="order-num">P{{ idx + 1 }}</span>
-                    <div class="fight-body">
-                      <strong>{{ f.fighterA.name }} <span class="vs-inline">vs</span> {{ f.fighterB.name }}</strong>
-                      <div class="fight-chips">
-                        <span class="chip">{{ boutLabel(f.boutType) }}</span>
-                        <span class="chip">{{ f.division }}</span>
-                        <span class="chip">{{ f.scheduledRounds }}R</span>
-                        <span class="chip">{{ statusBadgeLabel(f.fightStatus) }}</span>
-                        @if (f.isBackup) { <span class="chip warn">BACKUP</span> }
+                    <div class="fight-matchup">
+                      <div class="fight-fighter side-a">
+                        <img class="fight-avatar" [src]="photo(f.fighterA)" [alt]="f.fighterA.name" loading="lazy" (error)="onImgError($event)" />
+                        <div class="fight-fighter-meta">
+                          <strong>{{ f.fighterA.name }}</strong>
+                          <small>{{ f.fighterA.nationality || f.fighterA.division || 'Corner A' }}</small>
+                        </div>
+                      </div>
+                      <div class="fight-center">
+                        <span class="vs-badge">VS</span>
+                        <div class="fight-chips">
+                          <span class="chip chip-bout">{{ boutLabel(f.boutType) }}</span>
+                          <span class="chip">{{ f.division }}</span>
+                          <span class="chip">{{ f.scheduledRounds }}R</span>
+                          <span class="chip" [class.chip-confirmed]="f.fightStatus==='CONFIRMED'" [class.chip-rumor]="f.fightStatus==='RUMORED'" [class.chip-dream]="f.fightStatus==='DREAM'">{{ statusBadgeLabel(f.fightStatus) }}</span>
+                          @if (f.isBackup) { <span class="chip warn">BACKUP</span> }
+                        </div>
+                      </div>
+                      <div class="fight-fighter side-b">
+                        <div class="fight-fighter-meta align-right">
+                          <strong>{{ f.fighterB.name }}</strong>
+                          <small>{{ f.fighterB.nationality || f.fighterB.division || 'Corner B' }}</small>
+                        </div>
+                        <img class="fight-avatar" [src]="photo(f.fighterB)" [alt]="f.fighterB.name" loading="lazy" (error)="onImgError($event)" />
                       </div>
                     </div>
                     <div class="fight-actions">
-                      <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">✎</button>
-                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)">↑</button>
-                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)">↓</button>
-                      <button type="button" class="btn-tiny danger" (click)="removeFightById(f.tempId)">✕</button>
+                      <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">Editar</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)" title="Mover para cima">↑</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)" title="Mover para baixo">↓</button>
+                      <button type="button" class="btn-tiny danger" (click)="removeFightById(f.tempId)" title="Remover">✕</button>
                     </div>
                   </div>
                 }
@@ -335,26 +376,42 @@
             }
 
             @if (earlyPrelimsFights().length) {
-              <div class="segment-divider"><span>PRELIMINARES INICIAIS</span></div>
               <div class="segment-group">
+                <div class="segment-header"><span>PRELIMINARES INICIAIS</span><small>Early prelims em ordem</small></div>
                 @for (f of earlyPrelimsFights(); track f.tempId; let idx = $index) {
-                  <div class="fight-item grouped" [class.title-bout]="f.titleFight" [class.is-editing]="editingFightTempId() === f.tempId">
+                  <div class="fight-item grouped fight-card" [class.title-bout]="f.titleFight" [class.is-editing]="editingFightTempId() === f.tempId">
                     <span class="order-num">E{{ idx + 1 }}</span>
-                    <div class="fight-body">
-                      <strong>{{ f.fighterA.name }} <span class="vs-inline">vs</span> {{ f.fighterB.name }}</strong>
-                      <div class="fight-chips">
-                        <span class="chip">{{ boutLabel(f.boutType) }}</span>
-                        <span class="chip">{{ f.division }}</span>
-                        <span class="chip">{{ f.scheduledRounds }}R</span>
-                        <span class="chip">{{ statusBadgeLabel(f.fightStatus) }}</span>
-                        @if (f.isBackup) { <span class="chip warn">BACKUP</span> }
+                    <div class="fight-matchup">
+                      <div class="fight-fighter side-a">
+                        <img class="fight-avatar" [src]="photo(f.fighterA)" [alt]="f.fighterA.name" loading="lazy" (error)="onImgError($event)" />
+                        <div class="fight-fighter-meta">
+                          <strong>{{ f.fighterA.name }}</strong>
+                          <small>{{ f.fighterA.nationality || f.fighterA.division || 'Corner A' }}</small>
+                        </div>
+                      </div>
+                      <div class="fight-center">
+                        <span class="vs-badge">VS</span>
+                        <div class="fight-chips">
+                          <span class="chip chip-bout">{{ boutLabel(f.boutType) }}</span>
+                          <span class="chip">{{ f.division }}</span>
+                          <span class="chip">{{ f.scheduledRounds }}R</span>
+                          <span class="chip" [class.chip-confirmed]="f.fightStatus==='CONFIRMED'" [class.chip-rumor]="f.fightStatus==='RUMORED'" [class.chip-dream]="f.fightStatus==='DREAM'">{{ statusBadgeLabel(f.fightStatus) }}</span>
+                          @if (f.isBackup) { <span class="chip warn">BACKUP</span> }
+                        </div>
+                      </div>
+                      <div class="fight-fighter side-b">
+                        <div class="fight-fighter-meta align-right">
+                          <strong>{{ f.fighterB.name }}</strong>
+                          <small>{{ f.fighterB.nationality || f.fighterB.division || 'Corner B' }}</small>
+                        </div>
+                        <img class="fight-avatar" [src]="photo(f.fighterB)" [alt]="f.fighterB.name" loading="lazy" (error)="onImgError($event)" />
                       </div>
                     </div>
                     <div class="fight-actions">
-                      <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">✎</button>
-                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)">↑</button>
-                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)">↓</button>
-                      <button type="button" class="btn-tiny danger" (click)="removeFightById(f.tempId)">✕</button>
+                      <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">Editar</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)" title="Mover para cima">↑</button>
+                      <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)" title="Mover para baixo">↓</button>
+                      <button type="button" class="btn-tiny danger" (click)="removeFightById(f.tempId)" title="Remover">✕</button>
                     </div>
                   </div>
                 }

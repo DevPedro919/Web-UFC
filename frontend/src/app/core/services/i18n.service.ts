@@ -10,6 +10,7 @@ const DICT: Record<AppLang, Record<string, string>> = {
     'nav.savedCards': 'Cards Salvos',
     'nav.rankings': 'Rankings',
     'nav.apiStatus': 'Status da API',
+    'nav.pastEvents': 'Eventos Anteriores',
     'nav.active': 'Ativo',
     'nav.brandTag': 'Inteligência em combate',
     'nav.version': 'Versão 1.0',
@@ -33,7 +34,7 @@ const DICT: Record<AppLang, Record<string, string>> = {
     'cc.analyzeCard': 'Calcular Nota do Card',
     'cc.simFight': 'Simular Luta Atual',
     'cc.simCard': 'Simular Card Completo',
-    'cc.mediaRank': 'Mídia',
+    'cc.mediaRank': 'Média',
     'cc.metaRank': 'Meta (P4P)',
   },
   en: {
@@ -43,6 +44,7 @@ const DICT: Record<AppLang, Record<string, string>> = {
     'nav.savedCards': 'Saved Cards',
     'nav.rankings': 'Rankings',
     'nav.apiStatus': 'API Status',
+    'nav.pastEvents': 'Past Events',
     'nav.active': 'Live',
     'nav.brandTag': 'Combat intelligence',
     'nav.version': 'Version 1.0',
@@ -100,8 +102,10 @@ export class I18nService {
       'card-creator': 'nav.cardCreator',
       'saved-cards': 'nav.savedCards',
       rankings: 'nav.rankings',
+      'past-events': 'nav.pastEvents',
       'api-status': 'nav.apiStatus',
     };
     return map[id] ? this.t(map[id]) : fallback;
   }
 }
+

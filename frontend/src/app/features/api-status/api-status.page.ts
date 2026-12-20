@@ -64,7 +64,7 @@ export class ApiStatusPage implements OnInit {
     if (this.syncing()) return;
     this.syncing.set(true);
     this.syncMessage.set('Verificando novos eventos e lutas...');
-    this.api.syncLive(15).subscribe({
+    this.api.syncLive(60).subscribe({
       next: (res: any) => {
         const msg = res?.data?.message || 'Atualização concluída.';
         this.syncMessage.set(msg);

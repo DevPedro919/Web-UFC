@@ -172,13 +172,11 @@ public class FightLabImportService {
                 String publicId = externalId != null ? "ath_" + externalId : "ath_" + labId;
 
                 Athlete a = byPublicId.get(publicId);
-                boolean isNew = false;
                 if (a == null) {
                     a = new Athlete();
                     a.setPublicId(publicId);
                     a.setStatus(AthleteStatus.INACTIVE);
                     a.setCreatedAt(now);
-                    isNew = true;
                     created++;
                 }
                 if (isBlank(a.getName())) a.setName(trim(rs.getString("name")));

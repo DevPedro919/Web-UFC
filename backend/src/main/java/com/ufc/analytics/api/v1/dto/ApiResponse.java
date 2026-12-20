@@ -1,7 +1,6 @@
 package com.ufc.analytics.api.v1.dto;
 
 import java.time.Instant;
-import java.util.List;
 
 public record ApiResponse<T>(
         T data,

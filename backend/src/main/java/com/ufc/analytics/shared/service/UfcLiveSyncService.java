@@ -77,7 +77,7 @@ public class UfcLiveSyncService {
     @Transactional(readOnly = true)
     public Map<String, Object> checkUpdates() {
         LocalDate today = LocalDate.now();
-        LocalDate from = today.minusDays(60);
+        LocalDate from = today.minusDays(365);
         String url = String.format(SCOREBOARD_URL, from.format(ESPN_RANGE_FMT), today.format(ESPN_RANGE_FMT));
         List<RemoteEvent> remote = parseScoreboardEvents(fetchJson(url));
         Set<String> knownKeys = knownEventKeys();
@@ -117,11 +117,11 @@ public class UfcLiveSyncService {
 
         try {
             LocalDate today = LocalDate.now();
-            LocalDate from = today.minusDays(60);
+            LocalDate from = today.minusDays(365);
             String url = String.format(SCOREBOARD_URL, from.format(ESPN_RANGE_FMT), today.format(ESPN_RANGE_FMT));
             List<RemoteEvent> remote = parseScoreboardEvents(fetchJson(url)).stream()
                     .filter(RemoteEvent::completed)
-                    .limit(Math.max(1, Math.min(maxEvents, 25)))
+                    .limit(Math.max(1, Math.min(maxEvents, 100)))
                     .toList();
 
             run.setTotalRead(remote.size());
@@ -133,7 +133,9 @@ public class UfcLiveSyncService {
 
             Map<String, Athlete> athletesByName = new HashMap<>();
             for (Athlete a : athleteRepository.findAll()) {
-                athletesByName.putIfAbsent(a.getName().trim().toLowerCase(Locale.ROOT), a);
+                if (a.getName() != null) {
+                    athletesByName.putIfAbsent(normalizeName(a.getName()), a);
+                }
             }
 
             int eventsCreated = 0;
@@ -165,20 +167,20 @@ public class UfcLiveSyncService {
 
                 boolean isDwcs = FightIngestionService.isContenderEvent(re.name(), null);
                 for (ParsedFight pf : re.fights()) {
-                    Athlete a = athletesByName.get(pf.fighterA().toLowerCase(Locale.ROOT));
+                    Athlete a = athletesByName.get(normalizeName(pf.fighterA()));
                     if (a == null) {
                         a = createNewAthlete(pf.fighterA(), pf.division(), pf.recordA(), url, now);
-                        athletesByName.put(pf.fighterA().toLowerCase(Locale.ROOT), a);
+                        athletesByName.put(normalizeName(pf.fighterA()), a);
                         athletesCreated++;
                     } else if (applyRecordIfChanged(a, pf.recordA(), now)) {
                         athleteRepository.save(a);
                         athletesUpdated++;
                     }
 
-                    Athlete b = athletesByName.get(pf.fighterB().toLowerCase(Locale.ROOT));
+                    Athlete b = athletesByName.get(normalizeName(pf.fighterB()));
                     if (b == null) {
                         b = createNewAthlete(pf.fighterB(), pf.division(), pf.recordB(), url, now);
-                        athletesByName.put(pf.fighterB().toLowerCase(Locale.ROOT), b);
+                        athletesByName.put(normalizeName(pf.fighterB()), b);
                         athletesCreated++;
                     } else if (applyRecordIfChanged(b, pf.recordB(), now)) {
                         athleteRepository.save(b);
@@ -286,6 +288,120 @@ public class UfcLiveSyncService {
             if (t.contains("decision")) return FightMethod.DECISION_UNANIMOUS;
         }
         return null;
+    }
+
+    @Transactional
+    public Map<String, Object> syncDwcs2026() {
+        Instant now = Instant.now();
+        int athletesCreated = 0;
+        int athletesActivated = 0;
+        int fightsCreated = 0;
+        int eventsCreated = 0;
+
+        try (InputStream is = getClass().getClassLoader().getResourceAsStream("data/dwcs_2026_fights.json")) {
+            if (is == null) {
+                throw new IllegalStateException("Arquivo data/dwcs_2026_fights.json não encontrado.");
+            }
+            JsonNode root = objectMapper.readTree(is);
+            Map<String, Athlete> byName = new HashMap<>();
+            for (Athlete a : athleteRepository.findAll()) {
+                if (a.getName() != null) byName.putIfAbsent(normalizeName(a.getName()), a);
+            }
+            Map<String, RealEvent> existingEvents = new HashMap<>();
+            for (RealEvent e : realEventRepository.findAll()) {
+                existingEvents.put(eventKey(e.getName(), e.getEventDate()), e);
+            }
+            Arena apex = resolveOrCreateArena("UFC Apex", "Las Vegas", "United States", now);
+
+            for (JsonNode item : root) {
+                int week = item.path("week").asInt(0);
+                String dateStr = item.path("date").asText("");
+                LocalDate date = dateStr.isBlank() ? LocalDate.of(2026, 8, 11) : LocalDate.parse(dateStr);
+                String division = item.path("division").asText("Catchweight").trim();
+                String winnerName = item.path("winner").asText("").trim();
+                String loserName = item.path("loser").asText("").trim();
+                String methodText = item.path("method").asText("");
+                Integer round = item.path("round").asInt(0) > 0 ? item.path("round").asInt() : null;
+                String time = item.path("time").asText("");
+                if (winnerName.isBlank() || loserName.isBlank()) continue;
+
+                String evName = "Dana White's Contender Series 2026 - Week " + week;
+                String evKey = eventKey(evName, date);
+                RealEvent ev = existingEvents.get(evKey);
+                if (ev == null) {
+                    ev = new RealEvent();
+                    ev.setPublicId("evt_" + UUID.randomUUID().toString().replace("-", "").substring(0, 12));
+                    ev.setName(evName);
+                    ev.setEventDate(date);
+                    ev.setArena(apex);
+                    ev.setCity("Las Vegas");
+                    ev.setCountry("United States");
+                    ev.setSourceName("dwcs-2026-season-10");
+                    ev.setSourceUrl("https://en.wikipedia.org/wiki/Dana_White%27s_Contender_Series_season_10");
+                    ev.setCollectedAt(now);
+                    ev.setValidatedAt(now);
+                    ev = realEventRepository.save(ev);
+                    existingEvents.put(evKey, ev);
+                    eventsCreated++;
+                }
+
+                Athlete winner = byName.get(normalizeName(winnerName));
+                if (winner == null) {
+                    winner = createNewAthlete(winnerName, division, "1-0-0", "https://en.wikipedia.org/wiki/Dana_White%27s_Contender_Series_season_10", now);
+                    byName.put(normalizeName(winnerName), winner);
+                    athletesCreated++;
+                } else {
+                    boolean changed = false;
+                    if (winner.getStatus() != AthleteStatus.ACTIVE) { winner.setStatus(AthleteStatus.ACTIVE); changed = true; }
+                    if (winner.getDivision() == null || winner.getDivision().isBlank()) { winner.setDivision(division); changed = true; }
+                    if (changed) { athleteRepository.save(winner); athletesActivated++; }
+                }
+
+                Athlete loser = byName.get(normalizeName(loserName));
+                if (loser == null) {
+                    loser = createNewAthlete(loserName, division, "0-1-0", "https://en.wikipedia.org/wiki/Dana_White%27s_Contender_Series_season_10", now);
+                    byName.put(normalizeName(loserName), loser);
+                    athletesCreated++;
+                } else {
+                    boolean changed = false;
+                    if (loser.getStatus() != AthleteStatus.ACTIVE) { loser.setStatus(AthleteStatus.ACTIVE); changed = true; }
+                    if (loser.getDivision() == null || loser.getDivision().isBlank()) { loser.setDivision(division); changed = true; }
+                    if (changed) { athleteRepository.save(loser); athletesActivated++; }
+                }
+
+                FightMethod fm = parseDwcsMethod(methodText);
+                RemoteEvent re = new RemoteEvent(evName, date, true, "UFC Apex", "Las Vegas", "United States", List.of());
+                ParsedFight pf = new ParsedFight(winnerName, loserName, true, false, division, fm, round, time, null, null);
+                fightsCreated += saveFightIfAbsent(winner, loser.getName(), re, pf, FightResult.WIN, true, "https://en.wikipedia.org/wiki/Dana_White%27s_Contender_Series_season_10", now);
+                fightsCreated += saveFightIfAbsent(loser, winner.getName(), re, pf, FightResult.LOSS, true, "https://en.wikipedia.org/wiki/Dana_White%27s_Contender_Series_season_10", now);
+            }
+        } catch (Exception e) {
+            throw new IllegalStateException("Erro ao sincronizar DWCS 2026: " + e.getMessage(), e);
+        }
+
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("eventsCreated", eventsCreated);
+        out.put("athletesCreated", athletesCreated);
+        out.put("athletesActivated", athletesActivated);
+        out.put("fightsCreated", fightsCreated);
+        return out;
+    }
+
+    private FightMethod parseDwcsMethod(String text) {
+        String t = text == null ? "" : text.toLowerCase(Locale.ROOT);
+        if (t.contains("tko")) return FightMethod.TECHNICAL_KNOCKOUT;
+        if (t.contains("ko")) return FightMethod.KNOCKOUT;
+        if (t.contains("submission")) return FightMethod.SUBMISSION;
+        if (t.contains("split")) return FightMethod.DECISION_SPLIT;
+        if (t.contains("majority")) return FightMethod.DECISION_MAJORITY;
+        if (t.contains("decision")) return FightMethod.DECISION_UNANIMOUS;
+        return null;
+    }
+
+    private String normalizeName(String raw) {
+        if (raw == null) return "";
+        String nfd = java.text.Normalizer.normalize(raw, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+        return nfd.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9\\s]", " ").replaceAll("\\s+", " ").trim();
     }
 
     private String extractRecordSummary(JsonNode records) {

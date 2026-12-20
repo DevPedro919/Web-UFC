@@ -58,15 +58,29 @@ public class AthleteService {
     private static final Set<String> ALLOWED_SORTS = Set.of("name", "rankingPosition", "wins", "updatedAt");
 
     public Page<AthleteDto> search(String q, String division, AthleteStatus status, int page, int size) {
-        return search(q, division, status, null, null, page, size, "name", "asc");
+        return search(q, division, status, null, null, null, page, size, "name", "asc");
     }
 
     public Page<AthleteDto> search(String q, String division, AthleteStatus status,
                                    Boolean champion, Boolean formerChampion,
                                    int page, int size, String sort, String dir) {
+        return search(q, division, status, champion, formerChampion, null, page, size, sort, dir);
+    }
+
+    public Page<AthleteDto> search(String q, String division, AthleteStatus status,
+                                   Boolean champion, Boolean formerChampion, String nationality,
+                                   int page, int size, String sort, String dir) {
         Pageable pageable = SortUtils.buildPageable(page, size, sort, dir, "name", Sort.Direction.ASC, ALLOWED_SORTS);
-        return athleteRepository.search(blankToNull(q), blankToNull(division), status, champion, formerChampion, pageable)
+        return athleteRepository.search(blankToNull(q), blankToNull(division), status, champion, formerChampion, blankToNull(nationality), pageable)
                 .map(DtoMapper::toDto);
+    }
+
+    public List<String> listNationalities() {
+        return athleteRepository.findDistinctNationalities().stream()
+                .filter(v -> v != null && !v.isBlank())
+                .map(String::trim)
+                .distinct()
+                .toList();
     }
 
     public AthleteDto getByPublicId(String publicId) {

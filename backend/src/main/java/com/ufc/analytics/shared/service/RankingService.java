@@ -1,7 +1,6 @@
 package com.ufc.analytics.shared.service;
 
 import com.ufc.analytics.api.v1.dto.ApiResponse;
-import com.ufc.analytics.api.v1.support.SortUtils;
 import com.ufc.analytics.shared.domain.Athlete;
 import com.ufc.analytics.shared.domain.AthleteValence;
 import com.ufc.analytics.shared.domain.RankingEntry;

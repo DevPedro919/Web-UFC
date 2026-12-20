@@ -27,6 +27,12 @@ export const routes: Routes = [
       import('./features/rankings/rankings.page').then((m) => m.RankingsPage)
   },
   {
+    path: 'past-events',
+    title: 'UFC Analytics | Eventos Anteriores',
+    loadComponent: () =>
+      import('./features/past-events/past-events.page').then((m) => m.PastEventsPage)
+  },
+  {
     path: 'api-status',
     title: 'UFC Analytics | Status da API',
     loadComponent: () =>
@@ -34,3 +40,4 @@ export const routes: Routes = [
   },
   { path: '**', redirectTo: 'dashboard' }
 ];
+

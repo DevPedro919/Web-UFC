@@ -1,0 +1,492 @@
+﻿[
+    {
+        "week":  1,
+        "date":  "2026-08-11",
+        "division":  "Heavyweight",
+        "winner":  "Anthony Wint",
+        "loser":  "Matt Adams",
+        "method":  "TKO (punches)",
+        "round":  "1",
+        "time":  "0:34"
+    },
+    {
+        "week":  1,
+        "date":  "2026-08-11",
+        "division":  "Lightweight",
+        "winner":  "Abe Alsaghir",
+        "loser":  "Fabrizio Escarrega",
+        "method":  "Decision (split) (27–30, 29–28, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  1,
+        "date":  "2026-08-11",
+        "division":  "Flyweight",
+        "winner":  "Bilal Hasan",
+        "loser":  "Mridul Saikia",
+        "method":  "TKO (punches)",
+        "round":  "1",
+        "time":  "0:45"
+    },
+    {
+        "week":  1,
+        "date":  "2026-08-11",
+        "division":  "Featherweight",
+        "winner":  "Tom Pagliarulo",
+        "loser":  "Ananias Mulumba",
+        "method":  "TKO (punches)",
+        "round":  "3",
+        "time":  "4:24"
+    },
+    {
+        "week":  1,
+        "date":  "2026-08-11",
+        "division":  "Middleweight",
+        "winner":  "Joseph Kropschot",
+        "loser":  "Jonathan Kunneman",
+        "method":  "Decision (unanimous) (30–27, 30–27, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  2,
+        "date":  "2026-08-18",
+        "division":  "Welterweight",
+        "winner":  "Kaik Brito",
+        "loser":  "Namo Fazil",
+        "method":  "KO (punch)",
+        "round":  "3",
+        "time":  "0:12"
+    },
+    {
+        "week":  2,
+        "date":  "2026-08-18",
+        "division":  "Middleweight",
+        "winner":  "Trent Miller",
+        "loser":  "Douglas Henrique Rodrigues",
+        "method":  "Technical Submission (Von Flue choke)",
+        "round":  "2",
+        "time":  "1:04"
+    },
+    {
+        "week":  2,
+        "date":  "2026-08-18",
+        "division":  "Lightweight",
+        "winner":  "Cristian Pérez",
+        "loser":  "Logan Paxton",
+        "method":  "TKO (punches)",
+        "round":  "2",
+        "time":  "1:06"
+    },
+    {
+        "week":  2,
+        "date":  "2026-08-18",
+        "division":  "Light Heavyweight",
+        "winner":  "Alik Lorenz",
+        "loser":  "Mahamed Aly",
+        "method":  "KO (punches)",
+        "round":  "1",
+        "time":  "2:23"
+    },
+    {
+        "week":  2,
+        "date":  "2026-08-18",
+        "division":  "Featherweight",
+        "winner":  "Roman Puga",
+        "loser":  "Taner Trembley",
+        "method":  "Decision (unanimous) (29–28, 29–28, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  3,
+        "date":  "2026-08-25",
+        "division":  "Women\u0027s Bantamweight",
+        "winner":  "Alex Apodaca",
+        "loser":  "Bella Mir",
+        "method":  "Decision (unanimous) (29–28, 29–28, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  3,
+        "date":  "2026-08-25",
+        "division":  "Heavyweight",
+        "winner":  "Guilherme Uriel",
+        "loser":  "Mario Piazzon",
+        "method":  "Submission (guillotine choke)",
+        "round":  "1",
+        "time":  "0:50"
+    },
+    {
+        "week":  3,
+        "date":  "2026-08-25",
+        "division":  "Welterweight",
+        "winner":  "Sean Clancy Jr.",
+        "loser":  "Gary Balletto Jr.",
+        "method":  "TKO (elbows)",
+        "round":  "2",
+        "time":  "3:54"
+    },
+    {
+        "week":  3,
+        "date":  "2026-08-25",
+        "division":  "Welterweight",
+        "winner":  "Ronald Humphrey",
+        "loser":  "Alexis Miranda",
+        "method":  "Submission (rear-naked choke)",
+        "round":  "1",
+        "time":  "4:03"
+    },
+    {
+        "week":  3,
+        "date":  "2026-08-25",
+        "division":  "Middleweight",
+        "winner":  "Nick Galanti",
+        "loser":  "Carlos Petruzzella",
+        "method":  "KO (punches)",
+        "round":  "1",
+        "time":  "0:35"
+    },
+    {
+        "week":  4,
+        "date":  "2026-09-01",
+        "division":  "Welterweight",
+        "winner":  "Adam Darby",
+        "loser":  "Patrick Rivera",
+        "method":  "TKO (doctor stoppage)",
+        "round":  "3",
+        "time":  "2:42"
+    },
+    {
+        "week":  4,
+        "date":  "2026-09-01",
+        "division":  "Middleweight",
+        "winner":  "Modestino Rodrigues",
+        "loser":  "Brandon Holmes",
+        "method":  "TKO (punches)",
+        "round":  "1",
+        "time":  "0:15"
+    },
+    {
+        "week":  4,
+        "date":  "2026-09-01",
+        "division":  "Lightweight",
+        "winner":  "Silvestre Sanchez",
+        "loser":  "Liam McCraken",
+        "method":  "KO (punch)",
+        "round":  "3",
+        "time":  "2:44"
+    },
+    {
+        "week":  4,
+        "date":  "2026-09-01",
+        "division":  "Heavyweight",
+        "winner":  "Gabriel Lorenço",
+        "loser":  "Charlie Cleveland",
+        "method":  "KO (elbow and punches)",
+        "round":  "1",
+        "time":  "2:02"
+    },
+    {
+        "week":  4,
+        "date":  "2026-09-01",
+        "division":  "Lightweight",
+        "winner":  "Adam Livingston",
+        "loser":  "Hunter Smith",
+        "method":  "Decision (split) (29–28, 28–29, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  5,
+        "date":  "2026-09-08",
+        "division":  "Light Heavyweight",
+        "winner":  "Quentin Pasley",
+        "loser":  "Arlind Berisha",
+        "method":  "KO (elbows)",
+        "round":  "1",
+        "time":  "4:41"
+    },
+    {
+        "week":  5,
+        "date":  "2026-09-08",
+        "division":  "Welterweight",
+        "winner":  "Isaac Moreno",
+        "loser":  "Reginaldo Geraldo Jr.",
+        "method":  "Decision (unanimous) (29–28, 29–28, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  5,
+        "date":  "2026-09-08",
+        "division":  "Middleweight",
+        "winner":  "Martin Kozák",
+        "loser":  "Christian Echols",
+        "method":  "TKO (punches)",
+        "round":  "2",
+        "time":  "1:32"
+    },
+    {
+        "week":  5,
+        "date":  "2026-09-08",
+        "division":  "Bantamweight",
+        "winner":  "Apollo Gomes",
+        "loser":  "Kwon Won-il",
+        "method":  "Decision (unanimous) (29–28, 29–28, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  5,
+        "date":  "2026-09-08",
+        "division":  "Flyweight",
+        "winner":  "Christian Natividad",
+        "loser":  "Colton Loud",
+        "method":  "KO (punch to the body)",
+        "round":  "1",
+        "time":  "1:10"
+    },
+    {
+        "week":  6,
+        "date":  "2026-09-15",
+        "division":  "Welterweight",
+        "winner":  "Mayton Perea",
+        "loser":  "Zevan Hunt",
+        "method":  "KO (punches)",
+        "round":  "1",
+        "time":  "0:45"
+    },
+    {
+        "week":  6,
+        "date":  "2026-09-15",
+        "division":  "Middleweight",
+        "winner":  "Igor Cavalcanti",
+        "loser":  "Oscar Ravello",
+        "method":  "TKO (elbows and punches)",
+        "round":  "1",
+        "time":  "1:38"
+    },
+    {
+        "week":  6,
+        "date":  "2026-09-15",
+        "division":  "Lightweight",
+        "winner":  "Akbar Abdullaev",
+        "loser":  "Ednilson Santos",
+        "method":  "KO (punch)",
+        "round":  "1",
+        "time":  "0:19"
+    },
+    {
+        "week":  6,
+        "date":  "2026-09-15",
+        "division":  "Middleweight",
+        "winner":  "Luis Hernandez",
+        "loser":  "Hugo Guillon",
+        "method":  "Submission (rear-naked choke)",
+        "round":  "2",
+        "time":  "1:01"
+    },
+    {
+        "week":  6,
+        "date":  "2026-09-15",
+        "division":  "Featherweight",
+        "winner":  "Tyshawn Williams",
+        "loser":  "Antônio Monteiro",
+        "method":  "Decision (unanimous) (29–28, 29–27, 29–27)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  7,
+        "date":  "2026-09-22",
+        "division":  "Middleweight",
+        "winner":  "Norbert Növényi Jr.",
+        "loser":  "Theo Haig",
+        "method":  "Decision (unanimous) (29–28, 29–28, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  7,
+        "date":  "2026-09-22",
+        "division":  "Welterweight",
+        "winner":  "Alvi Dasuyev",
+        "loser":  "Jaden Ortega",
+        "method":  "Decision (unanimous) (30–27, 30–27, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  7,
+        "date":  "2026-09-22",
+        "division":  "Flyweight",
+        "winner":  "Marcos Degli",
+        "loser":  "Paris Moran",
+        "method":  "Submission (rear-naked choke)",
+        "round":  "2",
+        "time":  "4:46"
+    },
+    {
+        "week":  7,
+        "date":  "2026-09-22",
+        "division":  "Lightweight",
+        "winner":  "Piero Guaylupo",
+        "loser":  "Callum Connor",
+        "method":  "Decision (unanimous) (30–27, 30–27, 30–27)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  7,
+        "date":  "2026-09-22",
+        "division":  "Light Heavyweight",
+        "winner":  "Damian Piwowarczyk",
+        "loser":  "Emilio Quissua",
+        "method":  "TKO (punches)",
+        "round":  "1",
+        "time":  "4:55"
+    },
+    {
+        "week":  8,
+        "date":  "2026-09-29",
+        "division":  "Lightweight",
+        "winner":  "George Staines",
+        "loser":  "Loai Abushaar",
+        "method":  "KO (slam and punches)",
+        "round":  "1",
+        "time":  "1:01"
+    },
+    {
+        "week":  8,
+        "date":  "2026-09-29",
+        "division":  "Heavyweight",
+        "winner":  "Adama Diop",
+        "loser":  "Zaurbek Sabanov",
+        "method":  "TKO (punches)",
+        "round":  "2",
+        "time":  "2:13"
+    },
+    {
+        "week":  8,
+        "date":  "2026-09-29",
+        "division":  "Featherweight",
+        "winner":  "Ian Escuza",
+        "loser":  "Luca Borando",
+        "method":  "TKO (knees and punches)",
+        "round":  "1",
+        "time":  "0:32"
+    },
+    {
+        "week":  8,
+        "date":  "2026-09-29",
+        "division":  "Women\u0027s Strawweight",
+        "winner":  "Aieza Ramos Bertolso",
+        "loser":  "Camila Reynoso",
+        "method":  "Submission (brabo choke)",
+        "round":  "1",
+        "time":  "3:02"
+    },
+    {
+        "week":  9,
+        "date":  "2026-10-06",
+        "division":  "Light Heavyweight",
+        "winner":  "Preston LaGrange",
+        "loser":  "Nell Ariano",
+        "method":  "TKO (punches)",
+        "round":  "1",
+        "time":  "2:24"
+    },
+    {
+        "week":  9,
+        "date":  "2026-10-06",
+        "division":  "Welterweight",
+        "winner":  "Salhahuddin Everett",
+        "loser":  "Ozzy Martin",
+        "method":  "KO (punch)",
+        "round":  "1",
+        "time":  "1:57"
+    },
+    {
+        "week":  9,
+        "date":  "2026-10-06",
+        "division":  "Flyweight",
+        "winner":  "Roque Conceição Moreira Jr.",
+        "loser":  "Alexander Chavez",
+        "method":  "Submission (triangle choke)",
+        "round":  "1",
+        "time":  "3:37"
+    },
+    {
+        "week":  9,
+        "date":  "2026-10-06",
+        "division":  "Bantamweight",
+        "winner":  "Matheus Soares",
+        "loser":  "Ryuho Miyaguchi",
+        "method":  "TKO (punches)",
+        "round":  "1",
+        "time":  "1:03"
+    },
+    {
+        "week":  9,
+        "date":  "2026-10-06",
+        "division":  "Women\u0027s Bantamweight",
+        "winner":  "Alivia Bierley",
+        "loser":  "Summer Onley",
+        "method":  "Decision (unanimous) (30–27, 29–28, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  10,
+        "date":  "2026-10-13",
+        "division":  "Featherweight",
+        "winner":  "Erick Visconde",
+        "loser":  "Ilias Bulaid",
+        "method":  "Decision (unanimous) (30–27, 30–27, 30–27)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  10,
+        "date":  "2026-10-13",
+        "division":  "Women\u0027s Bantamweight",
+        "winner":  "Smilla Sundell",
+        "loser":  "Aline Pereira",
+        "method":  "Decision (unanimous) (29–28, 29–28, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    },
+    {
+        "week":  10,
+        "date":  "2026-10-13",
+        "division":  "Welterweight",
+        "winner":  "Luis Francischinelli",
+        "loser":  "William Rentz",
+        "method":  "TKO (punches)",
+        "round":  "1",
+        "time":  "2:18"
+    },
+    {
+        "week":  10,
+        "date":  "2026-10-13",
+        "division":  "Middleweight",
+        "winner":  "Douglas da Lapa",
+        "loser":  "Davi Cabral",
+        "method":  "TKO (punches)",
+        "round":  "3",
+        "time":  "0:19"
+    },
+    {
+        "week":  10,
+        "date":  "2026-10-13",
+        "division":  "Lightweight",
+        "winner":  "Gregory Foster",
+        "loser":  "Jason Asher",
+        "method":  "Decision (unanimous) (29–28, 29–28, 29–28)",
+        "round":  "3",
+        "time":  "5:00"
+    }
+]

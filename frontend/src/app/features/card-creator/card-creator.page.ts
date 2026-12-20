@@ -1,4 +1,4 @@
-﻿import { Component, OnDestroy, OnInit, computed, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -55,7 +55,9 @@ export class CardCreatorPage implements OnInit, OnDestroy {
   filterQuery = signal('');
   filterDivision = signal('');
   filterStatus = signal('');
+  filterNationality = signal('');
   filterChampionOnly = signal(false);
+  nationalities = signal<string[]>([]);
   athletes = signal<Athlete[]>([]);
   fighterA = signal<Athlete | null>(null);
   fighterB = signal<Athlete | null>(null);
@@ -164,6 +166,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
       },
     });
     this.api.divisions().subscribe({ next: (r: any) => this.divisions.set(r?.data || []) });
+    this.api.nationalities().subscribe({ next: (r: any) => this.nationalities.set((r?.data || []).filter((x: any) => !!x)) });
     this.api.rankings({ type: 'DIVISION', source: 'META', size: 250 }).subscribe({
       next: (r: any) => {
         const map: Record<string, number> = {};
@@ -184,6 +187,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
         q: this.filterQuery(),
         division: this.filterDivision(),
         status: this.filterStatus(),
+        nationality: this.filterNationality(),
         champion: this.filterChampionOnly() ? true : undefined,
         size: 60,
         sort: 'rankingPosition',
@@ -193,6 +197,17 @@ export class CardCreatorPage implements OnInit, OnDestroy {
         next: (r: any) => this.athletes.set(r?.data || []),
         error: () => this.errorBanner.set('Falha ao buscar atletas na API (:8080).'),
       });
+  }
+
+  nationalityOptions(): string[] {
+    const fromApi = this.nationalities();
+    if (fromApi.length) return fromApi;
+    const seen = new Set<string>();
+    for (const a of this.athletes()) {
+      const n = (a.nationality || '').trim();
+      if (n) seen.add(n);
+    }
+    return Array.from(seen).sort((a, b) => a.localeCompare(b));
   }
 
   onArenaChange(publicId: string): void {
@@ -387,6 +402,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
       this.errorBanner.set('Adicione ao menos uma luta ao card antes de gerar o PDF.');
       return;
     }
+    const fights = this.applyCardNormalization();
     const arena = this.arenas().find((a) => a.publicId === this.selectedArenaId());
     this.posterPdf.openPosterPdf({
       name: this.eventName(),
@@ -395,7 +411,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
       city: this.eventCity(),
       country: this.eventCountry(),
       arenaName: arena?.name,
-      fights: this.sortFightsHierarchically(this.fights()).map((f) => ({
+      fights: fights.map((f) => ({
         ...f,
         fighterA: {
           ...f.fighterA,
@@ -428,12 +444,40 @@ export class CardCreatorPage implements OnInit, OnDestroy {
     return [...list].sort((a, b) => (rank[a.boutType] ?? 9) - (rank[b.boutType] ?? 9));
   }
 
+  /** Garante que o card tenha Early Prelims: se não houver, move as 4 últimas lutas (do fim do card) para Early Prelims. */
+  private ensureEarlyPrelims(list: DraftFight[]): DraftFight[] {
+    const sorted = this.sortFightsHierarchically(list);
+    if (!sorted.length) return sorted;
+    if (sorted.some((f) => f.boutType === 'EARLY_PRELIMS')) return sorted;
+    const count = Math.min(4, sorted.length);
+    const cut = sorted.length - count;
+    return this.sortFightsHierarchically(
+      sorted.map((f, idx) => (idx >= cut ? { ...f, boutType: 'EARLY_PRELIMS' as const } : f)),
+    );
+  }
+
+  private applyCardNormalization(options?: { silent?: boolean }): DraftFight[] {
+    const before = this.sortFightsHierarchically(this.fights());
+    const normalized = this.ensureEarlyPrelims(before);
+    const changed = normalized.length === before.length && normalized.some((f, i) => f.boutType !== before[i]?.boutType || f.tempId !== before[i]?.tempId);
+    if (changed) {
+      this.fights.set(normalized);
+      if (!options?.silent) {
+        this.flashBanner('Card ajustado automaticamente: as últimas 4 lutas foram movidas para Early Prelims.');
+      }
+    } else if (normalized !== before) {
+      // keep sorted form
+      this.fights.set(normalized);
+    }
+    return normalized;
+  }
+
   methodBars(dist: Record<string, number> | undefined, iterations: number): Array<{ label: string; count: number; pct: number }> {
     if (!dist || !iterations) return [];
     return [
       { label: 'KO / TKO', count: dist['KO_TKO'] ?? 0, pct: Math.round(((dist['KO_TKO'] ?? 0) * 1000) / iterations) / 10 },
-      { label: 'Finalização', count: dist['SUBMISSION'] ?? 0, pct: Math.round(((dist['SUBMISSION'] ?? 0) * 1000) / iterations) / 10 },
-      { label: 'Decisão', count: dist['DECISION'] ?? 0, pct: Math.round(((dist['DECISION'] ?? 0) * 1000) / iterations) / 10 },
+      { label: 'Finaliza��o', count: dist['SUBMISSION'] ?? 0, pct: Math.round(((dist['SUBMISSION'] ?? 0) * 1000) / iterations) / 10 },
+      { label: 'Decis�o', count: dist['DECISION'] ?? 0, pct: Math.round(((dist['DECISION'] ?? 0) * 1000) / iterations) / 10 },
     ];
   }
 
@@ -498,6 +542,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
       this.errorBanner.set('Informe o nome do evento.');
       return;
     }
+    const fights = this.applyCardNormalization();
     const payload = {
       name: this.eventName().trim(),
       type: this.eventType(),
@@ -506,7 +551,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
       city: this.eventCity() || null,
       arenaPublicId: this.selectedArenaId() || null,
       notes: this.eventNotes() || null,
-      fights: this.fights().map((f, idx) => ({
+      fights: fights.map((f, idx) => ({
         boutType: f.boutType,
         orderIndex: idx + 1,
         scheduledRounds: f.scheduledRounds,
@@ -531,7 +576,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
         if (saved) {
           this.editingCardId.set(saved.publicId);
           this.currentVersion.set(saved.version);
-          this.flashBanner(this.i18n.lang() === 'en' ? 'Changes saved.' : 'Alteração salva com sucesso.');
+          this.flashBanner(this.i18n.lang() === 'en' ? 'Changes saved.' : 'Altera��o salva com sucesso.');
           this.loadSavedCards();
           this.loadVersions(saved.publicId);
           if (afterSave) afterSave(saved.publicId);
@@ -590,7 +635,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
                 fighterB: b,
               },
             ]);
-            this.flashBanner(`Sugestão adicionada: ${a.name} vs ${b.name}.`);
+            this.flashBanner(`Sugest�o adicionada: ${a.name} vs ${b.name}.`);
           },
         });
       },
@@ -622,6 +667,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
       this.errorBanner.set('Adicione ao menos uma luta antes de simular o card.');
       return;
     }
+    this.applyCardNormalization();
     this.saveCard((cardId) => {
       this.stopSimPolling();
       this.api.startCardSimulation(cardId, this.simIterations(), this.simSeed()).subscribe({
@@ -744,7 +790,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
       { label: 'Wrestling', value: v.wrestling },
       { label: 'Jiu-Jitsu', value: v.jiuJitsu },
       { label: 'Def. Quedas', value: v.takedownDefense },
-      { label: 'Resistência', value: v.stamina },
+      { label: 'Resist�ncia', value: v.stamina },
       { label: 'Def. Golpes', value: v.strikingDefense },
       { label: 'Poder KO', value: v.knockoutPower },
     ];
@@ -778,11 +824,11 @@ export class CardCreatorPage implements OnInit, OnDestroy {
 
   realismLabel(r: string): string {
     const m: Record<string, string> = {
-      MUITO_REALISTA: '🟢 Muito realista',
-      REALISTA: '🟢 Realista',
-      POSSIVEL: '🟡 Possível',
-      IMPROVAVEL: '🟠 Improvável',
-      MUITO_IMPROVAVEL: '🔴 Muito improvável',
+      MUITO_REALISTA: '?? Muito realista',
+      REALISTA: '?? Realista',
+      POSSIVEL: '?? Poss�vel',
+      IMPROVAVEL: '?? Improv�vel',
+      MUITO_IMPROVAVEL: '?? Muito improv�vel',
     };
     return m[r] || r;
   }

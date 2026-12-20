@@ -8,6 +8,7 @@ import com.ufc.analytics.api.v1.dto.PhotoIngestRequest;
 import com.ufc.analytics.shared.service.IngestionService;
 import com.ufc.analytics.shared.service.NationalityIngestionService;
 import com.ufc.analytics.shared.service.PhotoIngestionService;
+import com.ufc.analytics.shared.service.UfcLiveSyncService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -26,13 +27,16 @@ public class IngestionController {
     private final IngestionService ingestionService;
     private final PhotoIngestionService photoIngestionService;
     private final NationalityIngestionService nationalityIngestionService;
+    private final UfcLiveSyncService ufcLiveSyncService;
 
     public IngestionController(IngestionService ingestionService,
                                PhotoIngestionService photoIngestionService,
-                               NationalityIngestionService nationalityIngestionService) {
+                               NationalityIngestionService nationalityIngestionService,
+                               UfcLiveSyncService ufcLiveSyncService) {
         this.ingestionService = ingestionService;
         this.photoIngestionService = photoIngestionService;
         this.nationalityIngestionService = nationalityIngestionService;
+        this.ufcLiveSyncService = ufcLiveSyncService;
     }
 
     @PostMapping("/nationalities")
@@ -69,5 +73,11 @@ public class IngestionController {
     @Operation(summary = "Indicador de completude da base de atletas")
     public ApiResponse<Map<String, Object>> athleteQuality() {
         return ApiResponse.of(ingestionService.qualityReport());
+    }
+
+    @PostMapping("/sync-dwcs-2026")
+    @Operation(summary = "Importa todos os lutadores e lutas das 10 semanas do DWCS 2026 (Season 10)")
+    public ApiResponse<Map<String, Object>> syncDwcs2026() {
+        return ApiResponse.of(ufcLiveSyncService.syncDwcs2026());
     }
 }

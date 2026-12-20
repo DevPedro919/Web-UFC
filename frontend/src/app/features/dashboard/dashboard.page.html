@@ -1,4 +1,4 @@
-﻿<section class="dashboard">
+<section class="dashboard">
   <section class="hero">
     <div class="hero-main">
       <p class="kicker">
@@ -72,9 +72,21 @@
       <span class="card-cta">{{ i18n.lang() === 'en' ? 'View cards →' : 'Ver cards →' }}</span>
     </a>
 
-    <a class="module-card" routerLink="/api-status">
+    <a class="module-card" routerLink="/past-events">
       <div class="card-top">
         <span class="card-index">03</span>
+        <span class="card-badge">{{ i18n.lang() === 'en' ? 'Results' : 'Resultados' }}</span>
+      </div>
+      <h3>{{ i18n.lang() === 'en' ? 'Past Events' : 'Eventos Anteriores' }}</h3>
+      <p>{{ i18n.lang() === 'en'
+        ? 'See the last 10 completed UFC cards with winners, method and finish time — auto-updated as new events happen.'
+        : 'Veja os últimos 10 cards concluídos com vencedor, método e tempo — atualizado automaticamente quando um evento novo acontece.' }}</p>
+      <span class="card-cta">{{ i18n.lang() === 'en' ? 'View results →' : 'Ver resultados →' }}</span>
+    </a>
+
+    <a class="module-card" routerLink="/api-status">
+      <div class="card-top">
+        <span class="card-index">04</span>
         <span class="card-badge">{{ i18n.lang() === 'en' ? 'Data & Sync' : 'Dados & Sync' }}</span>
       </div>
       <h3>{{ i18n.lang() === 'en' ? 'API & Fighters' : 'Status da API' }}</h3>

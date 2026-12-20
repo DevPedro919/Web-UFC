@@ -2,6 +2,7 @@ package com.ufc.analytics.api.v1.controller;
 
 import com.ufc.analytics.api.v1.dto.ApiResponse;
 import com.ufc.analytics.api.v1.dto.RealEventDto;
+import com.ufc.analytics.api.v1.dto.RecentEventDto;
 import com.ufc.analytics.shared.service.RealEventService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -48,9 +49,16 @@ public class RealEventController {
         return ApiResponse.of(service.locationSummary());
     }
 
+    @GetMapping("/recent")
+    @Operation(summary = "Últimos eventos concluídos com resultados", description = "Retorna os N eventos mais recentes (por data) com as lutas, vencedor, método e tempo. Usado pela aba 'Eventos anteriores'.")
+    public ApiResponse<List<RecentEventDto>> recent(@RequestParam(defaultValue = "10") int limit) {
+        return ApiResponse.of(service.recentCompletedEvents(limit));
+    }
+
     @GetMapping("/{publicId}")
     @Operation(summary = "Detalhe do evento real")
     public ApiResponse<RealEventDto> get(@PathVariable String publicId) {
         return ApiResponse.of(service.getByPublicId(publicId));
     }
 }
+

@@ -1,4 +1,4 @@
-﻿import { Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 
 export interface ApiListResponse<T> {
@@ -65,6 +65,9 @@ export class UfcApiService {
   listAthletes(q = '', size = 100) {
     return this.athletes({ q, size });
   }
+  nationalities() {
+    return this.http.get<any>(`${this.base}/athletes/nationalities`);
+  }
   athlete(publicId: string) {
     return this.http.get<any>(`${this.base}/athletes/${publicId}`);
   }
@@ -111,6 +114,12 @@ export class UfcApiService {
   }
   createArena(body: any) {
     return this.http.post<any>(`${this.base}/arenas`, body);
+  }
+  recentEvents(limit = 10) {
+    return this.http.get<any>(`${this.base}/events/recent`, { params: this.params({ limit }) });
+  }
+  events(opts: Record<string, any> = {}) {
+    return this.http.get<any>(`${this.base}/events`, { params: this.params({ size: 20, ...opts }) });
   }
 
   // Event Cards & Versions

@@ -1,0 +1,140 @@
+<section class="past-events-page">
+  <header class="hero">
+    <div class="hero-main">
+      <p class="kicker"><span class="kicker-line"></span>{{ i18n.lang() === 'en' ? 'Fight Results' : 'Resultados' }}</p>
+      <h2>
+        {{ i18n.lang() === 'en' ? 'Past' : 'Eventos' }}
+        <span class="accent">{{ i18n.lang() === 'en' ? 'Events' : 'Anteriores' }}</span>
+      </h2>
+      <p class="lead">
+        {{ i18n.lang() === 'en'
+          ? 'The last 10 completed UFC events. When a new event happens, it shows up here automatically and the oldest one drops off.'
+          : 'Os últimos 10 cards que já aconteceram. Quando um evento novo rola, ele entra aqui automaticamente e o mais antigo sai.' }}
+      </p>
+      @if (lastUpdated()) {
+        <p class="updated">
+          {{ i18n.lang() === 'en' ? 'Updated' : 'Atualizado' }}:
+          {{ lastUpdated() | date:'dd/MM/yyyy HH:mm' }}
+          @if (refreshing()) { <span class="refreshing-dot"></span> }
+        </p>
+      }
+    </div>
+
+    <div class="hero-actions">
+      <button type="button" class="btn-ghost" (click)="manualRefresh()" [disabled]="loading() || refreshing()">
+        {{ refreshing() || loading() ? (i18n.lang() === 'en' ? 'Refreshing...' : 'Atualizando...') : (i18n.lang() === 'en' ? 'Refresh' : 'Atualizar') }}
+      </button>
+      <button type="button" class="btn-primary" (click)="syncNow()" [disabled]="syncing()">
+        {{ syncing() ? (i18n.lang() === 'en' ? 'Syncing...' : 'Sincronizando...') : (i18n.lang() === 'en' ? 'Sync latest UFC events' : 'Sincronizar últimos eventos') }}
+      </button>
+      <div class="expand-actions">
+        <button type="button" class="btn-link" (click)="expandAll()">{{ i18n.lang() === 'en' ? 'Expand all' : 'Expandir tudo' }}</button>
+        <span class="sep">·</span>
+        <button type="button" class="btn-link" (click)="collapseAll()">{{ i18n.lang() === 'en' ? 'Collapse all' : 'Recolher tudo' }}</button>
+      </div>
+      @if (syncMsg()) { <p class="sync-msg">{{ syncMsg() }}</p> }
+    </div>
+  </header>
+
+  @if (loading()) {
+    <div class="state-box">{{ i18n.lang() === 'en' ? 'Loading recent events...' : 'Carregando eventos anteriores...' }}</div>
+  } @else if (error()) {
+    <div class="state-box error">
+      <p>{{ error() }}</p>
+      <button type="button" class="btn-ghost" (click)="load(false)">{{ i18n.lang() === 'en' ? 'Try again' : 'Tentar novamente' }}</button>
+    </div>
+  } @else if (!events().length) {
+    <div class="state-box">
+      {{ i18n.lang() === 'en' ? 'No completed events found yet.' : 'Nenhum evento concluído encontrado ainda.' }}
+    </div>
+  } @else {
+    <div class="events-list">
+      @for (ev of events(); track key(ev); let i = $index) {
+        <article class="event-card" [class.open]="isExpanded(ev)">
+          <button type="button" class="event-head" (click)="toggle(ev)" [attr.aria-expanded]="isExpanded(ev)">
+            <div class="event-head-left">
+              <div class="event-index">
+                <span class="idx-num">#{{ i + 1 }}</span>
+                <span class="idx-label">{{ i === 0 ? (i18n.lang() === 'en' ? 'Latest' : 'Mais recente') : (i18n.lang() === 'en' ? 'Recent' : 'Recente') }}</span>
+              </div>
+              <div class="event-title-wrap">
+                <p class="event-kicker">{{ i18n.lang() === 'en' ? 'UFC Event' : 'Evento UFC' }}</p>
+                <h3 class="event-name">{{ ev.name }}</h3>
+                <p class="event-meta">
+                  <span class="meta-date">{{ ev.eventDate ? (ev.eventDate | date:'dd MMM yyyy') : (i18n.lang() === 'en' ? 'Date TBD' : 'Data a definir') }}</span>
+                  @if (location(ev)) { <span class="meta-dot">•</span><span class="meta-loc">{{ location(ev) }}</span> }
+                  @if (ev.arenaName) { <span class="meta-dot">•</span><span class="meta-arena">{{ ev.arenaName }}</span> }
+                </p>
+              </div>
+            </div>
+            <div class="event-head-right">
+              <span class="fight-count">{{ ev.fights.length }} {{ i18n.lang() === 'en' ? 'fights' : 'lutas' }}</span>
+              <span class="chevron" [class.open]="isExpanded(ev)" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </div>
+          </button>
+
+          @if (isExpanded(ev)) {
+            <div class="fights-wrap">
+              <ul class="fight-list">
+                @for (f of ev.fights; track (f.fighterAPublicId || f.fighterAName) + '-' + (f.fighterBPublicId || f.fighterBName) + '-' + f.roundEnded + '-' + f.timeEnded) {
+                  <li class="fight-row" [class.title-fight]="f.titleFight">
+                    <div class="fighter side-a" [class.winner]="isWinner(f,'A')" [class.loser]="isLoser(f,'A')">
+                      <div class="photo-wrap">
+                        <img class="fighter-photo" [src]="photo('A', f)" [alt]="f.fighterAName || 'Fighter A'" loading="lazy" (error)="onImgError($event)" />
+                        @if (isWinner(f,'A')) { <span class="win-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></span> }
+                      </div>
+                      <div class="fighter-info">
+                        <span class="fighter-name">{{ f.fighterAName || '-' }}</span>
+                        <span class="result-chip" [class.win]="isWinner(f,'A')" [class.loss]="isLoser(f,'A')" [class.draw]="f.result === 'DRAW' || f.result === 'NC'">{{ resultLabel(f,'A') }}</span>
+                      </div>
+                    </div>
+
+                    <div class="fight-center">
+                      <div class="center-top">
+                        @if (f.titleFight) { <span class="title-badge">TITLE FIGHT</span> }
+                        @if (f.division) { <span class="division-label">{{ f.division }}</span> }
+                      </div>
+
+                      <div class="method-block" [class.ko]="methodShort(f) === 'KO' || methodShort(f) === 'TKO'" [class.sub]="methodShort(f) === 'SUB'" [class.dec]="methodShort(f) === 'DEC' || methodShort(f) === 'SD' || methodShort(f) === 'MD'" [class.draw]="f.result === 'DRAW' || f.result === 'NC'">
+                        <span class="method-short">{{ methodShort(f) }}</span>
+                        <span class="method-label">{{ f.methodLabel || f.method || '-' }}</span>
+                      </div>
+
+                      <div class="finish-meta">
+                        <span class="finish-round">{{ f.roundEnded != null ? ((i18n.lang() === 'en' ? 'Round ' : 'Round ') + f.roundEnded) : (i18n.lang() === 'en' ? 'Round -' : 'Round -') }}</span>
+                        <span class="finish-dot">•</span>
+                        <span class="finish-time">{{ f.timeEnded || '--:--' }}</span>
+                      </div>
+
+                      <div class="winner-line" [class.draw]="!f.winnerName || f.result === 'DRAW' || f.result === 'NC'">
+                        @if (f.winnerName) {
+                          <span class="winner-label">{{ i18n.lang() === 'en' ? 'Winner' : 'Vencedor' }}</span>
+                          <span class="winner-name">{{ f.winnerName }}</span>
+                        } @else {
+                          <span class="winner-name muted">{{ f.result === 'DRAW' ? (i18n.lang() === 'en' ? 'Draw' : 'Empate') : (f.result === 'NC' ? 'No Contest' : '-') }}</span>
+                        }
+                      </div>
+                    </div>
+
+                    <div class="fighter side-b" [class.winner]="isWinner(f,'B')" [class.loser]="isLoser(f,'B')">
+                      <div class="fighter-info align-right">
+                        <span class="fighter-name">{{ f.fighterBName || '-' }}</span>
+                        <span class="result-chip" [class.win]="isWinner(f,'B')" [class.loss]="isLoser(f,'B')" [class.draw]="f.result === 'DRAW' || f.result === 'NC'">{{ resultLabel(f,'B') }}</span>
+                      </div>
+                      <div class="photo-wrap">
+                        <img class="fighter-photo" [src]="photo('B', f)" [alt]="f.fighterBName || 'Fighter B'" loading="lazy" (error)="onImgError($event)" />
+                        @if (isWinner(f,'B')) { <span class="win-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></span> }
+                      </div>
+                    </div>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+</section>

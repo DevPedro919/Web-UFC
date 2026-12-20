@@ -58,8 +58,10 @@ export class App {
       home: 'M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-10.5Z',
       cards: 'M4 5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm4 1v2h5V6H8Zm8-1h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-1h2v1h9V7h-2V5Z',
       trophy: 'M7 4h10v3a5 5 0 0 1-4 4.9V15h3v2H8v-2h3v-3.1A5 5 0 0 1 7 7V4ZM4 5h2v3a3 3 0 0 1-2-2.8V5Zm14 0h2v.2A3 3 0 0 1 18 8V5Z',
-      api: 'M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Zm4 2h2v6H8V9Zm4 2h2v4h-2v-4Zm4-3h-2v7h2V8Z'
+      api: 'M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Zm4 2h2v6H8V9Zm4 2h2v4h-2v-4Zm4-3h-2v7h2V8Z',
+      history: 'M12 6a1 1 0 0 1 1 1v4.59l2.7 2.7a1 1 0 1 1-1.4 1.42l-3-3A1 1 0 0 1 11 12V7a1 1 0 0 1 1-1Zm0-4a10 10 0 1 0 9.95 11h-2.02A8 8 0 1 1 12 4c1.85 0 3.55.63 4.9 1.69V4h2v5h-5V7h1.74A7.96 7.96 0 0 0 12 2Z'
     };
     return icons[icon] ?? icons['cards'];
   }
 }
+

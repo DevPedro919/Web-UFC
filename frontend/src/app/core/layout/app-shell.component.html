@@ -37,7 +37,7 @@
           </span>
           @if (!collapsed()) {
             <span class="nav-label">{{ i18n.navName(m.id, m.name) }}</span>
-            @if (m.id === 'card-creator') { <span class="nav-pill live">{{ i18n.t('nav.active') }}</span> } @if (m.id === 'api-status') { <span class="nav-pill live">API</span> }
+            @if (m.id === 'card-creator') { <span class="nav-pill live">{{ i18n.t('nav.active') }}</span> } @if (m.id === 'past-events') { <span class="nav-pill live">{{ i18n.lang() === 'en' ? 'NEW' : 'NOVO' }}</span> } @if (m.id === 'api-status') { <span class="nav-pill live">API</span> }
           }
         </a>
       }
@@ -73,3 +73,4 @@
     <main class="content"><router-outlet /></main>
   </div>
 </div>
+
