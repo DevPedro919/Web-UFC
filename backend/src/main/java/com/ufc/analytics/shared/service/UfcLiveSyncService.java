@@ -57,6 +57,7 @@ public class UfcLiveSyncService {
     private final IngestionRunRepository runRepository;
     private final AuditService auditService;
     private final ObjectMapper objectMapper;
+    private final FightDedupeService fightDedupeService;
 
     public UfcLiveSyncService(RealEventRepository realEventRepository,
                               ArenaRepository arenaRepository,
@@ -64,7 +65,8 @@ public class UfcLiveSyncService {
                               FightRecordRepository fightRecordRepository,
                               IngestionRunRepository runRepository,
                               AuditService auditService,
-                              ObjectMapper objectMapper) {
+                              ObjectMapper objectMapper,
+                              FightDedupeService fightDedupeService) {
         this.realEventRepository = realEventRepository;
         this.arenaRepository = arenaRepository;
         this.athleteRepository = athleteRepository;
@@ -72,6 +74,7 @@ public class UfcLiveSyncService {
         this.runRepository = runRepository;
         this.auditService = auditService;
         this.objectMapper = objectMapper;
+        this.fightDedupeService = fightDedupeService;
     }
 
     @Transactional(readOnly = true)
@@ -426,8 +429,7 @@ public class UfcLiveSyncService {
 
     private int saveFightIfAbsent(Athlete athlete, String opponentName, RemoteEvent re,
                                   ParsedFight pf, FightResult result, boolean isDwcs, String url, Instant now) {
-        if (re.date() != null && fightRecordRepository.existsByAthleteIdAndOpponentNameIgnoreCaseAndEventDate(
-                athlete.getId(), opponentName, re.date())) {
+        if (fightDedupeService.existsDuplicate(athlete.getId(), opponentName, re.date(), re.name())) {
             return 0;
         }
         FightRecord f = new FightRecord();

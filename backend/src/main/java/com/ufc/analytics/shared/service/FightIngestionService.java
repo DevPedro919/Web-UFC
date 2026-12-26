@@ -23,13 +23,16 @@ public class FightIngestionService {
     private final AthleteRepository athleteRepository;
     private final FightRecordRepository fightRecordRepository;
     private final IngestionRunRepository runRepository;
+    private final FightDedupeService fightDedupeService;
 
     public FightIngestionService(AthleteRepository athleteRepository,
                                  FightRecordRepository fightRecordRepository,
-                                 IngestionRunRepository runRepository) {
+                                 IngestionRunRepository runRepository,
+                                 FightDedupeService fightDedupeService) {
         this.athleteRepository = athleteRepository;
         this.fightRecordRepository = fightRecordRepository;
         this.runRepository = runRepository;
+        this.fightDedupeService = fightDedupeService;
     }
 
     @Transactional
@@ -52,8 +55,7 @@ public class FightIngestionService {
                     continue;
                 }
                 Athlete athlete = opt.get();
-                if (row.eventDate() != null && fightRecordRepository.existsByAthleteIdAndOpponentNameIgnoreCaseAndEventDate(
-                        athlete.getId(), row.opponentName().trim(), row.eventDate())) {
+                if (fightDedupeService.existsDuplicate(athlete.getId(), row.opponentName(), row.eventDate(), row.eventName())) {
                     skipped++;
                     continue;
                 }

@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { UfcApiService } from '../../core/services/ufc-api.service';
 import { CardPosterPdfService } from '../../core/services/card-poster-pdf.service';
 import { I18nService } from '../../core/services/i18n.service';
+import { FighterPhotoService } from '../../core/services/fighter-photo.service';
 
 @Component({
   selector: 'app-saved-cards-page',
@@ -36,9 +37,11 @@ import { I18nService } from '../../core/services/i18n.service';
               <div class="main-headliner">
                 <span class="hl-badge">MAIN EVENT</span>
                 <div class="hl-match">
+                  <img class="hl-photo" [src]="photo(head.aPhoto, head.aName)" [alt]="head.aName" loading="lazy" (error)="onImgError($event)" />
                   <span class="hl-name">{{ head.a }}</span>
                   <span class="hl-x">×</span>
                   <span class="hl-name">{{ head.b }}</span>
+                  <img class="hl-photo" [src]="photo(head.bPhoto, head.bName)" [alt]="head.bName" loading="lazy" (error)="onImgError($event)" />
                 </div>
               </div>
             }
@@ -73,8 +76,9 @@ import { I18nService } from '../../core/services/i18n.service';
     .meta, .arena { margin: 0; font-size: .82rem; color: var(--text-soft); }
     .main-headliner { margin: .35rem 0 .1rem; padding: .6rem .8rem; border-radius: 9px; border: 1px solid rgba(225, 6, 0, .26); border-left: 3px solid var(--red); background: linear-gradient(90deg, rgba(225, 6, 0, .12) 0%, rgba(255, 255, 255, .02) 100%); display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
     .hl-badge { font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); background: rgba(212, 177, 90, .14); border: 1px solid rgba(212, 177, 90, .35); padding: .18rem .48rem; border-radius: 999px; }
-    .hl-match { display: inline-flex; align-items: baseline; gap: .42rem; font-family: 'Barlow Condensed', sans-serif; font-size: 1.32rem; font-weight: 900; font-style: italic; letter-spacing: .04em; text-transform: uppercase; color: var(--text); }
+    .hl-match { display: inline-flex; align-items: center; gap: .42rem; font-family: 'Barlow Condensed', sans-serif; font-size: 1.32rem; font-weight: 900; font-style: italic; letter-spacing: .04em; text-transform: uppercase; color: var(--text); }
     .hl-x { color: var(--red-soft); font-size: 1.05rem; font-weight: 800; }
+    .hl-photo { width: 36px; height: 36px; object-fit: cover; object-position: top center; border-radius: 50%; background: var(--chip-bg-2); border: 1px solid var(--line); }
     .tile-actions { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: auto; padding-top: .6rem; }
     .btn-primary { background: var(--red); color: #fff; border: 0; border-radius: 8px; padding: .5rem .9rem; font-weight: 700; cursor: pointer; font-size: .82rem; }
     .btn-ghost { background: var(--chip-bg-2); color: var(--text); border: 1px solid var(--line-strong); border-radius: 8px; padding: .5rem .85rem; cursor: pointer; font-size: .82rem; }
@@ -91,6 +95,7 @@ export class SavedCardsPage implements OnInit {
     private posterPdf: CardPosterPdfService,
     public router: Router,
     public i18n: I18nService,
+    private photos: FighterPhotoService,
   ) {}
 
   ngOnInit(): void {
@@ -100,7 +105,12 @@ export class SavedCardsPage implements OnInit {
   load(): void {
     this.loading.set(true);
     this.api.eventCards({ size: 50, sort: 'updatedAt', dir: 'desc' }).subscribe({
-      next: (r: any) => { this.cards.set(r?.data || []); this.loading.set(false); },
+      next: (r: any) => {
+        const list = r?.data || [];
+        this.cards.set(list);
+        this.photos.resolveMissing(list.flatMap((c: any) => (c.fights || []).flatMap((f: any) => [f.fighterA, f.fighterB])));
+        this.loading.set(false);
+      },
       error: () => this.loading.set(false),
     });
   }
@@ -117,14 +127,26 @@ export class SavedCardsPage implements OnInit {
     this.api.deleteEventCard(publicId).subscribe({ next: () => this.load() });
   }
 
-  mainEventPair(card: any): { a: string; b: string } | null {
+  mainEventPair(card: any): { a: string; b: string; aName: string; bName: string; aPhoto?: string; bPhoto?: string } | null {
     const fights: any[] = card?.fights || [];
     if (!fights.length) return null;
     const main = fights.find((f) => f.boutType === 'MAIN_EVENT') || fights[0];
     return {
       a: this.lastName(main?.fighterA?.name),
       b: this.lastName(main?.fighterB?.name),
+      aName: main?.fighterA?.name || 'TBD',
+      bName: main?.fighterB?.name || 'TBD',
+      aPhoto: main?.fighterA?.photoUrl,
+      bPhoto: main?.fighterB?.photoUrl,
     };
+  }
+
+  photo(url?: string | null, name?: string | null): string {
+    return this.photos.photo(url, name);
+  }
+
+  onImgError(ev: Event): void {
+    this.photos.onImgError(ev);
   }
 
   private lastName(full?: string): string {

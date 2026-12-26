@@ -7,24 +7,24 @@
       </p>
 
       <h2 class="hero-title">
-        <span>{{ i18n.lang() === 'en' ? 'Build official cards.' : 'Monte cards oficiais.' }}</span>
-        <span class="hero-title-bottom">{{ i18n.lang() === 'en' ? 'Simulate every round.' : 'Simule cada combate.' }}</span>
+        <span>{{ i18n.lang() === 'en' ? 'Build cards. Pick winners.' : 'Monte cards. Palpite. Acompanhe.' }}</span>
+        <span class="hero-title-bottom">{{ i18n.lang() === 'en' ? 'Live every fight night.' : 'Viva cada noite de luta.' }}</span>
       </h2>
 
       <p class="hero-lead">
         {{ i18n.lang() === 'en'
           ? 'Matchmaking, fighter rankings, bout simulation and UFC-style poster PDFs in one place.'
-          : 'Matchmaking, rankings atualizados, simulação de lutas e geração de pôsteres em PDF em um só lugar.' }}
+          : 'Criador de cards com validador, palpites com placar, favoritos, wishlist 2027, linha do tempo dos cinturões, alertas e modo Noite de Luta — tudo em um só lugar.' }}
       </p>
 
       <div class="hero-actions">
-        <a class="btn-primary" routerLink="/card-creator">
-          <span>{{ i18n.lang() === 'en' ? 'Open Card Creator' : 'Abrir Criador de Cards' }}</span>
+        <a class="btn-primary" routerLink="/live">
+          <span>🥊 Noite de Luta</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5"/></svg>
         </a>
-        <a class="btn-secondary" routerLink="/saved-cards">
-          {{ i18n.lang() === 'en' ? 'Saved Cards' : 'Ver Cards Salvos' }}
-        </a>
+        <a class="btn-secondary" routerLink="/card-creator">Criador de Cards</a>
+        <a class="btn-secondary" routerLink="/alerts">🔔 Alertas{{ alertsCount() ? ' (' + alertsCount() + ')' : '' }}</a>
+        <a class="btn-secondary" routerLink="/predictions">🎯 Palpites</a>
       </div>
     </div>
 
@@ -38,6 +38,10 @@
         <strong class="stat-num stat-accent">{{ cardsCount() ?? '—' }}</strong>
       </div>
       <div class="stat-card">
+        <span class="stat-label">🏆 Pontos nos palpites</span>
+        <strong class="stat-num stat-accent">{{ points() ?? '—' }}</strong>
+      </div>
+      <div class="stat-card">
         <span class="stat-label">API UFC</span>
         <strong class="stat-status" [class.online]="apiOnline() === true" [class.offline]="apiOnline() === false">
           <span class="dot"></span>
@@ -46,6 +50,23 @@
       </div>
     </div>
   </section>
+
+
+  @if (nextEvent(); as ev) {
+    <a class="live-strip" routerLink="/live">
+      <span class="live-badge">{{ ev.daysUntil <= 0 ? '🔴 É HOJE' : '🥊 Próximo evento' }}</span>
+      <strong>{{ ev.eventName }}</strong>
+      <span>{{ ev.eventDate }} · {{ ev.city }} · palpites {{ ev.predictedFights }}/{{ ev.totalFights }}</span>
+      <span class="live-cta">Noite de Luta →</span>
+    </a>
+  }
+  @if (topAlert(); as a) {
+    <a class="alert-strip" routerLink="/alerts">
+      <span>🔔 {{ alertsCount() }} alerta(s)</span>
+      <strong>{{ a.icon }} {{ a.title }}</strong>
+      <span>{{ a.detail }}</span>
+    </a>
+  }
 
   <section class="modules-grid">
     <a class="module-card primary" routerLink="/card-creator">
@@ -84,9 +105,33 @@
       <span class="card-cta">{{ i18n.lang() === 'en' ? 'View results →' : 'Ver resultados →' }}</span>
     </a>
 
-    <a class="module-card" routerLink="/api-status">
+    <a class="module-card" routerLink="/next-fights">
       <div class="card-top">
         <span class="card-index">04</span>
+        <span class="card-badge">{{ i18n.lang() === 'en' ? 'Matchmaking' : 'Matchmaking' }}</span>
+      </div>
+      <h3>{{ i18n.lang() === 'en' ? 'Next Fights' : 'Próximas Lutas' }}</h3>
+      <p>{{ i18n.lang() === 'en'
+        ? 'After a card happens, plan the next matchup for every fighter — or only for the ones you select.'
+        : 'Quando um card acontecer, planeje a próxima luta de cada lutador — ou só dos que você selecionar.' }}</p>
+      <span class="card-cta">{{ i18n.lang() === 'en' ? 'Plan matchups →' : 'Planejar lutas →' }}</span>
+    </a>
+
+    <a class="module-card" routerLink="/predictions">
+      <div class="card-top">
+        <span class="card-index">05</span>
+        <span class="card-badge">{{ i18n.lang() === 'en' ? 'Predictions' : 'Palpites' }}</span>
+      </div>
+      <h3>{{ i18n.lang() === 'en' ? 'Predictions' : 'Palpites' }}</h3>
+      <p>{{ i18n.lang() === 'en'
+        ? 'Pick winners, methods and rounds for upcoming UFC cards. Locked 1 day before each event.'
+        : 'Palpite de vencedor, método e round para cards futuros do UFC. Travado 1 dia antes de cada evento.' }}</p>
+      <span class="card-cta">{{ i18n.lang() === 'en' ? 'Make picks →' : 'Fazer palpites →' }}</span>
+    </a>
+
+    <a class="module-card" routerLink="/api-status">
+      <div class="card-top">
+        <span class="card-index">06</span>
         <span class="card-badge">{{ i18n.lang() === 'en' ? 'Data & Sync' : 'Dados & Sync' }}</span>
       </div>
       <h3>{{ i18n.lang() === 'en' ? 'API & Fighters' : 'Status da API' }}</h3>
@@ -94,6 +139,43 @@
         ? 'Inspect fighter profiles, career records and sync the latest UFC events.'
         : 'Consulte perfis completos, cartéis da carreira e sincronize os resultados mais recentes do UFC.' }}</p>
       <span class="card-cta">{{ i18n.lang() === 'en' ? 'Open inspector →' : 'Abrir inspetor →' }}</span>
+    </a>
+
+    <a class="module-card" routerLink="/live">
+      <div class="card-top"><span class="card-index">07</span><span class="card-badge">Ao vivo</span></div>
+      <h3>Noite de Luta</h3>
+      <p>Card do dia em tela grande: contagem regressiva, main event e seus palpites luta a luta.</p>
+      <span class="card-cta">Entrar →</span>
+    </a>
+    <a class="module-card" routerLink="/favorites">
+      <div class="card-top"><span class="card-index">08</span><span class="card-badge">⭐ Favoritos</span></div>
+      <h3>Meus Lutadores</h3>
+      <p>Seus favoritos com próxima luta, ranking, notas e alertas ligados.</p>
+      <span class="card-cta">Ver favoritos →</span>
+    </a>
+    <a class="module-card" routerLink="/wishlist">
+      <div class="card-top"><span class="card-index">09</span><span class="card-badge">🔥 Wishlist 2027</span></div>
+      <h3>Lutas Aguardadas</h3>
+      <p>Lutas dos sonhos com hype — e aviso automático quando forem anunciadas.</p>
+      <span class="card-cta">Ver wishlist →</span>
+    </a>
+    <a class="module-card" routerLink="/belts">
+      <div class="card-top"><span class="card-index">10</span><span class="card-badge">🏆 História</span></div>
+      <h3>Cinturões</h3>
+      <p>Linha do tempo de cada categoria: reinados, defesas, interinos e promoções a linear.</p>
+      <span class="card-cta">Ver reinados →</span>
+    </a>
+    <a class="module-card" routerLink="/alerts">
+      <div class="card-top"><span class="card-index">11</span><span class="card-badge">🔔 Alertas</span></div>
+      <h3>Alertas</h3>
+      <p>Favorito com luta marcada, wishlist anunciada e campeões que você segue.</p>
+      <span class="card-cta">Ver alertas →</span>
+    </a>
+    <a class="module-card" routerLink="/rankings">
+      <div class="card-top"><span class="card-index">12</span><span class="card-badge">Rankings</span></div>
+      <h3>Rankings</h3>
+      <p>Top 15 de cada categoria e peso por peso, com foto e cartel.</p>
+      <span class="card-cta">Ver rankings →</span>
     </a>
   </section>
 </section>

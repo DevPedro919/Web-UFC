@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Teko:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&family=Teko:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap');
 
 :root {
   --bg: #0a0a0c;
@@ -101,3 +101,33 @@ img, svg {
 ::-webkit-scrollbar-track { background: var(--scroll-track); }
 ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 5px; }
 ::-webkit-scrollbar-thumb:hover { background: #d20a0a; }
+
+@media print {
+  html, body {
+    background: #050507 !important;
+    color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* Print only the sheet, never the app chrome */
+  .sidebar, .topbar { display: none !important; }
+  .app-shell, .main { display: block !important; margin: 0 !important; padding: 0 !important; }
+}
+
+/* ── Harmony layer (2026-12-26): one visual language across every page ── */
+:root {
+  --blue: #2f6bff;
+  --blue-soft: #6ea8ff;
+  --gold-soft: #ffd75e;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --font-display: 'Oswald', 'Barlow Condensed', 'Barlow', sans-serif;
+  --font-body: 'Barlow', 'Segoe UI', Arial, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); letter-spacing: .01em; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: .02em; }
+::selection { background: var(--red); color: #fff; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+button, a { transition: color .15s ease, background-color .15s ease, border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+img { user-select: none; }

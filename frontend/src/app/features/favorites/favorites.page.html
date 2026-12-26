@@ -1,0 +1,98 @@
+<section class="fav-page">
+  <header class="page-hero">
+    <p class="kicker"><span class="kicker-line"></span>Meus Lutadores</p>
+    <h2 class="title">FAVORITOS <span class="accent">★</span></h2>
+    <p class="lead">Quem tu acompanha de perto: próxima luta, ranking, última aparição e alertas.</p>
+
+    <div class="search-bar">
+      <span class="search-icon">⌕</span>
+      <input type="text" placeholder="Buscar lutador pra favoritar... (ex.: Poatan, Makhachev, Topuria)"
+             [ngModel]="query()" (ngModelChange)="onQuery($event)" />
+      @if (query()) { <button type="button" class="clear" (click)="clearSearch()" title="Limpar">✕</button> }
+    </div>
+    @if (query().trim().length >= 2) {
+      <div class="search-results">
+        @if (searching()) {
+          <p class="search-hint">Buscando...</p>
+        } @else if (!results().length) {
+          <p class="search-hint">Nenhum lutador encontrado pra “{{ query() }}”.</p>
+        }
+        @for (a of results(); track a.publicId) {
+          <div class="result-row">
+            <img [src]="athletePhoto(a)" [alt]="a.name" (error)="onImgError($event)" />
+            <div class="result-info">
+              <strong>{{ a.name }}</strong>
+              <span>{{ a.division || '-' }}@if (a.champion) { · 🏆 C } @else if (a.rankingPosition) { · #{{ a.rankingPosition }} } · {{ a.nationality || '' }}</span>
+            </div>
+            <button type="button" class="fav-btn" [class.on]="fav.isFavorite(a.publicId)" (click)="fav.toggle(a.publicId)">
+              {{ fav.isFavorite(a.publicId) ? '★ Favorito' : '☆ Favoritar' }}
+            </button>
+          </div>
+        }
+      </div>
+    }
+    <div class="filters">
+      <button type="button" [class.on]="filter() === 'ALL'" (click)="filter.set('ALL')">Todos ({{ fav.favorites().length }})</button>
+      <button type="button" [class.on]="filter() === 'UPCOMING'" (click)="filter.set('UPCOMING')">Com luta marcada</button>
+      <button type="button" [class.on]="filter() === 'CHAMPIONS'" (click)="filter.set('CHAMPIONS')">Campeões &amp; ranqueados</button>
+    </div>
+  </header>
+
+  @if (!visible().length) {
+    <div class="empty">
+      <p>Nenhum favorito aqui ainda.</p>
+      <p>Marca a estrela ★ nos lutadores do <a routerLink="/card-creator">Criador de Cards</a> ou dos <a routerLink="/rankings">Rankings</a>.</p>
+    </div>
+  }
+
+  <div class="grid">
+    @for (f of visible(); track f.athletePublicId) {
+      <article class="card" [class.has-next]="f.nextFightDate">
+        <div class="card-top">
+          <img [src]="photo(f)" [alt]="f.name" (error)="onImgError($event)" />
+          <div class="who">
+            <h3><a [routerLink]="['/fighters', f.athletePublicId]">{{ f.name }}</a></h3>
+            <p class="nick">{{ f.nickname ? '"' + f.nickname + '"' : f.nationality || '' }}</p>
+            <div class="tags">
+              <span>{{ f.division || '-' }}</span>
+              <span>{{ record(f) }}</span>
+              @if (f.champion) { <span class="gold">🏆 Campeão</span> }
+              @else if (f.rankingPosition) { <span class="gold">#{{ f.rankingPosition }}</span> }
+              <span [class.warn]="f.status !== 'ACTIVE'">{{ statusLabel(f) }}</span>
+            </div>
+          </div>
+          <button type="button" class="star on" title="Remover dos favoritos" (click)="fav.toggle(f.athletePublicId)">★</button>
+        </div>
+
+        @if (f.nextFightDate) {
+          <div class="next">
+            <span class="next-kicker">Próxima luta</span>
+            <strong>vs {{ f.nextOpponent }}</strong>
+            <span>{{ f.nextFightEvent }} · {{ f.nextFightDate | date:'dd/MM/yyyy' }}</span>
+          </div>
+        } @else {
+          <div class="next none">
+            <span class="next-kicker">Sem luta marcada</span>
+            <span>Última luta no UFC: {{ f.lastUfcFight ? (f.lastUfcFight | date:'dd/MM/yyyy') : '—' }}</span>
+          </div>
+        }
+
+        @if (editingNote() === f.athletePublicId) {
+          <div class="note-edit">
+            <input type="text" [ngModel]="noteDraft()" (ngModelChange)="noteDraft.set($event)" placeholder="Nota sobre o lutador..." />
+            <button type="button" (click)="saveNote(f)">Salvar</button>
+          </div>
+        } @else if (f.note) {
+          <p class="note" (click)="startNote(f)" title="Editar nota">“{{ f.note }}”</p>
+        }
+
+        <div class="card-actions">
+          <button type="button" (click)="startNote(f)">{{ f.note ? 'Editar nota' : '+ Nota' }}</button>
+          <button type="button" [class.on]="f.notify" (click)="fav.update(f.athletePublicId, { notify: !f.notify })">
+            {{ f.notify ? '🔔 Alertas ligados' : '🔕 Alertas desligados' }}
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+</section>

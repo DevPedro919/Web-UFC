@@ -115,6 +115,27 @@ export class UfcApiService {
   createArena(body: any) {
     return this.http.post<any>(`${this.base}/arenas`, body);
   }
+
+  // Predictions / Upcoming fights
+  beltTimeline(division?: string) { return this.http.get<any>(`${this.base}/belts/timeline`, { params: this.params({ division }) }); }
+  wishlist() { return this.http.get<any>(`${this.base}/wishlist`); }
+  alerts() { return this.http.get<any>(`${this.base}/alerts`); }
+  addWishlist(body: any) { return this.http.post<any>(`${this.base}/wishlist`, body); }
+  updateWishlist(publicId: string, body: any) { return this.http.put<any>(`${this.base}/wishlist/${publicId}`, body); }
+  deleteWishlist(publicId: string) { return this.http.delete<any>(`${this.base}/wishlist/${publicId}`); }
+  predictionStats() {
+    return this.http.get<any>(`${this.base}/predictions/stats`);
+  }
+  upcomingPredictions(includePastDays = false) {
+    return this.http.get<any>(`${this.base}/predictions/upcoming`, { params: this.params({ includePastDays }) });
+  }
+  saveFightPrediction(upcomingFightPublicId: string, body: any) {
+    return this.http.put<any>(`${this.base}/predictions/upcoming/${upcomingFightPublicId}`, body);
+  }
+  syncUpcomingFights(daysAhead = 120) {
+    return this.http.post<any>(`${this.base}/predictions/sync-upcoming?daysAhead=${daysAhead}`, {});
+  }
+
   recentEvents(limit = 10) {
     return this.http.get<any>(`${this.base}/events/recent`, { params: this.params({ limit }) });
   }
@@ -207,6 +228,16 @@ export class UfcApiService {
   }
   checkUpdates() {
     return this.http.get<any>(`${this.base}/ingestion/check-updates`);
+  }
+  dedupeFights(dryRun = false) {
+    return this.http.post<any>(`${this.base}/ingestion/fights/dedupe?dryRun=${dryRun}`, {});
+  }
+  refreshRosterStatus(dryRun = false) {
+    return this.http.post<any>(`${this.base}/ingestion/roster-status?dryRun=${dryRun}`, {});
+  }
+
+  backfillEspnPhotos(limit = 200) {
+    return this.http.post<any>(`${this.base}/ingestion/photos/espn-backfill?limit=${limit}`, {});
   }
   syncLive(maxEvents = 10) {
     return this.http.post<any>(`${this.base}/ingestion/sync-live?maxEvents=${maxEvents}`, {});

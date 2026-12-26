@@ -1,7 +1,9 @@
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { UfcApiService } from '../../core/services/ufc-api.service';
 import { I18nService } from '../../core/services/i18n.service';
+import { FighterPhotoService } from '../../core/services/fighter-photo.service';
 
 interface RecentFight {
   fighterAName?: string | null;
@@ -33,7 +35,7 @@ interface RecentEvent {
 @Component({
   selector: 'app-past-events-page',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './past-events.page.html',
   styleUrl: './past-events.page.scss',
 })
@@ -50,7 +52,7 @@ export class PastEventsPage implements OnInit, OnDestroy {
   readonly placeholder = 'athlete-placeholder.svg';
   private timer: any = null;
 
-  constructor(private api: UfcApiService, public i18n: I18nService) {}
+  constructor(private api: UfcApiService, public i18n: I18nService, private photos: FighterPhotoService) {}
 
   ngOnInit(): void {
     this.load(false);
@@ -74,6 +76,10 @@ export class PastEventsPage implements OnInit, OnDestroy {
           fights: Array.isArray(e?.fights) ? e.fights : [],
         }));
         this.events.set(list);
+        this.photos.resolveMissing(list.flatMap((e: any) => (e.fights || []).flatMap((f: any) => [
+          { name: f.fighterAName, photoUrl: f.fighterAPhotoUrl },
+          { name: f.fighterBName, photoUrl: f.fighterBPhotoUrl },
+        ]))); 
         // Expand the most recent event by default on first load.
         if (!silent && list.length) {
           const s = new Set<string>();
@@ -168,12 +174,12 @@ export class PastEventsPage implements OnInit, OnDestroy {
 
   photo(side: 'A' | 'B', f: RecentFight): string {
     const url = side === 'A' ? f.fighterAPhotoUrl : f.fighterBPhotoUrl;
-    return (url && url.trim()) ? url : this.placeholder;
+    const name = side === 'A' ? f.fighterAName : f.fighterBName;
+    return this.photos.photo(url, name);
   }
 
   onImgError(ev: Event): void {
-    const img = ev.target as HTMLImageElement;
-    if (img && !img.src.endsWith(this.placeholder)) img.src = this.placeholder;
+    this.photos.onImgError(ev);
   }
 
   methodShort(f: RecentFight): string {

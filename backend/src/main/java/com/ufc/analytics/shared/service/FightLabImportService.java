@@ -128,6 +128,7 @@ public class FightLabImportService {
             out.put("fightRecords", fightStats[0]);
             out.put("fightsSkippedWithoutWinner", fightStats[1]);
             out.put("fightsSkippedMissingAthlete", fightStats[2]);
+            out.put("fightsSkippedDuplicates", fightStats[3]);
 
             out.put("roundStats", loadRoundStats(db, recordsByKey));
             int[] rankingStats = loadRankings(db, now, divisions, byPublicId);
@@ -274,6 +275,8 @@ public class FightLabImportService {
         int inserted = 0;
         int skippedNoWinner = 0;
         int skippedMissing = 0;
+        int skippedDuplicates = 0;
+        Map<String, FightRecord> seenBouts = new HashMap<>();
         List<FightRecord> buffer = new ArrayList<>();
         String sql = "select id, event_id, fighter_a_id, fighter_b_id, winner_id, division_id, method, "
                 + "round, time, is_title_fight, is_interim_title from fights";
@@ -316,11 +319,18 @@ public class FightLabImportService {
                         resultA, method, round, time, title, interim, now);
                 FightRecord fb = buildFight(labFightId, "b", b, a.getName(), eventName, eventDate, division,
                         resultB, method, round, time, title, interim, now);
-                recordsByKey.put(labFightId + "|" + aId, fa);
-                recordsByKey.put(labFightId + "|" + bId, fb);
-                buffer.add(fa);
-                buffer.add(fb);
-                inserted += 2;
+                // Same bout imported twice in the source DB: keep one row per athlete,
+                // but still map this lab fight to the keeper so round stats attach to it.
+                String keyA = a.getPublicId() + "|" + FightDedupeService.normalize(b.getName())
+                        + "|" + eventDate + "|" + FightDedupeService.eventCore(eventName);
+                String keyB = b.getPublicId() + "|" + FightDedupeService.normalize(a.getName())
+                        + "|" + eventDate + "|" + FightDedupeService.eventCore(eventName);
+                FightRecord keepA = seenBouts.putIfAbsent(keyA, fa);
+                FightRecord keepB = seenBouts.putIfAbsent(keyB, fb);
+                recordsByKey.put(labFightId + "|" + aId, keepA != null ? keepA : fa);
+                recordsByKey.put(labFightId + "|" + bId, keepB != null ? keepB : fb);
+                if (keepA == null) { buffer.add(fa); inserted++; } else { skippedDuplicates++; }
+                if (keepB == null) { buffer.add(fb); inserted++; } else { skippedDuplicates++; }
                 if (buffer.size() >= 1000) {
                     fightRecordRepository.saveAll(buffer);
                     fightRecordRepository.flush();
@@ -332,7 +342,7 @@ public class FightLabImportService {
             fightRecordRepository.saveAll(buffer);
             fightRecordRepository.flush();
         }
-        return new int[]{inserted, skippedNoWinner, skippedMissing};
+        return new int[]{inserted, skippedNoWinner, skippedMissing, skippedDuplicates};
     }
 
     private FightRecord buildFight(int labFightId, String side, Athlete athlete, String opponent,

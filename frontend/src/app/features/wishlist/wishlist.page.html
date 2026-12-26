@@ -1,0 +1,78 @@
+<section class="wish-page">
+  <header class="hero">
+    <p class="kicker">Wishlist 2027</p>
+    <h2>Lutas Mais <span class="accent">Aguardadas</span></h2>
+    <p class="lead">As lutas dos teus sonhos pra 2027. Se o UFC anunciar uma delas, ela muda sozinha pra “Anunciada”.</p>
+  </header>
+
+  <div class="add-box">
+    <div class="picker">
+      <label>Lutador A</label>
+      <input type="text" placeholder="Buscar lutador ativo..." [ngModel]="searchA()" (ngModelChange)="onSearch('A', $event)" />
+      @if (resultsA().length) {
+        <ul class="results">
+          @for (a of resultsA(); track a.publicId) {
+            <li (click)="pick('A', a)"><img [src]="photo(a.name, a.photoUrl)" [alt]="a.name" (error)="onImgError($event)" /><span>{{ a.name }}</span><small>{{ a.champion ? '🏆' : a.rankingPosition ? '#' + a.rankingPosition : '' }} {{ a.division || '' }}</small></li>
+          }
+        </ul>
+      }
+    </div>
+    <span class="vs">VS</span>
+    <div class="picker">
+      <label>Lutador B</label>
+      <input type="text" placeholder="Buscar lutador ativo..." [ngModel]="searchB()" (ngModelChange)="onSearch('B', $event)" />
+      @if (resultsB().length) {
+        <ul class="results">
+          @for (a of resultsB(); track a.publicId) {
+            <li (click)="pick('B', a)"><img [src]="photo(a.name, a.photoUrl)" [alt]="a.name" (error)="onImgError($event)" /><span>{{ a.name }}</span><small>{{ a.champion ? '🏆' : a.rankingPosition ? '#' + a.rankingPosition : '' }} {{ a.division || '' }}</small></li>
+          }
+        </ul>
+      }
+    </div>
+    <div class="hype-picker">
+      <label>Hype</label>
+      <div>
+        @for (h of [1,2,3,4,5]; track h) {
+          <button type="button" [class.on]="hype() >= h" (click)="hype.set(h)">🔥</button>
+        }
+      </div>
+    </div>
+    <button type="button" class="btn-add" (click)="add()">Adicionar à wishlist</button>
+  </div>
+  @if (error()) { <p class="error">{{ error() }}</p> }
+
+  <div class="filters">
+    @for (f of ['TODAS','SONHO','ANUNCIADA','ACONTECEU']; track f) {
+      <button type="button" [class.active]="filter() === f" (click)="filter.set($any(f))">{{ f === 'TODAS' ? 'Todas' : statusLabel(f) }}</button>
+    }
+  </div>
+
+  @if (loading()) {
+    <p class="muted">Carregando...</p>
+  } @else if (!visible().length) {
+    <p class="muted">Nenhuma luta aqui ainda. Monta teu primeiro sonho aí em cima 👆</p>
+  } @else {
+    <div class="grid">
+      @for (w of visible(); track w.publicId) {
+        <article class="wish-card" [class.announced]="w.status === 'ANUNCIADA'">
+          <div class="versus">
+            <div class="fighter"><img [src]="photo(w.fighterAName)" [alt]="w.fighterAName" (error)="onImgError($event)" /><strong>{{ w.fighterAName }}</strong></div>
+            <span class="vs">VS</span>
+            <div class="fighter"><img [src]="photo(w.fighterBName)" [alt]="w.fighterBName" (error)="onImgError($event)" /><strong>{{ w.fighterBName }}</strong></div>
+          </div>
+          <div class="meta">
+            <span class="status">{{ statusLabel(w.status) }}</span>
+            <span class="division">{{ w.division || '' }}</span>
+            <span class="flames">{{ flames(w.hype) }}</span>
+          </div>
+          @if (w.note) { <p class="note">{{ w.note }}</p> }
+          <div class="actions">
+            @if (w.status === 'SONHO') { <button type="button" (click)="setStatus(w, 'ANUNCIADA')">Marcar anunciada</button> }
+            @if (w.status !== 'ACONTECEU') { <button type="button" (click)="setStatus(w, 'ACONTECEU')">Aconteceu ✅</button> }
+            <button type="button" class="danger" (click)="remove(w)">Remover</button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

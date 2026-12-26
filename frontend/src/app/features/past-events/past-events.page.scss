@@ -427,3 +427,35 @@ button:disabled { opacity: .6; cursor: default; transform: none; }
   .fighter-name { font-size: 1.25rem; }
   .method-short { font-size: 1.7rem; }
 }
+
+.link-btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+.fights-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .85rem 1rem;
+  margin: .25rem .25rem 0;
+  border-radius: 10px;
+  background: rgba(210,10,10,.06);
+  border: 1px solid rgba(210,10,10,.18);
+  flex-wrap: wrap;
+}
+.fights-topbar-label { font-size: .78rem; font-weight: 700; color: var(--text-soft); }
+.plan-next-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .76rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--red);
+  border: 1px solid var(--red);
+  padding: .5rem .8rem;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.plan-next-link:hover { background: #e01212; }
+.plan-next-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface FightRecordRepository extends JpaRepository<FightRecord, Long> {
     List<FightRecord> findByAthletePublicIdOrderByEventDateDesc(String athletePublicId, Pageable pageable);
+    List<FightRecord> findByAthleteId(Long athleteId);
     long countByAthletePublicId(String athletePublicId);
     long countBySourceName(String sourceName);
 

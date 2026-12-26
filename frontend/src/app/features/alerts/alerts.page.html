@@ -1,0 +1,25 @@
+<section class="alerts-page">
+  <header class="hero">
+    <p class="kicker">🔔 Central de Alertas</p>
+    <h2>O que importa <span class="accent">agora</span></h2>
+    <p class="lead">Favoritos com luta marcada, lutas aguardadas anunciadas e campeões que você segue — por urgência.</p>
+  </header>
+  @if (loading()) { <p class="muted">Carregando...</p> }
+  @else if (error()) { <p class="error">{{ error() }}</p> }
+  @else if (!alerts().length) {
+    <p class="muted">Nenhum alerta agora. Favorite lutadores em Meus Lutadores e monte sua wishlist pra receber avisos aqui.</p>
+  } @else {
+    <ol class="alert-list">
+      @for (a of alerts(); track $index) {
+        <li class="alert" [class.urgent]="a.daysUntil <= 7">
+          <img [src]="photo(a)" [alt]="a.fighterName" loading="lazy" (error)="onImgError($event)" />
+          <div class="alert-main">
+            <strong>{{ a.icon }} {{ a.title }}</strong>
+            <small>{{ a.detail }}</small>
+          </div>
+          <a class="alert-link" [routerLink]="a.link">Ver →</a>
+        </li>
+      }
+    </ol>
+  }
+</section>

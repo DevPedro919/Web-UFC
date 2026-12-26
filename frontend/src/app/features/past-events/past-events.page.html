@@ -27,6 +27,9 @@
       <button type="button" class="btn-primary" (click)="syncNow()" [disabled]="syncing()">
         {{ syncing() ? (i18n.lang() === 'en' ? 'Syncing...' : 'Sincronizando...') : (i18n.lang() === 'en' ? 'Sync latest UFC events' : 'Sincronizar últimos eventos') }}
       </button>
+      <a class="btn-ghost link-btn" routerLink="/next-fights">
+        {{ i18n.lang() === 'en' ? 'Plan next fights' : 'Planejar próximas lutas' }}
+      </a>
       <div class="expand-actions">
         <button type="button" class="btn-link" (click)="expandAll()">{{ i18n.lang() === 'en' ? 'Expand all' : 'Expandir tudo' }}</button>
         <span class="sep">·</span>
@@ -77,6 +80,13 @@
 
           @if (isExpanded(ev)) {
             <div class="fights-wrap">
+              <div class="fights-topbar">
+                <span class="fights-topbar-label">{{ i18n.lang() === 'en' ? 'This card happened — what’s next?' : 'Esse card já rolou — e agora?' }}</span>
+                <a class="plan-next-link" routerLink="/next-fights" [queryParams]="{ event: key(ev) }">
+                  {{ i18n.lang() === 'en' ? 'Plan next fights for this card' : 'Planejar próximas lutas deste card' }}
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5"/></svg>
+                </a>
+              </div>
               <ul class="fight-list">
                 @for (f of ev.fights; track (f.fighterAPublicId || f.fighterAName) + '-' + (f.fighterBPublicId || f.fighterBName) + '-' + f.roundEnded + '-' + f.timeEnded) {
                   <li class="fight-row" [class.title-fight]="f.titleFight">

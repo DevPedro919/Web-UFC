@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, computed, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, effect, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -6,6 +6,8 @@ import { Athlete, UfcApiService } from '../../core/services/ufc-api.service';
 import { CardPosterPdfService } from '../../core/services/card-poster-pdf.service';
 import { CountryFlagService } from '../../core/services/country-flag.service';
 import { I18nService } from '../../core/services/i18n.service';
+import { FighterPhotoService } from '../../core/services/fighter-photo.service';
+import { FavoritesService } from '../../core/services/favorites.service';
 
 export interface DraftFight {
   tempId: string;
@@ -54,7 +56,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
   divisions = signal<any[]>([]);
   filterQuery = signal('');
   filterDivision = signal('');
-  filterStatus = signal('');
+  filterStatus = signal('ACTIVE'); // card building counts active fighters only by default
   filterNationality = signal('');
   filterChampionOnly = signal(false);
   nationalities = signal<string[]>([]);
@@ -124,6 +126,185 @@ export class CardCreatorPage implements OnInit, OnDestroy {
   errorBanner = signal('');
 
   p4pRanks = signal<Record<string, number>>({});
+  draftSavedAt = signal<string>('');
+  lastRemoved = signal<{ fight: DraftFight; index: number } | null>(null);
+  private draftReady = false;
+  private draftTimer: any = null;
+
+  /** Card validator: 0-100 score with sub-scores, tips and warnings.
+   *  Fight Night is judged as Fight Night: no title-fight penalty, smaller
+   *  venue expectations, and locality (home crowd, arena size/history) counts. */
+  cardScore = computed(() => {
+    const list = this.fights();
+    if (!list.length) return null;
+    const isFightNight = this.eventType() === 'FIGHT_NIGHT';
+    const rank = (a: Athlete) => a.champion ? 0 : (a.rankingPosition ?? 99);
+    const strength = (a: Athlete) => a.champion ? 100 : a.rankingPosition ? Math.max(40, 100 - a.rankingPosition * 4) : 35;
+
+    const main = list.find((f) => f.boutType === 'MAIN_EVENT') || list[0];
+    const mainScore = Math.round((strength(main.fighterA) + strength(main.fighterB)) / 2
+      + (main.titleFight ? 10 : 0) + (isFightNight ? 8 : 0));
+    const balanceScores = list.map((f) => {
+      const diff = Math.abs(rank(f.fighterA) - rank(f.fighterB));
+      return diff >= 90 ? 55 : Math.max(20, 100 - diff * 6);
+    });
+    const balance = Math.round(balanceScores.reduce((a, b) => a + b, 0) / balanceScores.length);
+    const divisions = new Set(list.map((f) => f.division).filter(Boolean));
+    const variety = Math.min(100, Math.round((divisions.size / Math.min(list.length, 8)) * 100));
+    const titles = list.filter((f) => f.titleFight).length;
+    // Fight Night: title is a bonus, never a requirement. Numbered: expected.
+    const titleScore = isFightNight
+      ? Math.min(100, 75 + titles * 25)
+      : Math.min(100, titles * 50 + (main.titleFight ? 20 : 0));
+    const idealSize = isFightNight ? 12 : 13;
+    const sizeScore = list.length >= idealSize ? 100 : list.length >= 10 ? 85 : list.length >= 8 ? 70 : list.length >= 5 ? 50 : 30;
+    const minutes = list.reduce((sum, f) => sum + f.scheduledRounds * 5 + 8, 0);
+
+    // --- Locality ---
+    const norm = (v: any) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const country = norm(this.eventCountry());
+    const city = norm(this.eventCity());
+    const history = this.selectedArenaHistory();
+    const capacity = history?.arena?.capacity || 0;
+    const arenaEvents = history?.arenaEventsCount || 0;
+    const cityEvents = history?.cityEventsCount || 0;
+    const fighters = list.flatMap((f) => [f.fighterA, f.fighterB]);
+    const homeFighters = fighters.filter((a) => {
+      const nat = norm(a.nationality);
+      return nat && (country.includes(nat) || nat.includes(country)
+        || (country.includes('brasil') && nat.includes('brazil'))
+        || (country.includes('estados unidos') && (nat.includes('united states') || nat === 'usa')));
+    }).length;
+    const homeRatio = fighters.length ? homeFighters / fighters.length : 0;
+
+    let locality = 50;
+    if (city.includes('las vegas')) locality += isFightNight ? 5 : 15;      // fight capital
+    if (country.includes('brasil')) locality += 10;                          // hot crowd
+    if (capacity >= 15000) locality += isFightNight ? 5 : 15;
+    else if (capacity >= 8000) locality += 10;
+    else if (capacity > 0 && capacity < 4000 && !isFightNight) locality -= 15; // small venue, numbered card
+    if (arenaEvents >= 10) locality += 10; else if (arenaEvents >= 3) locality += 5;
+    if (cityEvents >= 5) locality += 5;
+    locality += Math.round(homeRatio * 30);                                  // home fighters
+    if (homeFighters === 0 && !city.includes('las vegas')) locality -= 10;   // nobody local
+    locality = Math.max(0, Math.min(100, locality));
+
+    const seen = new Map<string, number>();
+    for (const f of list) {
+      seen.set(f.fighterA.publicId, (seen.get(f.fighterA.publicId) || 0) + 1);
+      seen.set(f.fighterB.publicId, (seen.get(f.fighterB.publicId) || 0) + 1);
+    }
+    const repeated = [...seen.values()].filter((n) => n > 1).length;
+    const inactive = list.filter((f) =>
+      [f.fighterA, f.fighterB].some((a) => a.status && a.status !== 'ACTIVE')).length;
+
+    const total = Math.max(0, Math.min(100, Math.round(
+      mainScore * 0.27 + balance * 0.22 + variety * 0.13 + titleScore * 0.13
+      + sizeScore * 0.12 + locality * 0.13
+      - repeated * 8 - inactive * 5)));
+
+    const tips: string[] = [];
+    if (isFightNight && titles > 0) tips.push('Fight Night com cinturão — bônus raro, a torcida agradece.');
+    if (!isFightNight && titles === 0) tips.push('Card numerado sem luta de cinturão — o público espera pelo menos uma.');
+    if (!main.titleFight && mainScore < 80) tips.push('Main event fraco pro padrão do evento — considera um top 5.');
+    if (balance < 60) tips.push('Várias lutas desequilibradas no ranking — aproxima os números dos oponentes.');
+    if (variety < 60) tips.push('Categorias repetidas demais — varia os pesos.');
+    if (list.length < 10) tips.push(`Card com ${list.length} lutas — o padrão é ${idealSize}.`);
+    if (homeFighters === 0 && !city.includes('las vegas')) tips.push(`Nenhum lutador de ${this.eventCountry()} no card — a torcida local quer alguém pra torcer.`);
+    if (homeRatio >= 0.4) tips.push(`Card com cara de casa: ${homeFighters} lutadores locais.`);
+    if (capacity > 0 && capacity < 4000 && !isFightNight) tips.push('Arena pequena pra card numerado — considera uma maior ou vira Fight Night.');
+    if (repeated) tips.push(`${repeated} lutador(es) repetido(s) no card.`);
+    if (inactive) tips.push(`${inactive} luta(s) com lutador inativo/demitido.`);
+    if (!tips.length) tips.push('Card redondo, padrão transmissão.');
+
+    const label = total >= 90 ? (isFightNight ? 'Fight Night histórico' : 'Card de PPV histórico')
+      : total >= 75 ? 'Card forte' : total >= 55 ? 'Card sólido' : total >= 35 ? 'Card fraco' : 'Card de treino';
+    return {
+      total, label, minutes,
+      parts: [
+        { name: 'Main event', value: Math.min(100, mainScore) },
+        { name: 'Equilíbrio', value: balance },
+        { name: 'Variedade', value: variety },
+        { name: isFightNight ? 'Cinturão (bônus)' : 'Cinturões', value: titleScore },
+        { name: 'Localidade', value: locality },
+        { name: 'Tamanho', value: sizeScore },
+      ],
+      tips,
+    };
+  });
+
+  /** Step 4: detailed per-fight realism + quality, computed locally. */
+  fightAnalysis = computed(() => {
+    const list = this.sortFightsHierarchically(this.fights());
+    const rank = (a: Athlete) => a.champion ? 0 : (a.rankingPosition ?? 99);
+    const strength = (a: Athlete) => a.champion ? 100 : a.rankingPosition ? Math.max(40, 100 - a.rankingPosition * 4) : 35;
+    const winRate = (a: Athlete) => {
+      const r: any = (a as any).record || {};
+      const w = r.wins ?? (a as any).wins ?? 0, l = r.losses ?? (a as any).losses ?? 0;
+      return w + l > 0 ? w / (w + l) : 0.5;
+    };
+    return list.map((f, idx) => {
+      const a = f.fighterA, b = f.fighterB;
+      const factors: { label: string; value: number; note: string }[] = [];
+
+      const rankDiff = Math.abs(rank(a) - rank(b));
+      const rankScore = rankDiff >= 90 ? 45 : Math.max(15, 100 - rankDiff * 7);
+      factors.push({ label: 'Proximidade no ranking', value: rankScore,
+        note: rank(a) === 99 && rank(b) === 99 ? 'Dois não ranqueados'
+          : rankDiff <= 2 ? 'Vizinhos de ranking — casamento clássico'
+          : rankDiff <= 5 ? 'Distância aceitável' : 'Salto grande de ranking' });
+
+      const sameDivision = !a.division || !b.division || a.division === b.division;
+      factors.push({ label: 'Categoria', value: sameDivision ? 100 : 25,
+        note: sameDivision ? (f.division || a.division || 'Mesma categoria') : `${a.division} x ${b.division} — catchweight improvável` });
+
+      const inactive = [a, b].filter((x) => x.status && x.status !== 'ACTIVE');
+      factors.push({ label: 'Vínculo com o UFC', value: inactive.length ? 10 : 100,
+        note: inactive.length ? `${inactive.map((x) => x.name).join(', ')} fora do roster ativo` : 'Ambos ativos no UFC' });
+
+      const ageDiff = a.age && b.age ? Math.abs(a.age - b.age) : 0;
+      factors.push({ label: 'Idade', value: ageDiff <= 3 ? 100 : ageDiff <= 6 ? 80 : ageDiff <= 10 ? 55 : 30,
+        note: a.age && b.age ? `${a.age} x ${b.age} anos` : 'Idade não informada' });
+
+      const heightDiff = a.heightCm && b.heightCm ? Math.abs(a.heightCm - b.heightCm) : 0;
+      const reachDiff = a.reachCm && b.reachCm ? Math.abs(a.reachCm - b.reachCm) : 0;
+      const physical = Math.max(30, 100 - heightDiff * 3 - reachDiff * 2);
+      factors.push({ label: 'Físico', value: Math.round(physical),
+        note: heightDiff || reachDiff ? `Altura Δ${Math.round(heightDiff)}cm · envergadura Δ${Math.round(reachDiff)}cm` : 'Físicos parecidos' });
+
+      const formDiff = Math.abs(winRate(a) - winRate(b));
+      factors.push({ label: 'Momento/carreira', value: Math.round(Math.max(30, 100 - formDiff * 140)),
+        note: `Aproveitamento ${Math.round(winRate(a) * 100)}% x ${Math.round(winRate(b) * 100)}%` });
+
+      const realism = Math.round(factors.reduce((sum, x) => sum + x.value, 0) / factors.length);
+      const quality = Math.max(0, Math.min(100, Math.round(
+        (strength(a) + strength(b)) / 2 * 0.55 + rankScore * 0.25
+        + (f.titleFight ? 12 : 0) + (f.scheduledRounds === 5 ? 5 : 0))));
+      const realismLabel = realism >= 85 ? 'Muito realista' : realism >= 70 ? 'Realista' : realism >= 50 ? 'Pouco provável' : 'Fantasia';
+      const qualityLabel = quality >= 85 ? 'Lutaça' : quality >= 70 ? 'Luta boa' : quality >= 50 ? 'Luta ok' : 'Luta fraca';
+      const verdict = realism >= 70 && quality >= 70 ? '✅ Casamento que o UFC faria — e seria bom de ver.'
+        : realism >= 70 ? '👍 Realista, mas sem grande apelo.'
+        : quality >= 70 ? '🔥 Seria lutaça, mas o UFC dificilmente casaria assim.'
+        : '⚠ Nem realista, nem atrativa — repensa esse casamento.';
+      return { fight: f, order: idx + 1, factors, realism, realismLabel, quality, qualityLabel, verdict };
+    });
+  });
+
+  cardHealth = computed(() => {
+    const list = this.fights();
+    const main = list.filter((f) => ['MAIN_EVENT', 'CO_MAIN_EVENT', 'MAIN_CARD'].includes(f.boutType)).length;
+    const prelims = list.filter((f) => f.boutType === 'PRELIMS').length;
+    const early = list.filter((f) => f.boutType === 'EARLY_PRELIMS').length;
+    const titles = list.filter((f) => f.titleFight).length;
+    const seen = new Map<string, number>();
+    for (const f of list) {
+      seen.set(f.fighterA.publicId, (seen.get(f.fighterA.publicId) || 0) + 1);
+      seen.set(f.fighterB.publicId, (seen.get(f.fighterB.publicId) || 0) + 1);
+    }
+    const duplicated = [...seen.values()].filter((n) => n > 1).length;
+    const pct = Math.min(100, Math.round(((Math.min(main, 5) / 5) * 0.5 + (Math.min(prelims, 4) / 4) * 0.3 + (Math.min(early, 4) / 4) * 0.2) * 100));
+    return { total: list.length, main, prelims, early, titles, duplicated, pct };
+  });
 
   constructor(
     private api: UfcApiService,
@@ -131,13 +312,97 @@ export class CardCreatorPage implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     public i18n: I18nService,
     private flags: CountryFlagService,
-  ) {}
+    private photos: FighterPhotoService,
+    public favorites: FavoritesService,
+  ) {
+    effect(() => {
+      const draft = {
+        eventName: this.eventName(), eventType: this.eventType(), eventDate: this.eventDate(),
+        eventCountry: this.eventCountry(), eventCity: this.eventCity(), eventNotes: this.eventNotes(),
+        selectedArenaId: this.selectedArenaId(), fights: this.fights(),
+        editingCardId: this.editingCardId(), currentVersion: this.currentVersion(),
+      };
+      if (!this.draftReady) return;
+      clearTimeout(this.draftTimer);
+      this.draftTimer = setTimeout(() => {
+        try {
+          localStorage.setItem('ua-card-creator-draft', JSON.stringify(draft));
+          this.draftSavedAt.set(new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }));
+        } catch { /* storage unavailable */ }
+      }, 600);
+    });
+  }
+
+  private restoreDraft(): void {
+    try {
+      const raw = localStorage.getItem('ua-card-creator-draft');
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d.eventName) this.eventName.set(d.eventName);
+        if (d.eventType) this.eventType.set(d.eventType);
+        if (d.eventDate) this.eventDate.set(d.eventDate);
+        if (d.eventCountry) this.eventCountry.set(d.eventCountry);
+        if (d.eventCity) this.eventCity.set(d.eventCity);
+        if (d.eventNotes) this.eventNotes.set(d.eventNotes);
+        if (d.selectedArenaId) this.selectedArenaId.set(d.selectedArenaId);
+        if (d.editingCardId) this.editingCardId.set(d.editingCardId);
+        if (d.currentVersion) this.currentVersion.set(d.currentVersion);
+        if (Array.isArray(d.fights) && d.fights.length) {
+          this.fights.set(d.fights);
+          this.flashBanner('Rascunho restaurado automaticamente.');
+        }
+      }
+    } catch { /* ignore corrupt draft */ }
+    this.draftReady = true;
+  }
+
+  clearDraft(): void {
+    try { localStorage.removeItem('ua-card-creator-draft'); } catch { /* ignore */ }
+    this.draftSavedAt.set('');
+    this.newBlankCard();
+  }
+
+  swapCorners(f: DraftFight): void {
+    this.fights.update((list) => list.map((item) =>
+      item.tempId === f.tempId ? { ...item, fighterA: item.fighterB, fighterB: item.fighterA } : item));
+  }
+
+  duplicateFight(f: DraftFight): void {
+    const copy: DraftFight = { ...f, tempId: 'tmp_' + Math.random().toString(36).slice(2, 9), boutType: 'MAIN_CARD' };
+    this.fights.update((list) => this.sortFightsHierarchically([...list, copy]));
+    this.flashBanner('Luta duplicada — edite os lutadores da cópia.');
+  }
+
+  undoRemove(): void {
+    const removed = this.lastRemoved();
+    if (!removed) return;
+    this.fights.update((list) => {
+      const next = [...list];
+      next.splice(Math.min(removed.index, next.length), 0, removed.fight);
+      return this.sortFightsHierarchically(next);
+    });
+    this.lastRemoved.set(null);
+  }
+
+  randomMatchup(): void {
+    const pool = this.athletes().filter((a) => a.publicId);
+    if (pool.length < 2) { this.errorBanner.set('Busque lutadores antes de sortear.'); return; }
+    const a = pool[Math.floor(Math.random() * pool.length)];
+    const sameDivision = pool.filter((x) => x.publicId !== a.publicId && x.division && x.division === a.division);
+    const candidates = sameDivision.length ? sameDivision : pool.filter((x) => x.publicId !== a.publicId);
+    const b = candidates[Math.floor(Math.random() * candidates.length)];
+    this.pickCorner('A', a);
+    this.pickCorner('B', b);
+    this.flashBanner(`Sorteio: ${a.name} vs ${b.name}.`);
+  }
 
   ngOnInit(): void {
+    this.favorites.load();
     this.loadCatalogs();
     this.loadSavedCards();
     const cardId = this.route.snapshot.queryParamMap.get('cardId');
-    if (cardId) this.openSavedCard(cardId);
+    if (cardId) { this.draftReady = true; this.openSavedCard(cardId); }
+    else this.restoreDraft();
   }
 
   ngOnDestroy(): void {
@@ -194,7 +459,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
         dir: 'asc',
       })
       .subscribe({
-        next: (r: any) => this.athletes.set(r?.data || []),
+        next: (r: any) => { const list = r?.data || []; this.athletes.set(list); this.photos.resolveMissing(list); },
         error: () => this.errorBanner.set('Falha ao buscar atletas na API (:8080).'),
       });
   }
@@ -244,13 +509,27 @@ export class CardCreatorPage implements OnInit, OnDestroy {
     });
   }
 
+  /** Same opponent + same result close in time = one fight, not two. */
+  private dedupeRecent(list: any[]): any[] {
+    const norm = (v: any) => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const kept: any[] = [];
+    for (const f of list) {
+      const dup = kept.some((k) => norm(k.opponentName) === norm(f.opponentName) && k.result === f.result
+        && (!k.eventDate || !f.eventDate
+          || Math.abs(new Date(k.eventDate).getTime() - new Date(f.eventDate).getTime()) <= 120 * 86400000));
+      if (!dup) kept.push(f);
+      if (kept.length >= 5) break;
+    }
+    return kept;
+  }
+
   pickCorner(corner: 'A' | 'B', athlete: Athlete): void {
     if (corner === 'A') {
       this.fighterA.set(athlete);
-      this.api.fights(athlete.publicId, { limit: 5 }).subscribe({ next: (r: any) => this.recentFightsA.set(r?.data || []) });
+      this.api.fights(athlete.publicId, { limit: 15 }).subscribe({ next: (r: any) => this.recentFightsA.set(this.dedupeRecent(r?.data || [])) });
     } else {
       this.fighterB.set(athlete);
-      this.api.fights(athlete.publicId, { limit: 5 }).subscribe({ next: (r: any) => this.recentFightsB.set(r?.data || []) });
+      this.api.fights(athlete.publicId, { limit: 15 }).subscribe({ next: (r: any) => this.recentFightsB.set(this.dedupeRecent(r?.data || [])) });
     }
     this.inspectAthlete(athlete);
     if (this.fighterA() && this.fighterB() && this.fighterA()!.publicId !== this.fighterB()!.publicId) {
@@ -361,6 +640,8 @@ export class CardCreatorPage implements OnInit, OnDestroy {
     if (this.editingFightTempId() === tempId) {
       this.editingFightTempId.set(null);
     }
+    const idx = this.fights().findIndex((item) => item.tempId === tempId);
+    if (idx >= 0) this.lastRemoved.set({ fight: this.fights()[idx], index: idx });
     this.fights.update((list) => list.filter((item) => item.tempId !== tempId));
   }
 
@@ -476,8 +757,8 @@ export class CardCreatorPage implements OnInit, OnDestroy {
     if (!dist || !iterations) return [];
     return [
       { label: 'KO / TKO', count: dist['KO_TKO'] ?? 0, pct: Math.round(((dist['KO_TKO'] ?? 0) * 1000) / iterations) / 10 },
-      { label: 'Finaliza��o', count: dist['SUBMISSION'] ?? 0, pct: Math.round(((dist['SUBMISSION'] ?? 0) * 1000) / iterations) / 10 },
-      { label: 'Decis�o', count: dist['DECISION'] ?? 0, pct: Math.round(((dist['DECISION'] ?? 0) * 1000) / iterations) / 10 },
+      { label: 'Finalização', count: dist['SUBMISSION'] ?? 0, pct: Math.round(((dist['SUBMISSION'] ?? 0) * 1000) / iterations) / 10 },
+      { label: 'Decisão', count: dist['DECISION'] ?? 0, pct: Math.round(((dist['DECISION'] ?? 0) * 1000) / iterations) / 10 },
     ];
   }
 
@@ -537,6 +818,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
   }
 
   saveCard(afterSave?: (cardId: string) => void): void {
+    if (this.busy()) return;
     this.errorBanner.set('');
     if (!this.eventName().trim()) {
       this.errorBanner.set('Informe o nome do evento.');
@@ -576,7 +858,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
         if (saved) {
           this.editingCardId.set(saved.publicId);
           this.currentVersion.set(saved.version);
-          this.flashBanner(this.i18n.lang() === 'en' ? 'Changes saved.' : 'Altera��o salva com sucesso.');
+          this.flashBanner(this.i18n.lang() === 'en' ? 'Changes saved.' : 'Alteração salva com sucesso.');
           this.loadSavedCards();
           this.loadVersions(saved.publicId);
           if (afterSave) afterSave(saved.publicId);
@@ -635,7 +917,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
                 fighterB: b,
               },
             ]);
-            this.flashBanner(`Sugest�o adicionada: ${a.name} vs ${b.name}.`);
+            this.flashBanner(`Sugestão adicionada: ${a.name} vs ${b.name}.`);
           },
         });
       },
@@ -734,6 +1016,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
             fighterB: f.fighterB,
           })),
         );
+        this.photos.resolveMissing(this.fights().flatMap((f) => [f.fighterA, f.fighterB]));
         this.loadVersions(c.publicId);
         this.flashBanner(`Card "${c.name}" carregado.`);
         this.selectSection(2, 'sec-card');
@@ -790,7 +1073,7 @@ export class CardCreatorPage implements OnInit, OnDestroy {
       { label: 'Wrestling', value: v.wrestling },
       { label: 'Jiu-Jitsu', value: v.jiuJitsu },
       { label: 'Def. Quedas', value: v.takedownDefense },
-      { label: 'Resist�ncia', value: v.stamina },
+      { label: 'Resistência', value: v.stamina },
       { label: 'Def. Golpes', value: v.strikingDefense },
       { label: 'Poder KO', value: v.knockoutPower },
     ];
@@ -824,11 +1107,11 @@ export class CardCreatorPage implements OnInit, OnDestroy {
 
   realismLabel(r: string): string {
     const m: Record<string, string> = {
-      MUITO_REALISTA: '?? Muito realista',
-      REALISTA: '?? Realista',
-      POSSIVEL: '?? Poss�vel',
-      IMPROVAVEL: '?? Improv�vel',
-      MUITO_IMPROVAVEL: '?? Muito improv�vel',
+      MUITO_REALISTA: '🟢 Muito realista',
+      REALISTA: '🟢 Realista',
+      POSSIVEL: '🟡 Possível',
+      IMPROVAVEL: '🟠 Improvável',
+      MUITO_IMPROVAVEL: '🔴 Muito improvável',
     };
     return m[r] || r;
   }
@@ -838,15 +1121,11 @@ export class CardCreatorPage implements OnInit, OnDestroy {
   }
 
   photo(a: Athlete | null | undefined): string {
-    const url = a?.photoUrl;
-    if (!url || url.includes('placeholder')) return '/athlete-placeholder.svg';
-    if (url.startsWith('/')) return 'http://localhost:8080' + url;
-    return url;
+    return this.photos.photo(a?.photoUrl, a?.name);
   }
 
   onImgError(e: Event): void {
-    const img = e.target as HTMLImageElement;
-    if (!img.src.endsWith('/athlete-placeholder.svg')) img.src = '/athlete-placeholder.svg';
+    this.photos.onImgError(e);
   }
 
   recordText(a: Athlete | null | undefined): string {

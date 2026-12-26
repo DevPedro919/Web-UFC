@@ -33,8 +33,8 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class ValenceCalculationService {
-    public static final String METHODOLOGY_VERSION = "v2.0-division-percentiles";
-    public static final String MODEL_VERSION = "deterministic-stats-v2";
+    public static final String METHODOLOGY_VERSION = "v4.0-ufc-floor-elite";
+    public static final String MODEL_VERSION = "deterministic-stats-v3";
 
     private final AthleteRepository athleteRepository;
     private final AthleteCareerStatRepository careerStatRepository;
@@ -172,23 +172,64 @@ public class ValenceCalculationService {
         double decRate = wins > 0 ? (decWins * 100.0 / wins) : 40.0;
 
         String style = (a.getFightingStyle() == null ? "" : a.getFightingStyle()).toLowerCase(Locale.ROOT);
-        double boxBonus = style.contains("box") ? 6.0 : 0.0;
-        double muayBonus = (style.contains("muay") || style.contains("kickbox")) ? 6.0 : 0.0;
-        double wrBonus = (style.contains("wrestl") || style.contains("sambo")) ? 7.0 : 0.0;
-        double bjjBonus = (style.contains("jiu") || style.contains("bjj") || style.contains("grappl")) ? 7.0 : 0.0;
+        boolean boxStyle = style.contains("box");
+        boolean muayStyle = style.contains("muay") || style.contains("kickbox");
+        boolean wrStyle = style.contains("wrestl") || style.contains("sambo") || style.contains("jud");
+        boolean bjjStyle = style.contains("jiu") || style.contains("bjj") || style.contains("grappl");
 
-        v.setBoxing(clampInt(0.32 * slpmPct + 0.28 * strAcc + 0.20 * strDef + 0.20 * koRate + boxBonus));
-        v.setMuayThai(clampInt(0.28 * slpmPct + 0.27 * kd15Pct + 0.20 * strAcc + 0.15 * ctrlPct + 0.10 * koRate + muayBonus));
-        v.setWrestling(clampInt(0.34 * td15Pct + 0.22 * tdAcc + 0.24 * ctrlPct + 0.20 * tdDef + wrBonus));
-        v.setJiuJitsu(clampInt(0.42 * sub15Pct + 0.34 * subRate + 0.24 * ctrlPct + bjjBonus));
-        v.setTakedownDefense(clampInt(0.75 * tdDef + 0.25 * sapmInvPct));
-        v.setStamina(clampInt(0.45 * timePct + 0.30 * decRate + 0.25 * sapmInvPct));
-        v.setStrikingDefense(clampInt(0.60 * strDef + 0.40 * sapmInvPct));
-        v.setKnockoutPower(clampInt(0.55 * kd15Pct + 0.45 * koRate));
+        // v3: elite curve — top-of-division specialists must read 90+, not compressed averages.
+        double boxing = 0.34 * elite(slpmPct) + 0.26 * elite(strAcc * 1.55) + 0.18 * elite(strDef * 1.45) + 0.22 * elite(koRate);
+        double muayThai = 0.30 * elite(slpmPct) + 0.28 * elite(kd15Pct) + 0.20 * elite(strAcc * 1.55) + 0.12 * elite(koRate) + 0.10 * elite(sapmInvPct);
+        double wrestling = 0.36 * elite(td15Pct) + 0.26 * elite(ctrlPct) + 0.20 * elite(tdAcc * 1.9) + 0.18 * elite(tdDef * 1.35);
+        double jiuJitsu = 0.44 * elite(sub15Pct) + 0.32 * elite(subRate) + 0.24 * elite(ctrlPct);
+
+        v.setBoxing(clampInt(ufcScale(specialist(boxing, boxStyle))));
+        v.setMuayThai(clampInt(ufcScale(specialist(muayThai, muayStyle))));
+        v.setWrestling(clampInt(ufcScale(specialist(wrestling, wrStyle))));
+        v.setJiuJitsu(clampInt(ufcScale(specialist(jiuJitsu, bjjStyle))));
+        v.setTakedownDefense(clampInt(ufcScale(elite(0.78 * tdDef * 1.25 + 0.22 * sapmInvPct))));
+        v.setStamina(clampInt(ufcScale(0.45 * elite(timePct) + 0.30 * elite(decRate) + 0.25 * elite(sapmInvPct))));
+        v.setStrikingDefense(clampInt(ufcScale(elite(0.62 * strDef * 1.4 + 0.38 * sapmInvPct))));
+        v.setKnockoutPower(clampInt(ufcScale(0.55 * elite(kd15Pct) + 0.45 * elite(koRate))));
 
         v.setNotes(String.format("Calculado via percentis da divisão (%s): %d/11 métricas técnicas, %d lutas no histórico.",
                 METHODOLOGY_VERSION, observedStats, fightCount));
         return v;
+    }
+
+
+    /** Stretches the top end: 80 -> ~86, 90 -> ~94, 97+ -> 98-99. Bottom stays honest. */
+    private static double elite(double v) {
+        double x = Math.max(0, Math.min(100, v));
+        if (x <= 60) return x;
+        return 60 + (x - 60) * 1.28;
+    }
+
+    /**
+     * A declared specialist whose numbers back it up is elite in that art:
+     * raw >= 72 with matching style floors at 90 (Prates' Muay Thai, Makhachev's wrestling).
+     */
+    private static double specialist(double raw, boolean styleMatches) {
+        if (!styleMatches) return raw;
+        if (raw >= 80) return Math.max(raw + 8, 94);
+        if (raw >= 72) return Math.max(raw + 12, 90);
+        if (raw >= 62) return raw + 10;
+        return raw + 5;
+    }
+
+
+    /**
+     * UFC scale (Pedro's rule): a UFC fighter is at least 50 in everything,
+     * except extreme cases (raw < 25, e.g. a pure striker with zero takedowns
+     * ever). The top end stretches toward 100: the better the attribute,
+     * the closer to 100 it reads.
+     */
+    private static double ufcScale(double raw) {
+        double x = Math.max(0, Math.min(100, raw));
+        if (x < 25) return 30 + x * 0.6;          // extreme weakness: 30-45
+        if (x < 50) return 50 + (x - 25) * 0.32;  // weak but UFC-level: 50-58
+        if (x < 75) return 58 + (x - 50) * 0.88;  // solid: 58-80
+        return 80 + (x - 75) * 0.76;              // elite: 80-99
     }
 
     private ValenceLevelConfidence resolveConfidence(int observedStats, int fightCount) {

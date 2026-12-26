@@ -31,10 +31,13 @@ public class UfcStatsImportService {
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH);
     private final AthleteRepository athleteRepository;
     private final FightRecordRepository fightRecordRepository;
+    private final FightDedupeService fightDedupeService;
 
-    public UfcStatsImportService(AthleteRepository athleteRepository, FightRecordRepository fightRecordRepository) {
+    public UfcStatsImportService(AthleteRepository athleteRepository, FightRecordRepository fightRecordRepository,
+                                 FightDedupeService fightDedupeService) {
         this.athleteRepository = athleteRepository;
         this.fightRecordRepository = fightRecordRepository;
+        this.fightDedupeService = fightDedupeService;
     }
 
     @Transactional
@@ -155,6 +158,7 @@ public class UfcStatsImportService {
 
     private int saveFight(Athlete a, String opponent, String event, LocalDate date, String division, FightResult result,
                           FightMethod method, Integer round, String time, String sourceUrl, Instant now) {
+        if (fightDedupeService.existsDuplicate(a.getId(), opponent, date, event)) return 0;
         String publicId = "fgt_" + Math.abs((a.getPublicId() + "|" + sourceUrl).hashCode()) + "_" + Math.abs((opponent + event).hashCode());
         FightRecord f = new FightRecord();
         f.setPublicId(publicId);

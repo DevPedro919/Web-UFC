@@ -1,0 +1,235 @@
+<section class="pred-page">
+  <header class="hero">
+    <div class="hero-main">
+      <p class="kicker"><span class="kicker-line"></span>{{ i18n.lang() === 'en' ? 'Fight Picks' : 'Palpites' }}</p>
+      <h2>{{ i18n.lang() === 'en' ? 'Next Cards' : 'Próximos Cards' }} <span class="accent">{{ i18n.lang() === 'en' ? 'Predictions' : '& Palpites' }}</span></h2>
+      <p class="lead">{{ i18n.lang() === 'en' ? 'Pick winner, method and round for upcoming scheduled fights. Picks lock 1 day before the event.' : 'Escolha vencedor, método e round para as lutas marcadas. Os palpites ficam definitivos 1 dia antes do evento.' }}</p>
+      <div class="hero-stats">
+        <div class="hstat"><span class="hstat-num">{{ events().length }}</span><span class="hstat-label">{{ i18n.lang() === 'en' ? 'Upcoming cards' : 'Cards futuros' }}</span></div>
+        <div class="hstat"><span class="hstat-num">{{ totalFights() }}</span><span class="hstat-label">{{ i18n.lang() === 'en' ? 'Scheduled fights' : 'Lutas marcadas' }}</span></div>
+        <div class="hstat accent-stat"><span class="hstat-num">{{ totalPicks() }}<small>/{{ totalFights() }}</small></span><span class="hstat-label">{{ i18n.lang() === 'en' ? 'Picks made' : 'Palpites feitos' }}</span></div>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn-primary" (click)="sync()" [disabled]="syncing() || loading()">
+        <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35Z"/></svg>
+        {{ syncing() ? (i18n.lang() === 'en' ? 'Syncing...' : 'Sincronizando...') : (i18n.lang() === 'en' ? 'Sync upcoming fights' : 'Sincronizar lutas futuras') }}
+      </button>
+      <p class="source-note">{{ i18n.lang() === 'en' ? 'Source: UFC schedule + manual Tapology file (backend/data/upcoming_fights.json).' : 'Fonte: agenda UFC/ESPN + arquivo local/manual (Tapology). Para salvar definitivo, backend deve estar rodando.' }}</p>
+    </div>
+  </header>
+
+  <div class="pred-tabs" role="tablist">
+    <button type="button" [class.active]="tab() === 'picks'" (click)="tab.set('picks')">🥊 Fazer Palpites</button>
+    <button type="button" [class.active]="tab() === 'scoreboard'" (click)="tab.set('scoreboard'); loadScoreboard()">🏆 Meu Placar@if (scoreboard(); as sb) { <span class="tab-pts">{{ sb.points }} pts</span> }</button>
+  </div>
+
+  @if (tab() === 'scoreboard') {
+  @if (scoreboard(); as sb) {
+    <section class="scoreboard">
+      <div class="sb-head">
+        <h3>🏆 Meu Placar</h3>
+        <span class="sb-points">{{ sb.points }} pts</span>
+      </div>
+      <div class="sb-stats">
+        <div><strong>{{ sb.accuracyPct !== null && sb.accuracyPct !== undefined ? sb.accuracyPct + '%' : '-' }}</strong><span>Acerto de vencedor</span></div>
+        <div><strong>{{ sb.winnerHits }}/{{ sb.resolved }}</strong><span>Palpites certos</span></div>
+        <div><strong>{{ sb.methodHits }}</strong><span>Método certo</span></div>
+        <div><strong>{{ sb.exactHits }}</strong><span>Palpite exato</span></div>
+        <div><strong>{{ sb.currentStreak }} 🔥</strong><span>Sequência atual</span></div>
+        <div><strong>{{ sb.pending }}</strong><span>Aguardando</span></div>
+      </div>
+      @if (sb.history?.length) {
+        <ul class="sb-history">
+          @for (h of sb.history; track $index) {
+            <li>
+              <span class="sb-badge" [class.hit]="h.status === 'ACERTOU'" [class.miss]="h.status === 'ERROU'">
+                {{ h.status === 'ACERTOU' ? '✅' : h.status === 'ERROU' ? '❌' : '⏳' }}
+              </span>
+              <div class="sb-main">
+                <strong>{{ h.fighterAName }} vs {{ h.fighterBName }}</strong>
+                <small>{{ h.eventName }} · {{ h.eventDate }} · palpite: {{ h.pickedWinnerName }} por {{ methodLabel(h.predictedMethod) }}{{ h.predictedRound ? ' R' + h.predictedRound : '' }}
+                  @if (h.actualWinnerName) { · resultado: {{ h.actualWinnerName }} por {{ methodLabel(h.actualMethod) }}{{ h.actualRound ? ' R' + h.actualRound : '' }} }
+                </small>
+              </div>
+              @if (h.points !== undefined && h.points !== null) { <span class="sb-pts">+{{ h.points }}</span> }
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="sb-empty">Nenhum palpite ainda — escolhe os vencedores abaixo que o placar começa a contar. Vencedor = 10 pts, método = +5, round = +5.</p>
+      }
+    </section>
+  }
+
+    @if (!scoreboard()) {
+      <div class="state-box">Carregando placar... (backend precisa estar rodando)</div>
+    }
+  } @else {
+  @if (info()) { <div class="info-bar" [class.error]="info().includes('Falha') || info().includes('failed') || info().includes('Não')">{{ info() }}</div> }
+
+  @if (loading()) {
+    <div class="state-box">{{ i18n.lang() === 'en' ? 'Loading upcoming cards...' : 'Carregando cards futuros...' }}</div>
+  } @else if (error()) {
+    <div class="state-box error">{{ error() }}</div>
+  } @else if (!events().length) {
+    <div class="state-box empty-state">
+      <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 15H5V9h14v10Z"/></svg></div>
+      <p class="empty-title">{{ i18n.lang() === 'en' ? 'No upcoming fights found' : 'Nenhuma luta futura encontrada' }}</p>
+      <p class="empty-text">{{ i18n.lang() === 'en' ? 'Click "Sync upcoming fights" to pull the UFC schedule. To include Tapology fights, add backend/data/upcoming_fights.json and sync again.' : 'Clique em "Sincronizar lutas futuras" para puxar a agenda do UFC. Para incluir lutas do Tapology, adicione backend/data/upcoming_fights.json e sincronize de novo.' }}</p>
+    </div>
+  } @else {
+    <div class="layout">
+      <aside class="panel events-panel">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker"><span class="step-num">1</span>{{ i18n.lang() === 'en' ? 'Upcoming cards' : 'Cards futuros' }}</p>
+            <h3>{{ i18n.lang() === 'en' ? 'Pick an event' : 'Escolha o evento' }}</h3>
+          </div>
+        </div>
+        <div class="event-list">
+          @for (ev of events(); track eventKey(ev)) {
+            <button type="button" class="event-item" [class.active]="eventKey(ev) === eventKey(selectedEvent()!)" (click)="selectEvent(ev)">
+              <div class="ev-top">
+                <span class="ev-date">{{ ev.eventDate ? (ev.eventDate | date:'dd/MM/yyyy') : '-' }}</span>
+                <span class="ev-lock" [class.locked]="ev.lockedForPredictions">{{ lockLabel(ev) }}</span>
+              </div>
+              <span class="ev-name">{{ ev.eventName }}</span>
+              <span class="ev-meta">{{ ev.city || '' }}{{ ev.city && ev.country ? ', ' : '' }}{{ ev.country || '' }}</span>
+              <div class="ev-progress">
+                <div class="ev-progress-track"><div class="ev-progress-fill" [style.width.%]="progressPct(ev)"></div></div>
+                <span class="ev-progress-label">{{ ev.predictedFights }}/{{ ev.totalFights }}</span>
+              </div>
+            </button>
+          }
+        </div>
+      </aside>
+
+      <section class="panel fights-panel">
+        @if (selectedEvent(); as ev) {
+          <div class="panel-head fights-head">
+            <div>
+              <p class="panel-kicker"><span class="step-num">2</span>{{ i18n.lang() === 'en' ? 'Your picks' : 'Seus palpites' }}</p>
+              <h3>{{ ev.eventName }}</h3>
+              <p class="panel-sub">{{ ev.eventDate ? (ev.eventDate | date:'dd/MM/yyyy') : '' }}{{ (ev.city || ev.country) ? ' · ' + (ev.city||'') + (ev.city && ev.country ? ', ' : '') + (ev.country||'') : '' }}</p>
+            </div>
+            <div class="lock-banner" [class.locked]="ev.lockedForPredictions">
+              <span class="lock-dot"></span>
+              {{ ev.lockedForPredictions ? (i18n.lang() === 'en' ? 'Predictions locked (1 day before event)' : 'Palpites bloqueados (1 dia antes do evento)') : (i18n.lang() === 'en' ? 'Open for picks until 1 day before' : 'Aberto para palpites até 1 dia antes') }}
+            </div>
+          </div>
+
+          <div class="fight-list">
+            @for (f of ev.fights; track f.publicId) {
+              <article class="fight-card" [class.locked]="isLocked(f)" [class.has-pick]="!!(f.prediction?.pickedWinnerPublicId || f.prediction?.pickedWinnerName)">
+                <div class="fight-top">
+                  <div class="fight-meta-left">
+                    @if (f.titleFight) { <span class="tag title">TITLE FIGHT</span> }
+                    <span class="tag">{{ f.division || (i18n.lang() === 'en' ? 'Weight TBD' : 'Peso a definir') }}</span>
+                    <span class="tag muted">{{ f.scheduledRounds || 3 }} {{ i18n.lang() === 'en' ? 'rounds' : 'rounds' }}</span>
+                  </div>
+                  <div class="fight-meta-right">
+                    @if (f.prediction?.locked || ev.lockedForPredictions) { <span class="tag locked-tag">{{ i18n.lang() === 'en' ? 'LOCKED' : 'DEFINITIVO' }}</span> }
+                    @else if (f.prediction?.pickedWinnerPublicId || f.prediction?.pickedWinnerName) { <span class="tag saved-tag">{{ i18n.lang() === 'en' ? 'SAVED' : 'SALVO' }}</span> }
+                  </div>
+                </div>
+
+                <div class="faceoff">
+                  <button type="button" class="fighter-side left" [class.picked]="isPicked(f,'A')" [class.loser]="draft(f).winnerId && !isPicked(f,'A')" (click)="pickWinner(f,'A')" [disabled]="isLocked(f)">
+                    <div class="photo-frame">
+                      <img class="fighter-photo" [src]="photo(f.fighterAPhotoUrl, f.fighterAName)" [alt]="f.fighterAName" loading="lazy" (error)="onImgError($event)" />
+                      @if (isPicked(f,'A')) { <span class="pick-badge">{{ i18n.lang() === 'en' ? 'PICK' : 'PALPITE' }}</span> }
+                    </div>
+                    <div class="fighter-info">
+                      <p class="pf-label">{{ i18n.lang() === 'en' ? 'Fighter A' : 'Lutador A' }}</p>
+                      <h4 class="pf-name">{{ f.fighterAName }}</h4>
+                      <p class="pf-sub">{{ f.division || '-' }}</p>
+                    </div>
+                  </button>
+
+                  <div class="vs-mid" aria-hidden="true">
+                    <span class="vs-line"></span>
+                    <span class="vs-badge"><span class="vs-x">VS</span></span>
+                    <span class="vs-line"></span>
+                  </div>
+
+                  <button type="button" class="fighter-side right" [class.picked]="isPicked(f,'B')" [class.loser]="draft(f).winnerId && !isPicked(f,'B')" (click)="pickWinner(f,'B')" [disabled]="isLocked(f)">
+                    <div class="fighter-info align-right">
+                      <p class="pf-label">{{ i18n.lang() === 'en' ? 'Fighter B' : 'Lutador B' }}</p>
+                      <h4 class="pf-name">{{ f.fighterBName }}</h4>
+                      <p class="pf-sub">{{ f.division || '-' }}</p>
+                    </div>
+                    <div class="photo-frame">
+                      <img class="fighter-photo" [src]="photo(f.fighterBPhotoUrl, f.fighterBName)" [alt]="f.fighterBName" loading="lazy" (error)="onImgError($event)" />
+                      @if (isPicked(f,'B')) { <span class="pick-badge">{{ i18n.lang() === 'en' ? 'PICK' : 'PALPITE' }}</span> }
+                    </div>
+                  </button>
+                </div>
+
+                                <div class="pick-controls">
+                  <div class="control-group method-group">
+                    <label class="control-label">{{ i18n.lang() === 'en' ? 'Method' : 'Método' }}</label>
+                    <div class="segmented">
+                      <button type="button" class="seg" [class.active]="draft(f).method==='DECISION'" (click)="setDraft(f,{method:'DECISION'})" [disabled]="isLocked(f)"><span class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v3H4V5Zm0 5h16v3H4v-3Zm0 5h10v3H4v-3Z"/></svg></span>{{ i18n.lang() === 'en' ? 'Decision' : 'Decisão' }}</button>
+                      <button type="button" class="seg" [class.active]="draft(f).method==='KO_TKO'" (click)="setDraft(f,{method:'KO_TKO'})" [disabled]="isLocked(f)"><span class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 11-12h-6l-1-8Z"/></svg></span>KO/TKO</button>
+                      <button type="button" class="seg" [class.active]="draft(f).method==='SUBMISSION'" (click)="setDraft(f,{method:'SUBMISSION'})" [disabled]="isLocked(f)"><span class="seg-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 7a5 5 0 0 1 10 0v1h-2V7a3 3 0 0 0-6 0v1H7V7Zm-2 3h2v5a5 5 0 0 0 10 0v-5h2v5a7 7 0 0 1-14 0v-5Z"/></svg></span>{{ i18n.lang() === 'en' ? 'Submission' : 'Finalização' }}</button>
+                    </div>
+                  </div>
+
+                  <div class="control-group round-group">
+                    <label class="control-label">{{ i18n.lang() === 'en' ? 'Round' : 'Round' }}</label>
+                    <div class="round-pills" [class.disabled]="isLocked(f) || draft(f).method==='DECISION' || !draft(f).method">
+                      @if (draft(f).method==='DECISION') {
+                        <span class="round-hint">{{ i18n.lang() === 'en' ? 'N/A for decision' : 'N/A para decisão' }}</span>
+                      } @else {
+                        @for (r of roundsFor(f); track r) {
+                          <button type="button" class="round-pill" [class.active]="draft(f).round===r" (click)="setDraft(f,{round:r})" [disabled]="isLocked(f) || !draft(f).method || draft(f).method==='DECISION'">R{{r}}</button>
+                        }
+                        @if (!draft(f).method) { <span class="round-hint">{{ i18n.lang() === 'en' ? 'Select method first' : 'Escolha o método antes' }}</span> }
+                      }
+                    </div>
+                  </div>
+
+                  <div class="control-group small">
+                    <label class="control-label">{{ i18n.lang() === 'en' ? 'Confidence' : 'Confiança' }}</label>
+                    <div class="confidence-pills">
+                      <button type="button" class="conf-pill" [class.active]="draft(f).confidence==='LOW'" (click)="setDraft(f,{confidence: draft(f).confidence==='LOW' ? '' : 'LOW'})" [disabled]="isLocked(f)">{{ i18n.lang() === 'en' ? 'Low' : 'Baixa' }}</button>
+                      <button type="button" class="conf-pill med" [class.active]="draft(f).confidence==='MEDIUM'" (click)="setDraft(f,{confidence: draft(f).confidence==='MEDIUM' ? '' : 'MEDIUM'})" [disabled]="isLocked(f)">{{ i18n.lang() === 'en' ? 'Medium' : 'Média' }}</button>
+                      <button type="button" class="conf-pill high" [class.active]="draft(f).confidence==='HIGH'" (click)="setDraft(f,{confidence: draft(f).confidence==='HIGH' ? '' : 'HIGH'})" [disabled]="isLocked(f)">{{ i18n.lang() === 'en' ? 'High' : 'Alta' }}</button>
+                    </div>
+                  </div>
+
+                  <div class="control-group grow">
+                    <label class="control-label">{{ i18n.lang() === 'en' ? 'Notes (optional)' : 'Observação (opcional)' }}</label>
+                    <input class="note-input" type="text" [ngModel]="draft(f).notes" (ngModelChange)="setDraft(f,{notes:$event})" [disabled]="isLocked(f)" [placeholder]="i18n.lang() === 'en' ? 'Ex: wins by late KO' : 'Ex: vence por KO tardio'" maxlength="200" />
+                  </div>
+
+                  <div class="control-group action">
+                    <label class="control-label">&nbsp;</label>
+                    <button type="button" class="save-btn" (click)="saveFight(f)" [disabled]="!canSave(f) || savingKey()===f.publicId">
+                      <span class="save-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span>
+                      {{ savingKey()===f.publicId ? (i18n.lang() === 'en' ? 'Saving...' : 'Salvando...') : (isLocked(f) ? (i18n.lang() === 'en' ? 'Locked' : 'Bloqueado') : (i18n.lang() === 'en' ? 'Save pick' : 'Salvar palpite')) }}
+                    </button>
+                  </div>
+                </div>
+                @if (f.prediction?.pickedWinnerName || f.prediction?.pickedWinnerPublicId) {
+                  <div class="saved-summary">
+                    <span class="saved-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span>
+                    <span class="saved-text">
+                      <strong>{{ f.prediction?.pickedWinnerName || (isPicked(f,'A') ? f.fighterAName : f.fighterBName) }}</strong>
+                      <span class="dot">·</span> {{ methodLabel(f.prediction?.predictedMethod) }}
+                      @if (f.prediction?.predictedRound) { <span class="dot">·</span> R{{ f.prediction?.predictedRound }} }
+                      @if (f.prediction?.confidence) { <span class="dot">·</span> {{ confidenceLabel(f.prediction?.confidence) }} }
+                    </span>
+                    @if (f.prediction?.locked || ev.lockedForPredictions) { <span class="final-pill">{{ i18n.lang() === 'en' ? 'Final' : 'Definitivo' }}</span> }
+                  </div>
+                }
+              </article>
+            }
+          </div>
+        }
+      </section>
+    </div>
+  }
+  }
+</section>

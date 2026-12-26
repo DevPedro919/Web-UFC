@@ -8,6 +8,18 @@
               style="background:#e10600;color:#fff;border:0;padding:.65rem 1.15rem;border-radius:8px;font-weight:700;cursor:pointer;">
         {{ syncing() ? 'Atualizando API...' : 'Atualizar API (Novas Lutas)' }}
       </button>
+      <button type="button" class="btn-sync" [disabled]="backfillingPhotos()" (click)="backfillPhotos()"
+              style="background:#27272a;color:#fff;border:1px solid #3f3f46;padding:.65rem 1.15rem;border-radius:8px;font-weight:700;cursor:pointer;">
+        {{ backfillingPhotos() ? 'Buscando fotos ESPN...' : 'Preencher fotos ESPN faltantes' }}
+      </button>
+      <button type="button" class="btn-sync" [disabled]="dedupingFights()" (click)="dedupeFights()"
+              style="background:#27272a;color:#fff;border:1px solid #3f3f46;padding:.65rem 1.15rem;border-radius:8px;font-weight:700;cursor:pointer;">
+        {{ dedupingFights() ? 'Removendo duplicadas...' : 'Remover lutas duplicadas' }}
+      </button>
+      <button type="button" class="btn-sync" [disabled]="refreshingRoster()" (click)="refreshRosterStatus()"
+        title="Marca como demitido/não contratado quem está sem ranking e sem luta futura há 2-3 anos, e inativo quem não luta no UFC há mais de 3 anos">
+        {{ refreshingRoster() ? 'Reclassificando lutadores...' : 'Atualizar status dos lutadores' }}
+      </button>
       @if (syncMessage()) { <span style="font-size:.9rem;color:#d4d4d8;">{{ syncMessage() }}</span> }
     </div>
   </header>

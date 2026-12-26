@@ -23,7 +23,7 @@ class ApiV1ValenceAndComparisonPhase2Test {
         mockMvc.perform(get("/api/v1/athletes/ath_pereira/valences"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.aiGenerated").value(true))
-                .andExpect(jsonPath("$.data.methodologyVersion").value("v2.0-division-percentiles"))
+                .andExpect(jsonPath("$.data.methodologyVersion").value("v4.0-ufc-floor-elite"))
                 .andExpect(jsonPath("$.data.boxing", allOf(greaterThanOrEqualTo(0), lessThanOrEqualTo(100))))
                 .andExpect(jsonPath("$.data.knockoutPower", greaterThan(50)));
     }

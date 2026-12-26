@@ -1,0 +1,13 @@
+.alerts-page { max-width: 980px; margin: 0 auto; padding: 24px; color: var(--text); }
+.hero h2 { font-size: 2rem; margin: 4px 0; text-transform: uppercase; }
+.accent { color: var(--gold); }
+.kicker { color: var(--gold); letter-spacing: .2em; text-transform: uppercase; font-size: .75rem; }
+.lead, .muted { color: var(--text-muted); }
+.error { color: #fca5a5; }
+.alert-list { list-style: none; padding: 0; display: grid; gap: 12px; }
+.alert { display: flex; gap: 16px; align-items: center; background: linear-gradient(135deg, #14161c, #0b0c0f); border: 1px solid var(--line-strong); border-radius: 14px; padding: 14px 18px; }
+.alert.urgent { border-color: var(--gold); box-shadow: 0 0 18px rgba(212,177,90,.25); }
+.alert img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+.alert-main { flex: 1; display: grid; gap: 4px; }
+.alert-main small { color: var(--text-muted); }
+.alert-link { color: var(--gold); text-decoration: none; font-weight: 700; }

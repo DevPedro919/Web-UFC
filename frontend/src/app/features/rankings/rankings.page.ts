@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { UfcApiService } from '../../core/services/ufc-api.service';
 import { CountryFlagService } from '../../core/services/country-flag.service';
 import { I18nService } from '../../core/services/i18n.service';
+import { FighterPhotoService } from '../../core/services/fighter-photo.service';
 
 export interface RankingRow {
   type: 'DIVISION' | 'POUND_FOR_POUND';
@@ -16,6 +17,7 @@ export interface RankingRow {
   athleteName: string;
   athleteNickname?: string;
   athleteNationality?: string;
+  athletePhotoUrl?: string;
 }
 
 @Component({
@@ -112,6 +114,8 @@ export interface RankingRow {
                       {{ (row.champion || row.position === 0) ? 'C' : '#' + row.position }}
                     </span>
 
+                    <img class="fighter-photo" [src]="photo(row)" [alt]="row.athleteName" loading="lazy" (error)="onImgError($event)" />
+
                     @if (flagUrl(row.athleteNationality); as fUrl) {
                       <img class="flag-img" [src]="fUrl" [alt]="row.athleteNationality || ''" />
                     }
@@ -151,6 +155,8 @@ export interface RankingRow {
                 @for (row of group.rows; track row.athletePublicId + '-' + row.position) {
                   <li class="rank-row" [class.is-champ]="row.position === 1">
                     <span class="pos-badge" [class.champ]="row.position === 1">#{{ row.position }}</span>
+
+                    <img class="fighter-photo" [src]="photo(row)" [alt]="row.athleteName" loading="lazy" (error)="onImgError($event)" />
 
                     @if (flagUrl(row.athleteNationality); as fUrl) {
                       <img class="flag-img" [src]="fUrl" [alt]="row.athleteNationality || ''" />
@@ -218,6 +224,7 @@ export interface RankingRow {
     .pos-badge { min-width: 30px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: .95rem; font-weight: 800; color: var(--text-soft); background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 5px; padding: .12rem .3rem; }
     .pos-badge.champ { background: #d4af37; color: #090a0f; border-color: #d4af37; }
     .flag-img { width: 18px; height: 12px; object-fit: cover; border-radius: 2px; flex-shrink: 0; }
+    .fighter-photo { width: 34px; height: 34px; object-fit: cover; object-position: top center; border-radius: 50%; flex-shrink: 0; background: var(--chip-bg-2); border: 1px solid var(--line); }
     .fighter-info { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; }
     .fighter-info strong { font-size: .88rem; color: var(--text); }
     .nick { font-size: .76rem; color: var(--text-muted); font-style: italic; }
@@ -251,6 +258,7 @@ export class RankingsPage implements OnInit {
     private api: UfcApiService,
     private flags: CountryFlagService,
     public i18n: I18nService,
+    private photos: FighterPhotoService,
   ) {}
 
   ngOnInit(): void {
@@ -263,6 +271,10 @@ export class RankingsPage implements OnInit {
     const finish = () => {
       done += 1;
       if (done >= 4) {
+        this.photos.resolveMissing(
+          [...this.mediaDivRows(), ...this.mediaP4pRows(), ...this.metaDivRows(), ...this.metaP4pRows()]
+            .map((r) => ({ name: r.athleteName, photoUrl: r.athletePhotoUrl })),
+        );
         this.loading.set(false);
         if (autoSyncIfMissing && (this.mediaP4pRows().length === 0 || this.metaDivRows().length === 0)) {
           this.syncFromUfc();
@@ -401,5 +413,13 @@ export class RankingsPage implements OnInit {
 
   flagUrl(nat?: string): string | null {
     return this.flags.resolve(nat).flagUrl;
+  }
+
+  photo(row: RankingRow): string {
+    return this.photos.photo(row.athletePhotoUrl, row.athleteName);
+  }
+
+  onImgError(ev: Event): void {
+    this.photos.onImgError(ev);
   }
 }

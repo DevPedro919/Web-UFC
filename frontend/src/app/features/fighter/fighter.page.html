@@ -1,0 +1,76 @@
+@if (loading()) {
+  <p class="muted">Carregando lutador...</p>
+} @else if (error()) {
+  <p class="muted">{{ error() }}</p>
+} @else if (athlete(); as a) {
+  <section class="fighter-hero">
+    <img class="hero-photo" [src]="photo()" [alt]="a.name" (error)="onImgError($event)" />
+    <div class="hero-info">
+      <p class="kicker">{{ a.division || 'UFC' }} · {{ statusLabel() }}</p>
+      <h2>{{ a.name }}</h2>
+      @if (a.nickname) { <p class="nickname">"{{ a.nickname }}"</p> }
+      <div class="tags">
+        @if (a.champion) { <span class="tag gold">🏆 Campeão</span> }
+        @else if (a.rankingPosition) { <span class="tag gold">#{{ a.rankingPosition }} do ranking</span> }
+        @if (a.formerChampion) { <span class="tag">Ex-campeão</span> }
+        @if (a.nationality) { <span class="tag">{{ a.nationality }}</span> }
+        @if (a.team) { <span class="tag">{{ a.team }}</span> }
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn-star" [class.on]="favorites.isFavorite(a.publicId)" (click)="toggleFavorite()">
+          {{ favorites.isFavorite(a.publicId) ? '★ Favorito' : '☆ Favoritar' }}
+        </button>
+        <a class="btn-link" routerLink="/card-creator">Montar card com ele →</a>
+      </div>
+    </div>
+    <div class="hero-record">
+      <span>Cartel</span>
+      <strong>{{ recordText() }}</strong>
+      <small>{{ a.age ? a.age + ' anos' : '' }}</small>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="box">
+      <h3>Ficha técnica</h3>
+      <dl>
+        <div><dt>Altura</dt><dd>{{ a.heightCm ? a.heightCm + ' cm' : '-' }}</dd></div>
+        <div><dt>Peso</dt><dd>{{ a.weightKg ? a.weightKg + ' kg' : '-' }}</dd></div>
+        <div><dt>Envergadura</dt><dd>{{ a.reachCm ? a.reachCm + ' cm' : '-' }}</dd></div>
+        <div><dt>Base</dt><dd>{{ a.stance || '-' }}</dd></div>
+        <div><dt>Estilo</dt><dd>{{ a.fightingStyle || '-' }}</dd></div>
+        <div><dt>Nascimento</dt><dd>{{ a.birthplace || a.nationality || '-' }}</dd></div>
+      </dl>
+      @if (valences().length) {
+        <h3 class="mt">Valências</h3>
+        @for (v of valences(); track v.label) {
+          <div class="valence">
+            <span>{{ v.label }}</span>
+            <div class="track"><span [style.width.%]="valenceValue(v)"></span></div>
+            <b>{{ valenceValue(v) }}</b>
+          </div>
+        }
+      }
+    </div>
+
+    <div class="box">
+      <h3>Histórico de lutas ({{ fights().length }})</h3>
+      @if (fights().length) {
+        <ul class="fight-list">
+          @for (f of fights(); track f.publicId || $index) {
+            <li>
+              <span class="result" [class]="resultClass(f)">{{ resultLabel(f) }}</span>
+              <div class="fight-main">
+                <strong>vs {{ f.opponentName || f.opponent || '-' }}</strong>
+                <small>{{ f.eventName || f.event || '' }} · {{ f.eventDate || f.date || '' }}</small>
+              </div>
+              <span class="method">{{ methodLabel(f.method) }}{{ f.round ? ' R' + f.round : '' }}</span>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="muted">Sem lutas registradas.</p>
+      }
+    </div>
+  </section>
+}

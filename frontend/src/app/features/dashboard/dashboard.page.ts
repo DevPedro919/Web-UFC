@@ -14,6 +14,11 @@ export class DashboardPage implements OnInit {
   athletesCount = signal<number | null>(null);
   cardsCount = signal<number | null>(null);
   apiOnline = signal<boolean | null>(null);
+  nextEvent = signal<any>(null);
+  alertsCount = signal<number | null>(null);
+  topAlert = signal<any>(null);
+  points = signal<number | null>(null);
+  accuracy = signal<number | null>(null);
 
   constructor(
     private api: UfcApiService,
@@ -34,6 +39,19 @@ export class DashboardPage implements OnInit {
         const total = r?.meta?.totalElements ?? r?.totalElements ?? r?.data?.totalElements ?? null;
         if (typeof total === 'number') this.athletesCount.set(total);
       },
+      error: () => {},
+    });
+
+    this.api.upcomingPredictions(false).subscribe({
+      next: (r: any) => { const list = r?.data || r || []; this.nextEvent.set(list[0] || null); },
+      error: () => {},
+    });
+    this.api.alerts().subscribe({
+      next: (r: any) => { const list = r?.data || []; this.alertsCount.set(list.length); this.topAlert.set(list[0] || null); },
+      error: () => {},
+    });
+    this.api.predictionStats().subscribe({
+      next: (r: any) => { const d = r?.data || r; this.points.set(d?.points ?? null); this.accuracy.set(d?.accuracyPct ?? null); },
       error: () => {},
     });
 

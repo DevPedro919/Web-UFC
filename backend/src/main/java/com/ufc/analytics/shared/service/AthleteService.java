@@ -93,13 +93,15 @@ public class AthleteService {
 
     public List<FightRecordDto> fights(String publicId, int limit, String scope) {
         findEntity(publicId);
-        Pageable pageable = PageRequest.of(0, Math.min(Math.max(limit, 1), 200));
+        int safeLimit = Math.min(Math.max(limit, 1), 200);
+        // Fetch extra rows so collapsing duplicates still fills the requested limit.
+        Pageable pageable = PageRequest.of(0, Math.min(safeLimit * 3, 600));
         String normalizedScope = (scope == null || scope.isBlank()) ? "ALL" : scope.trim().toUpperCase();
         if (!List.of("ALL", "UFC", "NON_UFC").contains(normalizedScope)) {
             throw new IllegalArgumentException("Escopo inválido: '" + scope + "'. Use ALL, UFC ou NON_UFC.");
         }
-        return fightRecordRepository.findByAthleteAndScope(publicId, normalizedScope, pageable)
-                .stream().map(DtoMapper::toDto).toList();
+        return FightDedupeService.dedupeList(fightRecordRepository.findByAthleteAndScope(publicId, normalizedScope, pageable))
+                .stream().limit(safeLimit).map(DtoMapper::toDto).toList();
     }
 
     @Transactional

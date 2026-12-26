@@ -41,6 +41,47 @@
     </button>
   </nav>
 
+  <div class="health-bar">
+    <div class="health-main">
+      <strong>Card {{ cardHealth().pct }}% montado</strong>
+      <div class="health-track"><span [style.width.%]="cardHealth().pct"></span></div>
+    </div>
+    <span class="health-chip">Principal <b>{{ cardHealth().main }}/5</b></span>
+    <span class="health-chip">Preliminar <b>{{ cardHealth().prelims }}/4</b></span>
+    <span class="health-chip">Early <b>{{ cardHealth().early }}/4</b></span>
+    <span class="health-chip gold">🏆 {{ cardHealth().titles }} cinturão(ões)</span>
+    @if (cardHealth().duplicated) { <span class="health-chip warn">⚠ {{ cardHealth().duplicated }} lutador(es) repetido(s)</span> }
+    @if (draftSavedAt()) { <span class="health-chip saved">Rascunho salvo {{ draftSavedAt() }}</span> }
+    <button type="button" class="btn-tiny" (click)="clearDraft()" title="Apagar rascunho e começar do zero">Limpar rascunho</button>
+  </div>
+
+
+  @if (cardScore(); as score) {
+    <div class="validator">
+      <div class="score-ring" [style.--pct]="score.total">
+        <strong>{{ score.total }}</strong><small>/100</small>
+      </div>
+      <div class="validator-body">
+        <div class="validator-head">
+          <strong>{{ score.label }}</strong>
+          <span>⏱ transmissão estimada: {{ score.minutes }} min</span>
+        </div>
+        <div class="score-parts">
+          @for (part of score.parts; track part.name) {
+            <div class="score-part">
+              <span>{{ part.name }}</span>
+              <div class="score-track"><span [style.width.%]="part.value"></span></div>
+              <b>{{ part.value }}</b>
+            </div>
+          }
+        </div>
+        <ul class="score-tips">
+          @for (tip of score.tips; track tip) { <li>{{ tip }}</li> }
+        </ul>
+      </div>
+    </div>
+  }
+
   @if (banner()) { <div class="alert ok">{{ banner() }}</div> }
   @if (errorBanner()) { <div class="alert err">{{ errorBanner() }}</div> }
 
@@ -131,7 +172,8 @@
               <select [ngModel]="filterStatus()" (ngModelChange)="filterStatus.set($event); searchAthletes()">
                 <option value="">Status</option>
                 <option value="ACTIVE">Ativo</option>
-                <option value="INACTIVE">Inativo</option>
+                <option value="RELEASED">Demitido / Não contratado</option>
+                <option value="INACTIVE">Inativo (+3 anos)</option>
                 <option value="RETIRED">Aposentado</option>
               </select>
             </div>
@@ -142,6 +184,7 @@
                 @for (n of nationalityOptions(); track n) { <option [value]="n">{{ n }}</option> }
               </select>
               <label class="chk"><input type="checkbox" [ngModel]="filterChampionOnly()" (ngModelChange)="filterChampionOnly.set($event); searchAthletes()" /> Mostrar apenas campeões</label>
+              <button type="button" class="btn-small dice" (click)="randomMatchup()" title="Sortear dois lutadores da mesma categoria">🎲 Sortear luta</button>
             </div>
           </div>
 
@@ -157,6 +200,7 @@
                   </span>
                 </div>
                 <div class="pool-btns">
+                  <button type="button" class="btn-star" [class.on]="favorites.isFavorite(a.publicId)" (click)="favorites.toggle(a.publicId)" title="Favoritar">★</button>
                   <button type="button" class="btn-corner a" [class.on]="fighterA()?.publicId === a.publicId" (click)="pickCorner('A', a)">A</button>
                   <button type="button" class="btn-corner b" [class.on]="fighterB()?.publicId === a.publicId" (click)="pickCorner('B', a)">B</button>
                 </div>
@@ -278,6 +322,7 @@
 
           <div class="card-toolbar">
             <strong>Ordem do Card <small class="muted">(arraste ou use ↑ ↓)</small></strong>
+            @if (lastRemoved()) { <button type="button" class="btn-small" (click)="undoRemove()">↩ Desfazer remoção</button> }
             <select [ngModel]="cardStatusFilter()" (ngModelChange)="cardStatusFilter.set($event)">
               <option value="ALL">Todos status</option>
               <option value="CONFIRMED">Confirmadas</option>
@@ -322,6 +367,8 @@
                       </div>
                     </div>
                     <div class="fight-actions">
+                      <button type="button" class="btn-tiny" (click)="swapCorners(f)" title="Trocar corners A/B">⇄</button>
+                      <button type="button" class="btn-tiny" (click)="duplicateFight(f)" title="Duplicar luta">⧉</button>
                       <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">Editar</button>
                       <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)" title="Mover para cima">↑</button>
                       <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)" title="Mover para baixo">↓</button>
@@ -365,6 +412,8 @@
                       </div>
                     </div>
                     <div class="fight-actions">
+                      <button type="button" class="btn-tiny" (click)="swapCorners(f)" title="Trocar corners A/B">⇄</button>
+                      <button type="button" class="btn-tiny" (click)="duplicateFight(f)" title="Duplicar luta">⧉</button>
                       <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">Editar</button>
                       <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)" title="Mover para cima">↑</button>
                       <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)" title="Mover para baixo">↓</button>
@@ -408,6 +457,8 @@
                       </div>
                     </div>
                     <div class="fight-actions">
+                      <button type="button" class="btn-tiny" (click)="swapCorners(f)" title="Trocar corners A/B">⇄</button>
+                      <button type="button" class="btn-tiny" (click)="duplicateFight(f)" title="Duplicar luta">⧉</button>
                       <button type="button" class="btn-tiny" (click)="editFight(f)" title="Editar luta">Editar</button>
                       <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, -1)" title="Mover para cima">↑</button>
                       <button type="button" class="btn-tiny" (click)="moveFightById(f.tempId, 1)" title="Mover para baixo">↓</button>
@@ -526,54 +577,64 @@
   @if (isSectionVisible(4)) {
     <section id="sec-analysis" class="section-box">
       <div class="sec-head">
-        <div><p class="sec-kicker">Etapa 4 · Só uma visão por vez</p><h3>Análises &amp; Matchmaking</h3></div>
-        <button type="button" class="btn-primary" [disabled]="busy()" (click)="analyzeFullCard()">
-          {{ busy() ? 'Analisando...' : 'Calcular Nota do Card' }}
-        </button>
+        <div><p class="sec-kicker">Etapa 4 · Luta por luta</p><h3>Análises &amp; Matchmaking</h3></div>
       </div>
 
       <div class="sub-tabs" role="tablist">
-        <button type="button" [class.active]="analysisTab() === 'report'" (click)="analysisTab.set('report')">Relatório do Card</button>
+        <button type="button" [class.active]="analysisTab() === 'report'" (click)="analysisTab.set('report')">Realismo &amp; Qualidade</button>
         <button type="button" [class.active]="analysisTab() === 'matchmaking'" (click)="analysisTab.set('matchmaking')">Matchmaking do Lutador</button>
         <button type="button" [class.active]="analysisTab() === 'suggestions'" (click)="analysisTab.set('suggestions')">Fortalecer Card ({{ cardSuggestions().length }})</button>
         <button type="button" [class.active]="analysisTab() === 'fight'" (click)="analysisTab.set('fight')">Análise da Luta Atual</button>
       </div>
 
       @if (analysisTab() === 'report') {
-        @if (cardReport(); as cr) {
-          <div class="score-cards">
-            <div class="score-card main"><span>Nota Geral do Evento</span><strong>{{ cr.overallScore }}/100</strong><small>Inclui 10% localização</small></div>
-            <div class="score-card"><span>Nota Esportiva (RN-06)</span><strong>{{ cr.sportingScore }}/100</strong><small>Sem localização</small></div>
-            <div class="score-card"><span>Localização</span><strong>{{ cr.locationScore }}/100</strong><small>{{ cr.location?.city || '-' }}</small></div>
-            <div class="score-card"><span>Main / Co-Main</span><strong>{{ cr.mainEventScore }} / {{ cr.coMainScore }}</strong><small>Profundidade: {{ cr.depthScore }}</small></div>
-          </div>
-
-          <div class="two-col">
-            <div class="sub-box">
-              <h4>Destaques do Relatório</h4>
-              <ul class="bullets">
-                <li><strong>Melhor luta:</strong> {{ cr.bestFight }}</li>
-                <li><strong>Mais equilibrada:</strong> {{ cr.mostBalancedFight }}</li>
-                <li><strong>Maior entretenimento:</strong> {{ cr.mostEntertainingFight }}</li>
-                <li><strong>Mais importante:</strong> {{ cr.mostImportantFight }}</li>
-                @for (s of cr.strengths; track s) { <li>✅ {{ s }}</li> }
-                @for (w of cr.weaknesses; track w) { <li>⚠️ {{ w }}</li> }
-              </ul>
-            </div>
-            <div class="sub-box">
-              <h4>Notas &amp; Realismo por Luta</h4>
-              @for (fb of cr.fights; track fb.fightPublicId) {
-                <div class="mini-fight-score">
-                  <strong>{{ fb.fighterAName }} vs {{ fb.fighterBName }}</strong>
-                  <span>Nota: <b>{{ fb.overallScore }}</b>/100 · {{ realismLabel(fb.realismLevel) }} ({{ fb.realismScore }}%)</span>
+        @if (fightAnalysis().length) {
+          <div class="fa-grid">
+            @for (fa of fightAnalysis(); track fa.fight.tempId) {
+              <article class="fa-card">
+                <div class="fa-versus">
+                  <div class="fa-fighter">
+                    <img [src]="photo(fa.fight.fighterA)" [alt]="fa.fight.fighterA.name" loading="lazy" (error)="onImgError($event)" />
+                    <strong>{{ fa.fight.fighterA.name }}</strong>
+                    <small>{{ fa.fight.fighterA.champion ? '🏆 Campeão' : fa.fight.fighterA.rankingPosition ? '#' + fa.fight.fighterA.rankingPosition : 'Unranked' }}</small>
+                  </div>
+                  <div class="fa-center">
+                    <span class="fa-order">#{{ fa.order }}</span>
+                    <span class="fa-vs">VS</span>
+                    <span class="fa-chip">{{ boutLabel(fa.fight.boutType) }}</span>
+                    @if (fa.fight.titleFight) { <span class="fa-chip gold">🏆 Cinturão</span> }
+                    <small>{{ fa.fight.division }} · {{ fa.fight.scheduledRounds }}R</small>
+                  </div>
+                  <div class="fa-fighter">
+                    <img [src]="photo(fa.fight.fighterB)" [alt]="fa.fight.fighterB.name" loading="lazy" (error)="onImgError($event)" />
+                    <strong>{{ fa.fight.fighterB.name }}</strong>
+                    <small>{{ fa.fight.fighterB.champion ? '🏆 Campeão' : fa.fight.fighterB.rankingPosition ? '#' + fa.fight.fighterB.rankingPosition : 'Unranked' }}</small>
+                  </div>
                 </div>
-              }
-            </div>
+                <div class="fa-meters">
+                  <div class="fa-meter">
+                    <div class="fa-meter-head"><span>Realismo</span><b>{{ fa.realism }}% · {{ fa.realismLabel }}</b></div>
+                    <div class="score-track"><span [style.width.%]="fa.realism"></span></div>
+                  </div>
+                  <div class="fa-meter">
+                    <div class="fa-meter-head"><span>Qualidade</span><b>{{ fa.quality }} · {{ fa.qualityLabel }}</b></div>
+                    <div class="score-track"><span [style.width.%]="fa.quality"></span></div>
+                  </div>
+                </div>
+                <div class="fa-tags">
+                  @for (factor of fa.factors; track factor.label) {
+                    <span class="fa-tag" [class.good]="factor.value >= 80" [class.mid]="factor.value >= 55 && factor.value < 80" [class.bad]="factor.value < 55"
+                          [title]="factor.label + ': ' + factor.value + '/100'">
+                      {{ factor.note }}
+                    </span>
+                  }
+                </div>
+                <p class="fa-verdict">{{ fa.verdict }}</p>
+              </article>
+            }
           </div>
         } @else {
-          <div class="empty-stage">
-            <p>Clique em <strong>Calcular Nota do Card</strong> acima para gerar o relatório completo (Nota Geral, Nota Esportiva e Localização).</p>
-          </div>
+          <div class="empty-stage"><p>Monte lutas na Etapa 2 pra ver o realismo e a qualidade de cada casamento aqui.</p></div>
         }
       }
 

@@ -120,9 +120,10 @@
 }
 
 .hero-stats {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 10px;
+  align-content: center;
 }
 
 .stat-card {
@@ -145,8 +146,8 @@
 }
 
 .stat-num {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 28px;
+  font-family: var(--font-display);
+  font-size: 32px;
   font-weight: 800;
   line-height: 1;
   color: var(--text);
@@ -282,3 +283,21 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Faixas vivas: próximo evento + alertas */
+.live-strip, .alert-strip {
+  display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+  padding: 16px 22px; margin: 18px 0 0; border-radius: 10px; text-decoration: none; color: var(--text);
+  border: 1px solid var(--line-strong);
+}
+.live-strip {
+  background: linear-gradient(100deg, rgba(210,10,10,.28), var(--surface-2) 45%, rgba(47,107,255,.28));
+  border-left: 5px solid var(--red);
+}
+.live-strip:hover { filter: brightness(1.15); }
+.live-badge { font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; color: #fff;
+  background: var(--red); padding: 5px 12px; border-radius: 4px; }
+.live-strip strong { font-family: var(--font-display); font-size: 1.4rem; text-transform: uppercase; }
+.live-cta { margin-left: auto; font-weight: 800; color: var(--gold); }
+.alert-strip { background: var(--surface-2); border-left: 5px solid var(--gold); }
+.alert-strip:hover { background: var(--surface-3); }

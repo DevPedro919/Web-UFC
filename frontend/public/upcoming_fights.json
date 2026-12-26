@@ -1,0 +1,5347 @@
+{
+  "events": [
+    {
+      "eventName": "UFC 324: Gaethje vs. Pimblett",
+      "eventDate": "2026-01-24",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Adam Fugitt",
+          "fighterBName": "Ty Miller",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Josh Hokit",
+          "fighterBName": "Denzel Freeman",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Alex Perez",
+          "fighterBName": "Charles Johnson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Nikita Krylov",
+          "fighterBName": "Modestas Bukauskas",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Andrey Pulyaev",
+          "fighterBName": "Ateba Gautier",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Deiveson Figueiredo",
+          "fighterBName": "Umar Nurmagomedov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Arnold Allen",
+          "fighterBName": "Jean Silva",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Rose Namajunas",
+          "fighterBName": "Natalia Silva",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Derrick Lewis",
+          "fighterBName": "Waldo Cortes Acosta",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Song Yadong",
+          "fighterBName": "Sean O'Malley",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Justin Gaethje",
+          "fighterBName": "Paddy Pimblett",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 325: Volkanovski vs. Lopes 2",
+      "eventDate": "2026-01-31",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Lawrence Lui",
+          "fighterBName": "Sulangrangbo",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Sebastian Szalay",
+          "fighterBName": "Keiichiro Nakamura",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Sangwook Kim",
+          "fighterBName": "Dom Mar Fan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Yizha",
+          "fighterBName": "Kaan Ofli",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Oban Elliott",
+          "fighterBName": "Jonathan Micallef",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Torrez Finney",
+          "fighterBName": "Jacob Malkoun",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Cody Brundage",
+          "fighterBName": "Cam Rowston",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Billy Elekana",
+          "fighterBName": "Junior Tafa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Jamie Mullarkey",
+          "fighterBName": "Quillan Salkilld",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Tai Tuivasa",
+          "fighterBName": "Tallison Teixeira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Rafael Fiziev",
+          "fighterBName": "Mauricio Ruffy",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Dan Hooker",
+          "fighterBName": "Benoît Saint Denis",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Alexander Volkanovski",
+          "fighterBName": "Diego Lopes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Bautista vs. Oliveira",
+      "eventDate": "2026-02-07",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Priscila Cachoeira",
+          "fighterBName": "Klaudia Syguła",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Muin Gafurov",
+          "fighterBName": "Jakub Wikłacz",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Wang Cong",
+          "fighterBName": "Eduarda Moura",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Javid Basharat",
+          "fighterBName": "Gianni Vazquez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Bruna Brasil",
+          "fighterBName": "Ketlen Souza",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Niko Price",
+          "fighterBName": "Nikolay Veretennikov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Alex Morono",
+          "fighterBName": "Daniil Donchenko",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Dustin Jacoby",
+          "fighterBName": "Julius Walker",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Farid Basharat",
+          "fighterBName": "Jean Matsumoto",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Michal Oleksiejczuk",
+          "fighterBName": "Marc-Andre Barriault",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Rizvan Kuniev",
+          "fighterBName": "Jailton Almeida",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Kyoji Horiguchi",
+          "fighterBName": "Amir Albazi",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Mario Bautista",
+          "fighterBName": "Vinicius Oliveira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Strickland vs. Hernandez",
+      "eventDate": "2026-02-21",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Juliana Miller",
+          "fighterBName": "Carli Judice",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Jordan Leavitt",
+          "fighterBName": "Yadier del Valle",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Phil Rowe",
+          "fighterBName": "Jean-Paul Lebosnoyani",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Ramiz Brahimaj",
+          "fighterBName": "Punahele Soriano",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Joselyne Edwards",
+          "fighterBName": "Nora Cornolle",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Alden Coria",
+          "fighterBName": "Luis Gurule",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Ode' Osbourne",
+          "fighterBName": "Alibi Idiris",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Chidi Njokuani",
+          "fighterBName": "Carlos Leal",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Michel Pereira",
+          "fighterBName": "Zach Reese",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Josiah Harrell",
+          "fighterBName": "Jacobe Smith",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Ante Delija",
+          "fighterBName": "Serghei Spivac",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Dan Ige",
+          "fighterBName": "Melquizael Costa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Geoff Neal",
+          "fighterBName": "Uroš Medić",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        },
+        {
+          "fighterAName": "Sean Strickland",
+          "fighterBName": "Anthony Hernandez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 13
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Moreno vs. Kavanagh",
+      "eventDate": "2026-02-28",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Wes Schultz",
+          "fighterBName": "Damian Pinas",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Francis Marshall",
+          "fighterBName": "Erik Silva",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Ernesta Kareckaite",
+          "fighterBName": "Regina Tarin",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Douglas Silva de Andrade",
+          "fighterBName": "Javier Reyes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Kris Moutinho",
+          "fighterBName": "Cristian Quiñonez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Macy Chiasson",
+          "fighterBName": "Ailin Perez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Jose Daniel Medina",
+          "fighterBName": "Ryan Gandra",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Angel Pacheco",
+          "fighterBName": "Santiago Luna",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Kevin Borjas",
+          "fighterBName": "Imanol Rodriguez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Felipe Bunes",
+          "fighterBName": "Édgar Cháirez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "King Green",
+          "fighterBName": "Daniel Zellhuber",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Marlon Vera",
+          "fighterBName": "David Martinez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Brandon Moreno",
+          "fighterBName": "Lone'er Kavanagh",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 326: Holloway vs. Oliveira 2",
+      "eventDate": "2026-03-07",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Rodolfo Bellato",
+          "fighterBName": "Luke Fernandez",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Diyar Nurgozhay",
+          "fighterBName": "Rafael Tobias",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Sumudaerji",
+          "fighterBName": "Jesus Aguilar",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Cody Durden",
+          "fighterBName": "Nyamjargal Tumendemberel",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Ricky Turcios",
+          "fighterBName": "Alberto Montes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Cody Brundage",
+          "fighterBName": "Donte Johnson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Cody Garbrandt",
+          "fighterBName": "Xiao Long",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Gregory Rodrigues",
+          "fighterBName": "Brunno Ferreira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Michael Johnson",
+          "fighterBName": "Drew Dober",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Rob Font",
+          "fighterBName": "Raul Rosas Jr.",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Reinier de Ridder",
+          "fighterBName": "Caio Borralho",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Charles Oliveira",
+          "fighterBName": "Max Holloway",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Emmett vs. Vallejos",
+      "eventDate": "2026-03-14",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Sam Hughes",
+          "fighterBName": "Piera Rodriguez",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Luan Lacerda",
+          "fighterBName": "Hecher Sosa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Montse Rendon",
+          "fighterBName": "Bia Mesquita",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Brad Tavares",
+          "fighterBName": "Eryk Anders",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Manoel Sousa",
+          "fighterBName": "Bolaji Oki",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "SuYoung You",
+          "fighterBName": "Elijah Smith",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Vitor Petrino",
+          "fighterBName": "Steven Asplund",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Chris Curtis",
+          "fighterBName": "Myktybek Orolbai",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Bruno Silva",
+          "fighterBName": "Charles Johnson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Ion Cutelaba",
+          "fighterBName": "Oumar Sy",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Harry Hardwick",
+          "fighterBName": "Marwan Rahiki",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Andre Fili",
+          "fighterBName": "Jose Miguel Delgado",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Gillian Robertson",
+          "fighterBName": "Amanda Lemos",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        },
+        {
+          "fighterAName": "Josh Emmett",
+          "fighterBName": "Kevin Vallejos",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 13
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Evloev vs. Murphy",
+      "eventDate": "2026-03-21",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Shanelle Dyer",
+          "fighterBName": "Ravena Oliveira",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Abdul-Kareem Al-Selwady",
+          "fighterBName": "Shem Rock",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Louie Sutherland",
+          "fighterBName": "Brando Peričić",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Antonio Trocoli",
+          "fighterBName": "Mantas Kondratavičius",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Mario Pinto",
+          "fighterBName": "Felipe Franco",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Nathaniel Wood",
+          "fighterBName": "Losene Keita",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Mason Jones",
+          "fighterBName": "Axel Sola",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Danny Silva",
+          "fighterBName": "Kurtis Campbell",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Roman Dolidze",
+          "fighterBName": "Christian Leroy Duncan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Austen Lane",
+          "fighterBName": "Iwo Baraniewski",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Michael Page",
+          "fighterBName": "Sam Patterson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Luke Riley",
+          "fighterBName": "Michael Aswell",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Movsar Evloev",
+          "fighterBName": "Lerone Murphy",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Adesanya vs. Pyfer",
+      "eventDate": "2026-03-28",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Bruna Brasil",
+          "fighterBName": "Alexia Thainara",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Ricky Simon",
+          "fighterBName": "Adrian Yañez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Bruno Lopes",
+          "fighterBName": "Navajo Stirling",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Casey O'Neill",
+          "fighterBName": "Gabriella Fernandes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Marcin Tybura",
+          "fighterBName": "Tyrell Fortune",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Chase Hooper",
+          "fighterBName": "Lance Gibson Jr.",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Ignacio Bahamondes",
+          "fighterBName": "Tofiq Musayev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Kyle Nelson",
+          "fighterBName": "Terrance McKinney",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Yousri Belgaroui",
+          "fighterBName": "Mansur Abdul-Malik",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Julian Erosa",
+          "fighterBName": "Lerryan Douglas",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Michael Chiesa",
+          "fighterBName": "Niko Price",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Alexa Grasso",
+          "fighterBName": "Maycee Barber",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Israel Adesanya",
+          "fighterBName": "Joe Pyfer",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Moicano vs. Duncan",
+      "eventDate": "2026-04-04",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Kai Kamaka III",
+          "fighterBName": "Dakota Hope",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Melissa Gatto",
+          "fighterBName": "Dione Barbosa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Tresean Gore",
+          "fighterBName": "Azamat Bekoev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Hailey Cowan",
+          "fighterBName": "Alice Pereira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Lando Vannata",
+          "fighterBName": "Darrius Flowers",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Alessandro Costa",
+          "fighterBName": "Stewart Nicoll",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Thomas Petersen",
+          "fighterBName": "Guilherme Pat",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Jose Delano",
+          "fighterBName": "Robert Ruchała",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Manolo Zecchini",
+          "fighterBName": "Tommy McMillen",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Ethyn Ewing",
+          "fighterBName": "Rafael Estevam",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Brendson Ribeiro",
+          "fighterBName": "Abdul-Rakhman Yakhyaev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Virna Jandiroba",
+          "fighterBName": "Tabatha Ricci",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Renato Moicano",
+          "fighterBName": "Chris Duncan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 327: Procházka vs. Ulberg",
+      "eventDate": "2026-04-11",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Charles Radtke",
+          "fighterBName": "Francisco Prado",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Kelvin Gastelum",
+          "fighterBName": "Vicente Luque",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Chris Padilla",
+          "fighterBName": "MarQuel Mederos",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Tatiana Suarez",
+          "fighterBName": "Loopy Godínez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Mateusz Gamrot",
+          "fighterBName": "Esteban Ribovics",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Kevin Holland",
+          "fighterBName": "Randy Brown",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Patricio Pitbull",
+          "fighterBName": "Aaron Pico",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Cub Swanson",
+          "fighterBName": "Nate Landwehr",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Johnny Walker",
+          "fighterBName": "Dominick Reyes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Curtis Blaydes",
+          "fighterBName": "Josh Hokit",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Paulo Costa",
+          "fighterBName": "Azamat Murzakanov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Jiří Procházka",
+          "fighterBName": "Carlos Ulberg",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Burns vs. Malott",
+      "eventDate": "2026-04-18",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Jamie Siraj",
+          "fighterBName": "John Yannis",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "John Castaneda",
+          "fighterBName": "Mark Vologdin",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "JJ Aldrich",
+          "fighterBName": "Jamey-Lyn Horth",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Daria Zhelezniakova",
+          "fighterBName": "Melissa Croden",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Tanner Boser",
+          "fighterBName": "Gokhan Saricam",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Robert Valentin",
+          "fighterBName": "Julien LeBlanc",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Dennis Buzukja",
+          "fighterBName": "Marcio Barbosa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Thiago Moisés",
+          "fighterBName": "Gauge Young",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Karine Silva",
+          "fighterBName": "Jasmine Jasudavicius",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Mandel Nallo",
+          "fighterBName": "Jai Herbert",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Kyler Phillips",
+          "fighterBName": "Charles Jourdain",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Gilbert Burns",
+          "fighterBName": "Mike Malott",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Sterling vs. Zalal",
+      "eventDate": "2026-04-25",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Julia Polastri",
+          "fighterBName": "Talita Alencar",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Max Griffin",
+          "fighterBName": "Victor Valenzuela",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Lucas Brennan",
+          "fighterBName": "Francis Marshall",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Jafel Filho",
+          "fighterBName": "Cody Durden",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Mayra Bueno Silva",
+          "fighterBName": "Michelle Montague",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Sedriques Dumas",
+          "fighterBName": "Jackson McVey",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Eric McConico",
+          "fighterBName": "Rodolfo Vieira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Ryan Spann",
+          "fighterBName": "Marcus Buchecha",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Raoni Barcelos",
+          "fighterBName": "Montel Jackson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Davey Grant",
+          "fighterBName": "Adrian Luna Martinetti",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Alexander Hernandez",
+          "fighterBName": "Rafa Garcia",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Joselyne Edwards",
+          "fighterBName": "Norma Dumont",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Aljamain Sterling",
+          "fighterBName": "Youssef Zalal",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Della Maddalena vs. Prates",
+      "eventDate": "2026-05-02",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Dom Mar Fan",
+          "fighterBName": "Kody Steele",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Themba Gorimbo",
+          "fighterBName": "Jonathan Micallef",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Wes Schultz",
+          "fighterBName": "Ben Johnston",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Vince Morales",
+          "fighterBName": "Colby Thicknesse",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Gerald Meerschaert",
+          "fighterBName": "Jacob Malkoun",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Junior Tafa",
+          "fighterBName": "Kevin Christian",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Robert Bryczek",
+          "fighterBName": "Cam Rowston",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Tai Tuivasa",
+          "fighterBName": "Louie Sutherland",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Shamil Gaziev",
+          "fighterBName": "Brando Peričić",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Marwan Rahiki",
+          "fighterBName": "Ollie Schmid",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Tim Elliott",
+          "fighterBName": "Steve Erceg",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Beneil Dariush",
+          "fighterBName": "Quillan Salkilld",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Carlos Prates",
+          "fighterBName": "Jack Della Maddalena",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 328: Chimaev vs. Strickland",
+      "eventDate": "2026-05-09",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Clayton Carpenter",
+          "fighterBName": "Jose Ochoa",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Djorden Santos",
+          "fighterBName": "Baisangur Susurkaev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Pat Sabatini",
+          "fighterBName": "William Gomis",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Roman Kopylov",
+          "fighterBName": "Marco Tulio",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Jim Miller",
+          "fighterBName": "Jared Gordon",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Grant Dawson",
+          "fighterBName": "Mateusz Rębecki",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Yaroslav Amosov",
+          "fighterBName": "Joel Álvarez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Ozzy Diaz",
+          "fighterBName": "Ateba Gautier",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Jeremy Stephens",
+          "fighterBName": "King Green",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Joaquin Buckley",
+          "fighterBName": "Sean Brady",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Alexander Volkov",
+          "fighterBName": "Waldo Cortes Acosta",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Tatsuro Taira",
+          "fighterBName": "Joshua Van",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Sean Strickland",
+          "fighterBName": "Khamzat Chimaev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Allen vs. Costa",
+      "eventDate": "2026-05-16",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Nicolle Caliari",
+          "fighterBName": "Shauna Bannon",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Daniel Barez",
+          "fighterBName": "Luis Gurule",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Alice Ardelean",
+          "fighterBName": "Polyana Viana",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Cody Brundage",
+          "fighterBName": "Andre Petroski",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Ketlen Vieira",
+          "fighterBName": "Jacqueline Cavalcanti",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Tommy Gantt",
+          "fighterBName": "Artur Minev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Tuco Tokkos",
+          "fighterBName": "Ivan Erslan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Khaos Williams",
+          "fighterBName": "Nikolay Veretennikov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Bernardo Sopaj",
+          "fighterBName": "Timmy Cuamba",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Modestas Bukauskas",
+          "fighterBName": "Christian Edwards",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Malcolm Wellmaker",
+          "fighterBName": "Juan Diaz",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Dooho Choi",
+          "fighterBName": "Daniel Santos",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Arnold Allen",
+          "fighterBName": "Melquizael Costa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Song vs. Figueiredo",
+      "eventDate": "2026-05-30",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Loma Lookboonmee",
+          "fighterBName": "Jaqueline Amorim",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Rodrigo Vera",
+          "fighterBName": "Zhu Kangjie",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Angela Hill",
+          "fighterBName": "Jingnan Xiong",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Rei Tsuruya",
+          "fighterBName": "Luis Gurule",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Aoriqileng",
+          "fighterBName": "Cody Haddon",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Ding Meng",
+          "fighterBName": "José Souza",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Luis Felipe Dias",
+          "fighterBName": "Yi Sak Lee",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Alex Perez",
+          "fighterBName": "Sumudaerji",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Jake Matthews",
+          "fighterBName": "Carlston Harris",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Kai Asakura",
+          "fighterBName": "Cameron Smotherman",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Sergei Pavlovich",
+          "fighterBName": "Tallison Teixeira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Alonzo Menifield",
+          "fighterBName": "Zhang Mingyang",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Song Yadong",
+          "fighterBName": "Deiveson Figueiredo",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Muhammad vs. Bonfim",
+      "eventDate": "2026-06-06",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Ariane Carnelossi",
+          "fighterBName": "Ketlen Souza",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Yuneisy Duben",
+          "fighterBName": "Jeisla Chaves",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Joanderson Brito",
+          "fighterBName": "Jordan Leavitt",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Priscila Cachoeira",
+          "fighterBName": "Chelsea Chandler",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Bruno Silva",
+          "fighterBName": "Édgar Cháirez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Marcus McGhee",
+          "fighterBName": "John Yannis",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Matt Schnell",
+          "fighterBName": "Alessandro Costa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Junior Tafa",
+          "fighterBName": "Iwo Baraniewski",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Bryce Mitchell",
+          "fighterBName": "Santiago Luna",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Farés Ziam",
+          "fighterBName": "Tom Nolan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Brendan Allen",
+          "fighterBName": "Edmen Shahbazyan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Belal Muhammad",
+          "fighterBName": "Gabriel Bonfim",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Freedom 250: Topuria vs. Gaethje",
+      "eventDate": "2026-06-15",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Steve Garcia",
+          "fighterBName": "Diego Lopes",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Kyle Daukaus",
+          "fighterBName": "Bo Nickal",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Michael Chandler",
+          "fighterBName": "Mauricio Ruffy",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Derrick Lewis",
+          "fighterBName": "Josh Hokit",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Aiemann Zahabi",
+          "fighterBName": "Sean O'Malley",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Ciryl Gane",
+          "fighterBName": "Alex Pereira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Justin Gaethje",
+          "fighterBName": "Ilia Topuria",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Kape vs. Horiguchi 2",
+      "eventDate": "2026-06-20",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Otari Tanzilovi",
+          "fighterBName": "Shane Collins",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Karol Rosa",
+          "fighterBName": "Luana Santos",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Leon Shahbazyan",
+          "fighterBName": "Levan Chokheli",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Gaston Bolaños",
+          "fighterBName": "Michael Aswell",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Allan Nascimento",
+          "fighterBName": "Mitch Raposo",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Melissa Mullins",
+          "fighterBName": "Bia Mesquita",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Kevin Borjas",
+          "fighterBName": "Andre Lima",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Andre Fili",
+          "fighterBName": "Vinicius Oliveira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Melsik Baghdasaryan",
+          "fighterBName": "Murtazali Magomedov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Christian Rodriguez",
+          "fighterBName": "Hyder Amil",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Ion Cutelaba",
+          "fighterBName": "Navajo Stirling",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Kyoji Horiguchi",
+          "fighterBName": "Manel Kape",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Fiziev vs. Torres",
+      "eventDate": "2026-06-27",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Tahir Abdullayev",
+          "fighterBName": "Jefferson Nascimento",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Jean Matsumoto",
+          "fighterBName": "Bekzat Almakhan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Theodor Berggren",
+          "fighterBName": "Daniil Donchenko",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Javier Reyes",
+          "fighterBName": "Kaan Ofli",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Nursulton Ruziboev",
+          "fighterBName": "Andrey Pulyaev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Julius Walker",
+          "fighterBName": "Abdul-Rakhman Yakhyaev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Eric Nolan",
+          "fighterBName": "Farman Hasanov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Abus Magomedov",
+          "fighterBName": "Michal Oleksiejczuk",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Ikram Aliskerov",
+          "fighterBName": "Brunno Ferreira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Asu Almabayev",
+          "fighterBName": "Charles Johnson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Nazim Sadykhov",
+          "fighterBName": "Matheus Camilo",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Michel Pereira",
+          "fighterBName": "Shara Magomedov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Rafael Fiziev",
+          "fighterBName": "Manuel Torres",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 329: McGregor vs. Holloway 2",
+      "eventDate": "2026-07-11",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Cody Durden",
+          "fighterBName": "Alessandro Costa",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Zach Reese",
+          "fighterBName": "Ryan Gandra",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Farid Basharat",
+          "fighterBName": "John Garza",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Cesar Almeida",
+          "fighterBName": "Damian Pinas",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Wang Cong",
+          "fighterBName": "Tracy Cortez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Kai Kamaka III",
+          "fighterBName": "Luke Riley",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Cody Garbrandt",
+          "fighterBName": "Adrian Yañez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Gable Steveson",
+          "fighterBName": "Elisha Ellison",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Robert Whittaker",
+          "fighterBName": "Nikita Krylov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "King Green",
+          "fighterBName": "Terrance McKinney",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Brandon Royval",
+          "fighterBName": "Lone'er Kavanagh",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Cory Sandhagen",
+          "fighterBName": "Mario Bautista",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Paddy Pimblett",
+          "fighterBName": "Benoît Saint Denis",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        },
+        {
+          "fighterAName": "Max Holloway",
+          "fighterBName": "Conor McGregor",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 13
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Du Plessis vs. Usman",
+      "eventDate": "2026-07-18",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Dione Barbosa",
+          "fighterBName": "Anna Melisano",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Alvin Hines",
+          "fighterBName": "RJ Harris",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Alden Coria",
+          "fighterBName": "Stewart Nicoll",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Damien Anderson",
+          "fighterBName": "Ezra Elliott",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Felipe Franco",
+          "fighterBName": "Levi Rodrigues Jr.",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Jean-Paul Lebosnoyani",
+          "fighterBName": "Seokhyeon Ko",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Austin Bashi",
+          "fighterBName": "Jose Miguel Delgado",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Alberto Montes",
+          "fighterBName": "Tommy McMillen",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Tabatha Ricci",
+          "fighterBName": "Fatima Kline",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Chase Hooper",
+          "fighterBName": "Mitch Ramirez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Jared Cannonier",
+          "fighterBName": "Christian Leroy Duncan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Kamaru Usman",
+          "fighterBName": "Dricus Du Plessis",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Ankalaev vs. Guskov",
+      "eventDate": "2026-07-25",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Cody Gibson",
+          "fighterBName": "Abdul Hussein",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Mike Davis",
+          "fighterBName": "Nurullo Aliev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Brendson Ribeiro",
+          "fighterBName": "Magomed Tuchalov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Ismael Bonfim",
+          "fighterBName": "Axel Sola",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Santiago Ponzinibbio",
+          "fighterBName": "Sam Patterson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Dustin Jacoby",
+          "fighterBName": "Muhammad Said",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Thomas Petersen",
+          "fighterBName": "Valter Walker",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Abubakar Vagaev",
+          "fighterBName": "Saygid Izagakhmaev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Rizvan Kuniev",
+          "fighterBName": "Tyrell Fortune",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Magomed Zaynukov",
+          "fighterBName": "Damian Rzepecki",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Ramazan Temirov",
+          "fighterBName": "Steve Erceg",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Magomed Ankalaev",
+          "fighterBName": "Bogdan Guskov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Medić vs. Rodriguez",
+      "eventDate": "2026-08-01",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Stephanie Luciano",
+          "fighterBName": "Marina Spasić",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Alexander Poppeck",
+          "fighterBName": "Jovan Leka",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Hailey Cowan",
+          "fighterBName": "Nina Milošević",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Kyle Prepolec",
+          "fighterBName": "Mateusz Rębecki",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Dennis Buzukja",
+          "fighterBName": "Bogdan Grad",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Borislav Nikolic",
+          "fighterBName": "Mark Vologdin",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Oban Elliott",
+          "fighterBName": "Michael Oliveira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Ludovit Klein",
+          "fighterBName": "Tofiq Musayev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Milos Janicic",
+          "fighterBName": "Noah Gugnon",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Gilbert Urbina",
+          "fighterBName": "Vlasto Čepo",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Duško Todorović",
+          "fighterBName": "Robert Valentin",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Marcin Tybura",
+          "fighterBName": "Aleksandar Rakic",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Jan Blachowicz",
+          "fighterBName": "Navajo Stirling",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        },
+        {
+          "fighterAName": "Daniel Rodriguez",
+          "fighterBName": "Uroš Medić",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 13
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Gamrot vs Salkilld",
+      "eventDate": "2026-08-08",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Gigi Canuto",
+          "fighterBName": "Carol Foro",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Juliana Miller",
+          "fighterBName": "Ravena Oliveira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Miles Johns",
+          "fighterBName": "Gianni Vazquez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Manoel Sousa",
+          "fighterBName": "Richie Miranda",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Louie Sutherland",
+          "fighterBName": "José Montanha",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Bruno Lopes",
+          "fighterBName": "Diyar Nurgozhay",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Steven Asplund",
+          "fighterBName": "Guilherme Pat",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Billy Ray Goff",
+          "fighterBName": "Ty Miller",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Amanda Lemos",
+          "fighterBName": "Alexia Thainara",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Darren Elkins",
+          "fighterBName": "Yadier del Valle",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Diego Ferreira",
+          "fighterBName": "Billy Quarantillo",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Mateusz Gamrot",
+          "fighterBName": "Quillan Salkilld",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "Dana White's Contender Series: Season 10, Week 1",
+      "eventDate": "2026-08-11",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Joe Kropschot",
+          "fighterBName": "Jon Kunneman",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Tom Pagliarulo",
+          "fighterBName": "Ananias Mulumba",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Bilal Hasan",
+          "fighterBName": "Mridul Saikia",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Abe Alsaghir",
+          "fighterBName": "Fabrizio Escarrega",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Anthony Wint",
+          "fighterBName": "Matt Adams",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 330: Makhachev vs. Machado Garry",
+      "eventDate": "2026-08-15",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Jeremiah Wells",
+          "fighterBName": "Myktybek Orolbai",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Neil Magny",
+          "fighterBName": "Ramiz Brahimaj",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Lucas Fernando",
+          "fighterBName": "Rafael Tobias",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Vicente Luque",
+          "fighterBName": "Tresean Gore",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Eric McConico",
+          "fighterBName": "Donte Johnson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Charles Johnson",
+          "fighterBName": "Eduardo Chapolin",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Chidi Njokuani",
+          "fighterBName": "Joel Álvarez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Edson Barboza",
+          "fighterBName": "Esteban Ribovics",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Dustin Stoltzfus",
+          "fighterBName": "Mansur Abdul-Malik",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Jalin Turner",
+          "fighterBName": "Kauê Fernandes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Mackenzie Dern",
+          "fighterBName": "Gillian Robertson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Islam Makhachev",
+          "fighterBName": "Ian Machado Garry",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "Dana White's Contender Series: Season 10, Week 2",
+      "eventDate": "2026-08-18",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Roman Puga",
+          "fighterBName": "Taner Trembley",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Alik Lorenz",
+          "fighterBName": "Mahamed Aly",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Logan Paxton",
+          "fighterBName": "Cristian Pérez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Trent Miller",
+          "fighterBName": "Douglas Rodrigues",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Kaik Brito",
+          "fighterBName": "Namo Fazil",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Hernandez vs. Rodrigues",
+      "eventDate": "2026-08-22",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Elise Reed",
+          "fighterBName": "Shanelle Dyer",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Wes Schultz",
+          "fighterBName": "Jackson McVey",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Gauge Young",
+          "fighterBName": "Stan Dorsainvil",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Marcio Barbosa",
+          "fighterBName": "Ryan Kuse",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Chris Padilla",
+          "fighterBName": "Nasrat Haqparast",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Kennedy Nzechukwu",
+          "fighterBName": "Shamil Gaziev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Jamall Emmers",
+          "fighterBName": "Lerryan Douglas",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Anthony Wint",
+          "fighterBName": "Terrance Chatman",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Carli Judice",
+          "fighterBName": "Jeisla Chaves",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Mason Jones",
+          "fighterBName": "MarQuel Mederos",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Roman Dolidze",
+          "fighterBName": "Reinier de Ridder",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Serghei Spivac",
+          "fighterBName": "Vitor Petrino",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Anthony Hernandez",
+          "fighterBName": "Gregory Rodrigues",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "Dana White's Contender Series: Season 10, Week 3",
+      "eventDate": "2026-08-25",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Carlos Petruzzella",
+          "fighterBName": "Nick Galanti",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Ronald Humphrey",
+          "fighterBName": "Alexis Miranda",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Gary Balletto",
+          "fighterBName": "Sean Clancy Jr.",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Mario Piazzon",
+          "fighterBName": "Guilherme Uriel",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Bella Mir",
+          "fighterBName": "Alex Apodaca",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Nurmagomedov vs. Song",
+      "eventDate": "2026-08-29",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Ding Meng",
+          "fighterBName": "Cam Nelson",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Jingnan Xiong",
+          "fighterBName": "Julia Polastri",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Lawrence Lui",
+          "fighterBName": "Hector Santiago",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Xiao Long",
+          "fighterBName": "Francesco Nuzzi",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Sean Woodson",
+          "fighterBName": "Jack Jenkins",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Rei Tsuruya",
+          "fighterBName": "Kevin Borjas",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Namsrai Batbayar",
+          "fighterBName": "Andre Lima",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Bilal Hasan",
+          "fighterBName": "Nilson Rojas",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Liu Ce",
+          "fighterBName": "Levi Rodrigues Jr.",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Alex Perez",
+          "fighterBName": "Sumudaerji",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Kai Asakura",
+          "fighterBName": "Aoriqileng",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Yan Xiaonan",
+          "fighterBName": "Denise Gomes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Song Yadong",
+          "fighterBName": "Umar Nurmagomedov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "Dana White's Contender Series: Season 10, Week 4",
+      "eventDate": "2026-09-01",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Adam Livingston",
+          "fighterBName": "Hunter Smith",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Gabriel Lorenço",
+          "fighterBName": "Charlie Cleveland",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Liam McCracken",
+          "fighterBName": "Silvestre Sanchez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Brandon Holmes",
+          "fighterBName": "Modestino Rodrigues",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Patrick Rivera",
+          "fighterBName": "Adam Darby",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Hooker vs. Parnasse",
+      "eventDate": "2026-09-05",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Sofia Montenegro",
+          "fighterBName": "Delphine Benouaich",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Luis Felipe Dias",
+          "fighterBName": "Matthieu Letho Duclos",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Nora Cornolle",
+          "fighterBName": "Klaudia Syguła",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Michael Aljarouj",
+          "fighterBName": "Fabia Sintes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Nathaniel Wood",
+          "fighterBName": "Pavel Andrusca",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Modestas Bukauskas",
+          "fighterBName": "Oumar Sy",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Ryan Spann",
+          "fighterBName": "Mario Pinto",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Morgan Charrière",
+          "fighterBName": "Felipe Lima",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Muhammad Naimov",
+          "fighterBName": "Losene Keita",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Trevor Peek",
+          "fighterBName": "Kurtis Campbell",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Punahele Soriano",
+          "fighterBName": "Daniil Donchenko",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Michael Page",
+          "fighterBName": "Nursulton Ruziboev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Farés Ziam",
+          "fighterBName": "Axel Sola",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        },
+        {
+          "fighterAName": "Dan Hooker",
+          "fighterBName": "Salahdine Parnasse",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 13
+        }
+      ]
+    },
+    {
+      "eventName": "Dana White's Contender Series: Season 10, Week 5",
+      "eventDate": "2026-09-08",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Colton Loud",
+          "fighterBName": "Christian Natividad",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Kwon Won Il",
+          "fighterBName": "Apollo Gomes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Christian Echols",
+          "fighterBName": "Martin Kozák",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Isaac Moreno",
+          "fighterBName": "Reginaldo Junior",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Quentin Pasley",
+          "fighterBName": "Arlind Berisha",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        }
+      ]
+    },
+    {
+      "eventName": "Noche UFC: Silva vs. Delgado",
+      "eventDate": "2026-09-12",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "JJ Aldrich",
+          "fighterBName": "Regina Tarin",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Jessie Rosas",
+          "fighterBName": "Sean King III",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Rafa Garcia",
+          "fighterBName": "Rongzhu",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Drakkar Klose",
+          "fighterBName": "Tommy Gantt",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Yousri Belgaroui",
+          "fighterBName": "Djorden Santos",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Muslim Salikhov",
+          "fighterBName": "Ignacio Bahamondes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Tim Elliott",
+          "fighterBName": "Édgar Cháirez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Dan Ige",
+          "fighterBName": "David Martinez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Curtis Blaydes",
+          "fighterBName": "Waldo Cortes Acosta",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Alexa Grasso",
+          "fighterBName": "Manon Fiorot",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Tommy McMillen",
+          "fighterBName": "Marwan Rahiki",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Brandon Moreno",
+          "fighterBName": "Joseph Morales",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Jean Silva",
+          "fighterBName": "Jose Miguel Delgado",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "Dana White's Contender Series: Season 10, Week 6",
+      "eventDate": "2026-09-15",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Antonio Monteiro",
+          "fighterBName": "Tyshawn Williams",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Hugo Guillon",
+          "fighterBName": "Luis Hernandez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Ednilson Santos",
+          "fighterBName": "Akbar Abdullaev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Oscar Ravello",
+          "fighterBName": "Igor Cavalcanti",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Zevan Hunt",
+          "fighterBName": "Mayton Perea",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 331: Van vs. Pantoja 2",
+      "eventDate": "2026-09-19",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Giga Chikadze",
+          "fighterBName": "Joanderson Brito",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Casey O'Neill",
+          "fighterBName": "Eduarda Moura",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Edmen Shahbazyan",
+          "fighterBName": "Brunno Ferreira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Ozzy Diaz",
+          "fighterBName": "Ryan Gandra",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Michael Aswell",
+          "fighterBName": "JooSang Yoo",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Tai Tuivasa",
+          "fighterBName": "Robelis Despaigne",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Marlon Vera",
+          "fighterBName": "Charles Jourdain",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Alonzo Menifield",
+          "fighterBName": "Iwo Baraniewski",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Gable Steveson",
+          "fighterBName": "Sean Sharaf",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Patricio Pitbull",
+          "fighterBName": "Dooho Choi",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Arman Tsarukyan",
+          "fighterBName": "Mauricio Ruffy",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Alexandre Pantoja",
+          "fighterBName": "Joshua Van",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "Dana White's Contender Series: Season 10, Week 7",
+      "eventDate": "2026-09-22",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Damian Piwowarczyk",
+          "fighterBName": "Emilio Quissua",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Callum Connor",
+          "fighterBName": "Piero Guaylupo",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Paris Moran",
+          "fighterBName": "Marcos Degli",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Jaden Ortega",
+          "fighterBName": "Alvi Dasuyev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Norbert Növényi Jr.",
+          "fighterBName": "Theo Haig",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Rosas Jr. vs. Barcelos",
+      "eventDate": "2026-09-26",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Vanessa Demopoulos",
+          "fighterBName": "Yazmin Jauregui",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Alatengheili",
+          "fighterBName": "John Castaneda",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Ricky Simon",
+          "fighterBName": "Montel Jackson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Elves Brener",
+          "fighterBName": "Josiah Harrell",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Christian Edwards",
+          "fighterBName": "Rodolfo Bellato",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Robert Bryczek",
+          "fighterBName": "Rodolfo Vieira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Brady Hiestand",
+          "fighterBName": "Rinya Nakamura",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Tina Black",
+          "fighterBName": "Melissa Amaya",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Ilimbek Akylbek Uulu",
+          "fighterBName": "Mehemmedeli Osmanli",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Sedriques Dumas",
+          "fighterBName": "Luis Hernandez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Norma Dumont",
+          "fighterBName": "Ailin Perez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Raoni Barcelos",
+          "fighterBName": "Raul Rosas Jr.",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "Dana White's Contender Series: Season 10, Week 8",
+      "eventDate": "2026-09-29",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Camila Reynoso",
+          "fighterBName": "Aieza Bertolso",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Luca Borando",
+          "fighterBName": "Ian Escuza",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Zaurbek Sabanov",
+          "fighterBName": "Adama Diop",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "George Staines",
+          "fighterBName": "Loai Abushaar",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 332: Silva vs. Wang",
+      "eventDate": "2026-10-03",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Court McGee",
+          "fighterBName": "Eric Nolan",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Marvin Vettori",
+          "fighterBName": "Ismail Naurdiev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Rafael Dos Anjos",
+          "fighterBName": "Alexander Hernandez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Jacobe Smith",
+          "fighterBName": "Bruce Whitehead",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Johnny Walker",
+          "fighterBName": "Mick Parkin",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Anthony Wint",
+          "fighterBName": "Lucas Armand",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Anthony Romero",
+          "fighterBName": "Marcus McGhee",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Andrey Pulyaev",
+          "fighterBName": "Damian Pinas",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Alden Coria",
+          "fighterBName": "Imanol Rodriguez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Roman Kopylov",
+          "fighterBName": "Ateba Gautier",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Roberto Soldić",
+          "fighterBName": "Khaos Williams",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "King Green",
+          "fighterBName": "Esteban Ribovics",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Deiveson Figueiredo",
+          "fighterBName": "Payton Talbott",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        },
+        {
+          "fighterAName": "Natalia Silva",
+          "fighterBName": "Wang Cong",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 13
+        }
+      ]
+    },
+    {
+      "eventName": "Dana White's Contender Series: Season 10, Week 9",
+      "eventDate": "2026-10-06",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Alivia Bierley",
+          "fighterBName": "Summer Onley",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Mateus Soares",
+          "fighterBName": "Ryuho Miyaguchi",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Roque Conceição",
+          "fighterBName": "Alexander Chavez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Salhahuddin Everett",
+          "fighterBName": "Ozzy Martin",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Preston LaGrange",
+          "fighterBName": "Nell Ariano",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Allen vs. Duncan",
+      "eventDate": "2026-10-10",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Melissa Gatto",
+          "fighterBName": "Ernesta Kareckaite",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Daria Zhelezniakova",
+          "fighterBName": "Alice Pereira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Allen Frye Jr.",
+          "fighterBName": "RJ Harris",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Brendson Ribeiro",
+          "fighterBName": "Felipe Franco",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Niko Price",
+          "fighterBName": "Leon Shahbazyan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Ismael Bonfim",
+          "fighterBName": "Francisco Prado",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Gerald Meerschaert",
+          "fighterBName": "Julius Walker",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Otari Tanzilovi",
+          "fighterBName": "Malcolm Wellmaker",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Andre Fili",
+          "fighterBName": "Kai Kamaka III",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Ketlen Souza",
+          "fighterBName": "Loopy Godínez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Jai Herbert",
+          "fighterBName": "Matheus Camilo",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Brendan Allen",
+          "fighterBName": "Christian Leroy Duncan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "Dana White's Contender Series: Season 10, Week 10",
+      "eventDate": "2026-10-13",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Jason Asher",
+          "fighterBName": "Greg Foster",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Davi Cabral",
+          "fighterBName": "Douglas da Lapa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Will Rentz",
+          "fighterBName": "Luis Francischinelli",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Aline Pereira",
+          "fighterBName": "Smilla Sundell",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Ilias Bulaid",
+          "fighterBName": "Erick Visconde",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Buckley vs. Malott",
+      "eventDate": "2026-10-17",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "SuYoung You",
+          "fighterBName": "Cody Chovancek",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Chelsea Chandler",
+          "fighterBName": "Melissa Croden",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Chad Anheliger",
+          "fighterBName": "Steven Koslow",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Katlyn Cerminara",
+          "fighterBName": "Mackenzie Stiller",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Javad Mahjoub",
+          "fighterBName": "Joel Faglier",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Julien LeBlanc",
+          "fighterBName": "Nick Galanti",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Tanner Boser",
+          "fighterBName": "Jhonata Diniz",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Nate Landwehr",
+          "fighterBName": "Mandel Nallo",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Louis Jourdain",
+          "fighterBName": "Timmy Cuamba",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Kyle Daukaus",
+          "fighterBName": "Marc-Andre Barriault",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Kyle Nelson",
+          "fighterBName": "Cristian Pérez",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Erin Blanchfield",
+          "fighterBName": "Jasmine Jasudavicius",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Mike Malott",
+          "fighterBName": "Joaquin Buckley",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 333: Volkanovski vs. Evloev",
+      "eventDate": "2026-10-24",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Nicolle Caliari",
+          "fighterBName": "Iasmin Lucindo",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Noah Gugnon",
+          "fighterBName": "Kody Steele",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Daniel Santos",
+          "fighterBName": "Bolaji Oki",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Abubakar Vagaev",
+          "fighterBName": "Jacob Malkoun",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Colby Thicknesse",
+          "fighterBName": "Asaf Chopurov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Grant Dawson",
+          "fighterBName": "Nurullo Aliev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Abus Magomedov",
+          "fighterBName": "Cam Rowston",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Nikita Krylov",
+          "fighterBName": "Abdul-Rakhman Yakhyaev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Azamat Murzakanov",
+          "fighterBName": "Dominick Reyes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Aaron Pico",
+          "fighterBName": "Losene Keita",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Alexander Volkov",
+          "fighterBName": "Rizvan Kuniev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Ramazan Temirov",
+          "fighterBName": "Lone'er Kavanagh",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Merab Dvalishvili",
+          "fighterBName": "Petr Yan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        },
+        {
+          "fighterAName": "Alexander Volkanovski",
+          "fighterBName": "Movsar Evloev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 13
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Moicano vs. Nolan",
+      "eventDate": "2026-10-31",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Tainara Lisboa",
+          "fighterBName": "Lucia Szabová",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Piera Rodriguez",
+          "fighterBName": "Talita Alencar",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Joe Kropschot",
+          "fighterBName": "Nick Klein",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Mickey Gall",
+          "fighterBName": "Zach Reese",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Julian Erosa",
+          "fighterBName": "JeongYeong Lee",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Theodor Berggren",
+          "fighterBName": "Rodrigo Sezinando",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Dakota Hope",
+          "fighterBName": "Francis Marshall",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Jean-Paul Lebosnoyani",
+          "fighterBName": "Farman Hasanov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Yana Santos",
+          "fighterBName": "Luana Santos",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Ode' Osbourne",
+          "fighterBName": "Cody Durden",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Randy Brown",
+          "fighterBName": "Jacobe Smith",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Renato Moicano",
+          "fighterBName": "Tom Nolan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Cortes Acosta vs. Walker",
+      "eventDate": "2026-11-07",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Jonny Parsons",
+          "fighterBName": "José Souza",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Wellington Turman",
+          "fighterBName": "Seokhyeon Ko",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Andre Petroski",
+          "fighterBName": "Mantas Kondratavičius",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Austin Bashi",
+          "fighterBName": "Carlos Calderon",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Jose Delano",
+          "fighterBName": "Murtazali Magomedov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Karine Silva",
+          "fighterBName": "Gabriella Fernandes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Thomas Petersen",
+          "fighterBName": "Gabriel Lorenço",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Keiichiro Nakamura",
+          "fighterBName": "Ollie Schmid",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Mitch Raposo",
+          "fighterBName": "Marcos Degli",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Priscila Cachoeira",
+          "fighterBName": "Nina Milošević",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Billy Elekana",
+          "fighterBName": "Lucas Fernando",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Davey Grant",
+          "fighterBName": "Elijah Smith",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Tatiana Suarez",
+          "fighterBName": "Virna Jandiroba",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        },
+        {
+          "fighterAName": "Johnny Walker",
+          "fighterBName": "Waldo Cortes Acosta",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 13
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 334: Gane vs. Hokit",
+      "eventDate": "2026-11-14",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Evan Elder",
+          "fighterBName": "Samuel Sanches",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Alatengheili",
+          "fighterBName": "Juan Diaz",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Macy Chiasson",
+          "fighterBName": "Bia Mesquita",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Jared Gordon",
+          "fighterBName": "Melquizael Costa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Cesar Almeida",
+          "fighterBName": "Donte Johnson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Jim Miller",
+          "fighterBName": "Terrance McKinney",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Drew Dober",
+          "fighterBName": "Chris Duncan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Stephen Thompson",
+          "fighterBName": "Charles Radtke",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Luis Gurule",
+          "fighterBName": "Bilal Hasan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Kevin Holland",
+          "fighterBName": "Uroš Medić",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Caio Borralho",
+          "fighterBName": "Yousri Belgaroui",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Amanda Nunes",
+          "fighterBName": "Kayla Harrison",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Josh Hokit",
+          "fighterBName": "Ciryl Gane",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Procházka vs. Stirling",
+      "eventDate": "2026-11-21",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Shoaib Yousaf",
+          "fighterBName": "John Mitchell",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Diyar Nurgozhay",
+          "fighterBName": "Alik Lorenz",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Nikolas Motta",
+          "fighterBName": "Dom Mar Fan",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Jake Matthews",
+          "fighterBName": "Tahir Abdullayev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Amir Albazi",
+          "fighterBName": "Alessandro Costa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Shamil Gaziev",
+          "fighterBName": "Tallison Teixeira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Aleksandre Topuria",
+          "fighterBName": "Santiago Luna",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Jared Cannonier",
+          "fighterBName": "Ikram Aliskerov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Kyoji Horiguchi",
+          "fighterBName": "Asu Almabayev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Brian Ortega",
+          "fighterBName": "Dan Hooker",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Aljamain Sterling",
+          "fighterBName": "Kevin Vallejos",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Jiří Procházka",
+          "fighterBName": "Navajo Stirling",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        }
+      ]
+    },
+    {
+      "eventName": "UFC Fight Night: Adesanya vs Kopylov",
+      "eventDate": "2026-12-05",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Robert Bryczek",
+          "fighterBName": "Anvarbek Daniyalbekov",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "JunYong Park",
+          "fighterBName": "Marco Tulio",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "Mehemmedeli Osmanli",
+          "fighterBName": "Pavel Andrusca",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Bruno Silva",
+          "fighterBName": "Jafel Filho",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Matthieu Letho Duclos",
+          "fighterBName": "Modestino Rodrigues",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Mateusz Rębecki",
+          "fighterBName": "Elves Brener",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Abdul Hussein",
+          "fighterBName": "Hecher Sosa",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Uran Satybaldiev",
+          "fighterBName": "Ivan Gnizditskiy",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Ion Cutelaba",
+          "fighterBName": "Magomed Tuchalov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "Mairon Santos",
+          "fighterBName": "Akbar Abdullaev",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Levan Chokheli",
+          "fighterBName": "Islam Dulatov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Gabriel Santos",
+          "fighterBName": "Luke Riley",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Yaroslav Amosov",
+          "fighterBName": "Ian Machado Garry",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        },
+        {
+          "fighterAName": "Israel Adesanya",
+          "fighterBName": "Roman Kopylov",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 13
+        }
+      ]
+    },
+    {
+      "eventName": "UFC 335: Oliveira vs. Lopes",
+      "eventDate": "2026-12-12",
+      "city": "",
+      "country": "",
+      "arenaName": "",
+      "sourceName": "ufc_espn_schedule",
+      "sourceUrl": "",
+      "fights": [
+        {
+          "fighterAName": "Roque Conceição",
+          "fighterBName": "Nilson Rojas",
+          "division": "",
+          "scheduledRounds": 5,
+          "titleFight": false,
+          "boutOrder": 0
+        },
+        {
+          "fighterAName": "Angela Hill",
+          "fighterBName": "Shanelle Dyer",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 1
+        },
+        {
+          "fighterAName": "John Yannis",
+          "fighterBName": "Malcolm Wellmaker",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 2
+        },
+        {
+          "fighterAName": "Jacqueline Cavalcanti",
+          "fighterBName": "Michelle Montague",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 3
+        },
+        {
+          "fighterAName": "Junior Tafa",
+          "fighterBName": "Quentin Pasley",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 4
+        },
+        {
+          "fighterAName": "Chris Gutierrez",
+          "fighterBName": "Cody Haddon",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 5
+        },
+        {
+          "fighterAName": "Chris Padilla",
+          "fighterBName": "Chase Hooper",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 6
+        },
+        {
+          "fighterAName": "Kyler Phillips",
+          "fighterBName": "Ethyn Ewing",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 7
+        },
+        {
+          "fighterAName": "Chris Ewert",
+          "fighterBName": "Damian Pinas",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 8
+        },
+        {
+          "fighterAName": "King Green",
+          "fighterBName": "Jared Gordon",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 9
+        },
+        {
+          "fighterAName": "Brandon Moreno",
+          "fighterBName": "Charles Johnson",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 10
+        },
+        {
+          "fighterAName": "Sergei Pavlovich",
+          "fighterBName": "Alex Pereira",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 11
+        },
+        {
+          "fighterAName": "Charles Oliveira",
+          "fighterBName": "Diego Lopes",
+          "division": "",
+          "scheduledRounds": 3,
+          "titleFight": false,
+          "boutOrder": 12
+        }
+      ]
+    }
+  ]
+}

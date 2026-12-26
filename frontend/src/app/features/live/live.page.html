@@ -1,0 +1,59 @@
+<section class="live-page">
+  @if (loading()) { <p class="muted">Carregando...</p> }
+  @else if (error()) { <p class="error">{{ error() }}</p> }
+  @else if (!event()) { <p class="muted">Nenhum evento futuro sincronizado. Sincronize em Palpites.</p> }
+  @else {
+    <header class="hero" [class.today]="isToday()">
+      <div class="hero-rays"></div>
+      <div class="hero-inner">
+        <p class="kicker">{{ isToday() ? '🔴 É HOJE — NOITE DE LUTA' : '🥊 NOITE DE LUTA' }}</p>
+        <h2>{{ event().eventName }}</h2>
+        <p class="meta">{{ event().eventDate }} · {{ event().city }} {{ event().country }} · {{ event().arenaName }}</p>
+        <div class="countdown">{{ countdown() }}</div>
+        <div class="hero-stats">
+          <span>🎯 Palpites {{ event().predictedFights }}/{{ event().totalFights }}</span>
+          <span>🔄 Atualiza a cada 60s</span>
+          <span>🏟️ {{ event().totalFights }} lutas no card</span>
+        </div>
+      </div>
+    </header>
+
+    @if (mainEvent(); as m) {
+      <div class="main-event">
+        <div class="corner red">
+          <div class="photo-frame"><img [src]="photo(m.fighterAPhotoUrl, m.fighterAName)" [alt]="m.fighterAName" (error)="onImgError($event)" /></div>
+          <strong>{{ m.fighterAName }}</strong>
+          <small>Canto vermelho</small>
+        </div>
+        <div class="vs">
+          <span class="vs-text">VS</span>
+          <small>{{ m.titleFight ? '🏆 DISPUTA DE CINTURÃO' : m.division }}</small>
+          <small>{{ m.scheduledRounds }} rounds</small>
+        </div>
+        <div class="corner blue">
+          <div class="photo-frame"><img [src]="photo(m.fighterBPhotoUrl, m.fighterBName)" [alt]="m.fighterBName" (error)="onImgError($event)" /></div>
+          <strong>{{ m.fighterBName }}</strong>
+          <small>Canto azul</small>
+        </div>
+      </div>
+      <p class="pick">{{ pickLabel(m) }}</p>
+    }
+
+    <h3 class="card-title">Card completo</h3>
+    <ol class="card">
+      @for (f of fights(); track f.publicId; let i = $index) {
+        <li class="bout" [class.title]="f.titleFight" [class.main]="i === 0">
+          <span class="bout-num">{{ i + 1 }}</span>
+          <img class="face red-face" [src]="photo(f.fighterAPhotoUrl, f.fighterAName)" [alt]="f.fighterAName" loading="lazy" (error)="onImgError($event)" />
+          <div class="bout-main">
+            <strong>{{ f.fighterAName }} <em>vs</em> {{ f.fighterBName }}</strong>
+            <small>{{ f.division }} · {{ f.scheduledRounds }} rounds {{ f.titleFight ? '· 🏆 título' : '' }} {{ i === 0 ? '· ⭐ luta principal' : '' }}</small>
+            <small class="bout-pick">{{ pickLabel(f) }}</small>
+          </div>
+          <img class="face blue-face" [src]="photo(f.fighterBPhotoUrl, f.fighterBName)" [alt]="f.fighterBName" loading="lazy" (error)="onImgError($event)" />
+        </li>
+      }
+    </ol>
+    <a class="cta" routerLink="/predictions">Ajustar palpites →</a>
+  }
+</section>

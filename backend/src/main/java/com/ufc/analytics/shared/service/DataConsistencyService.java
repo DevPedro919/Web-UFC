@@ -45,7 +45,6 @@ public class DataConsistencyService {
 
         // 1. Mirrored results check: for same event/date/division pairing, expect WIN<->LOSS or DRAW<->DRAW/NC
         Map<String, List<FightRecord>> byEvent = new LinkedHashMap<>();
-        Set<String> seenFightKeys = new HashSet<>();
         Map<Long, int[]> ufcCountsByAthlete = new HashMap<>(); // [wins, losses]
         int duplicateFights = 0;
         long missingEventDate = 0;
@@ -57,12 +56,6 @@ public class DataConsistencyService {
             byEvent.computeIfAbsent(key, k -> new ArrayList<>()).add(f);
 
             if (f.getAthlete() != null) {
-                String dedupeKey = f.getAthlete().getId() + "|" + nz(f.getOpponentName()).toLowerCase()
-                        + "|" + f.getEventDate() + "|" + nz(f.getEventName()).toLowerCase();
-                if (!seenFightKeys.add(dedupeKey)) {
-                    duplicateFights++;
-                    addIssue(issues, "luta duplicada: " + f.getAthlete().getPublicId() + " vs " + f.getOpponentName() + " em " + f.getEventDate());
-                }
 
                 if (Boolean.TRUE.equals(f.getIsUfcFight())) {
                     int[] counts = ufcCountsByAthlete.computeIfAbsent(f.getAthlete().getId(), k -> new int[2]);
@@ -78,6 +71,15 @@ public class DataConsistencyService {
                         addIssue(issues, "data de luta incoerente com nascimento: " + f.getAthlete().getPublicId() + " (" + f.getEventDate() + ")");
                     }
                 }
+            }
+        }
+
+        for (List<FightRecord> cluster : FightDedupeService.cluster(allFights)) {
+            if (cluster.size() > 1) {
+                duplicateFights += cluster.size() - 1;
+                FightRecord sample = cluster.get(0);
+                addIssue(issues, "luta duplicada: " + sample.getAthlete().getPublicId() + " vs "
+                        + sample.getOpponentName() + " em " + sample.getEventDate() + " x" + cluster.size());
             }
         }
 

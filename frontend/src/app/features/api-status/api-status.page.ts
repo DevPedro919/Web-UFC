@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { UfcApiService } from '../../core/services/ufc-api.service';
 import { CountryFlagService } from '../../core/services/country-flag.service';
+import { FighterPhotoService } from '../../core/services/fighter-photo.service';
 
 @Component({
   selector: 'app-api-status-page',
@@ -25,11 +26,14 @@ export class ApiStatusPage implements OnInit {
   loading = signal(true);
   detailLoading = signal(false);
   syncing = signal(false);
+  backfillingPhotos = signal(false);
+  refreshingRoster = signal(false);
+  dedupingFights = signal(false);
   syncMessage = signal('');
   error = signal('');
   q = signal('');
 
-  constructor(private api: UfcApiService, private flags: CountryFlagService) {}
+  constructor(private api: UfcApiService, private flags: CountryFlagService, private photos: FighterPhotoService) {}
   flagUrl(nat?: string | null): string | null { return this.flags.resolve(nat).flagUrl; }
   ngOnInit(): void { this.load(); }
 
@@ -42,20 +46,20 @@ export class ApiStatusPage implements OnInit {
     this.api.runs().subscribe({ next: (v: any) => this.runs.set(this.arr(v)), error: () => {} });
     this.api.conflicts('OPEN').subscribe({ next: (v: any) => this.conflicts.set(this.arr(v)), error: () => {} });
     this.api.athletes({ size: 100, sort: 'name', direction: 'asc' }).subscribe({
-      next: (r: any) => { const list = this.arr(r); this.athletes.set(list); this.loading.set(false); if (list.length) this.select(list[0]); },
+      next: (r: any) => { const list = this.arr(r); this.athletes.set(list); this.photos.resolveMissing(list); this.loading.set(false); if (list.length) this.select(list[0]); },
       error: () => { this.error.set('Não foi possível conectar na API em http://localhost:8080. Inicie o backend.'); this.loading.set(false); }
     });
   }
 
   search(value: string): void {
     this.q.set(value);
-    this.api.athletes({ q: value, size: 100, sort: 'name', direction: 'asc' }).subscribe({ next: (r: any) => this.athletes.set(this.arr(r)), error: () => {} });
+    this.api.athletes({ q: value, size: 100, sort: 'name', direction: 'asc' }).subscribe({ next: (r: any) => { const list = this.arr(r); this.athletes.set(list); this.photos.resolveMissing(list); }, error: () => {} });
   }
 
   select(a: any): void {
     this.selected.set(a);
     this.detailLoading.set(true);
-    this.api.fights(a.publicId, { limit: 100, scope: 'ALL' }).subscribe({ next: (r: any) => this.fights.set(this.arr(r)), error: () => this.fights.set([]) });
+    this.api.fights(a.publicId, { limit: 100, scope: 'ALL' }).subscribe({ next: (r: any) => this.fights.set(this.dedupeFightList(this.arr(r))), error: () => this.fights.set([]) });
     this.api.athleteStats(a.publicId).subscribe({ next: (s: any) => this.stats.set(s?.data || s), error: () => this.stats.set(null) });
     this.api.completeness(a.publicId).subscribe({ next: (c: any) => { this.completeness.set(c?.data || c); this.detailLoading.set(false); }, error: () => { this.completeness.set(null); this.detailLoading.set(false); } });
   }
@@ -78,6 +82,74 @@ export class ApiStatusPage implements OnInit {
     });
   }
 
+  backfillPhotos(): void {
+    if (this.backfillingPhotos()) return;
+    this.backfillingPhotos.set(true);
+    this.syncMessage.set('Buscando fotos ESPN dos lutadores sem foto...');
+    this.api.backfillEspnPhotos(200).subscribe({
+      next: (res: any) => {
+        this.syncMessage.set(res?.data?.message || 'Fotos ESPN preenchidas.');
+        this.backfillingPhotos.set(false);
+        this.load();
+      },
+      error: (err: any) => {
+        this.syncMessage.set(err?.error?.message || 'Erro ao preencher fotos ESPN (backend reiniciado?).');
+        this.backfillingPhotos.set(false);
+      }
+    });
+  }
+
+  refreshRosterStatus(): void {
+    if (this.refreshingRoster()) return;
+    this.refreshingRoster.set(true);
+    this.syncMessage.set('Reclassificando lutadores (ativos, demitidos, inativos)...');
+    this.api.refreshRosterStatus(false).subscribe({
+      next: (res: any) => {
+        this.syncMessage.set(res?.data?.message || 'Status dos lutadores atualizado.');
+        this.refreshingRoster.set(false);
+        this.load();
+      },
+      error: (err: any) => {
+        this.syncMessage.set(err?.error?.message || 'Erro ao reclassificar lutadores (backend reiniciado?).');
+        this.refreshingRoster.set(false);
+      }
+    });
+  }
+
+  dedupeFights(): void {
+    if (this.dedupingFights()) return;
+    this.dedupingFights.set(true);
+    this.syncMessage.set('Procurando e removendo lutas duplicadas...');
+    this.api.dedupeFights(false).subscribe({
+      next: (res: any) => {
+        this.syncMessage.set(res?.data?.message || 'Lutas duplicadas removidas.');
+        this.dedupingFights.set(false);
+        this.load();
+      },
+      error: (err: any) => {
+        this.syncMessage.set(err?.error?.message || 'Erro ao remover duplicadas (backend reiniciado?).');
+        this.dedupingFights.set(false);
+      }
+    });
+  }
+
+  /** Display safety net: same opponent + same date/event is one fight, not two. */
+  private dedupeFightList(list: any[]): any[] {
+    const norm = (s: any) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const seen = new Set<string>();
+    return list.filter((f: any) => {
+      const opp = norm(f?.opponentName);
+      const date = String(f?.eventDate || '');
+      const ev = norm(f?.eventName);
+      const ufcNum = ev.match(/\bufc\s+(\d+)\b/)?.[1];
+      const key = opp + '|' + (date || (ufcNum ? 'ufc ' + ufcNum : ev));
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
   private arr(v: any): any[] {
     if (Array.isArray(v)) return v;
     if (Array.isArray(v?.data)) return v.data;
@@ -86,17 +158,11 @@ export class ApiStatusPage implements OnInit {
   }
 
   photo(a: any): string {
-    const url = a?.photoUrl;
-    if (!url || url.includes('placeholder')) return '/athlete-placeholder.svg';
-    if (url.startsWith('http')) return url;
-    if (url.startsWith('/')) return 'http://localhost:8080' + url;
-    return url;
+    return this.photos.photo(a?.photoUrl, a?.name);
   }
 
   onImgError(e: Event): void {
-    const img = e.target as HTMLImageElement;
-    const fallback = '/athlete-placeholder.svg';
-    if (img.getAttribute('src') !== fallback) img.src = fallback;
+    this.photos.onImgError(e);
   }
 
   wins(a: any): number { return a?.record?.wins ?? a?.wins ?? 0; }

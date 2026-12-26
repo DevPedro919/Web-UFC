@@ -1,6 +1,7 @@
 package com.ufc.analytics.shared.service;
 
 import com.ufc.analytics.api.v1.dto.ApiResponse;
+import com.ufc.analytics.api.v1.dto.DtoMapper;
 import com.ufc.analytics.shared.domain.Athlete;
 import com.ufc.analytics.shared.domain.AthleteValence;
 import com.ufc.analytics.shared.domain.RankingEntry;
@@ -507,6 +508,7 @@ public class RankingService {
                 a != null ? a.getName() : null,
                 a != null ? a.getNickname() : null,
                 a != null ? a.getNationality() : null,
+                a != null ? DtoMapper.resolvePhoto(a.getPhotoUrl(), a.getPhotoLicense()) : null,
                 new ApiResponse.ProvenanceDto(r.getSourceName(), r.getSourceUrl(), r.getCollectedAt(), r.getValidatedAt())
         );
     }
@@ -526,6 +528,7 @@ public class RankingService {
             String athleteName,
             String athleteNickname,
             String athleteNationality,
+            String athletePhotoUrl,
             ApiResponse.ProvenanceDto provenance
     ) {}
 

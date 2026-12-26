@@ -11,6 +11,8 @@ const DICT: Record<AppLang, Record<string, string>> = {
     'nav.rankings': 'Rankings',
     'nav.apiStatus': 'Status da API',
     'nav.pastEvents': 'Eventos Anteriores',
+    'nav.nextFights': 'Próximas Lutas',
+    'nav.predictions': 'Palpites',
     'nav.active': 'Ativo',
     'nav.brandTag': 'Inteligência em combate',
     'nav.version': 'Versão 1.0',
@@ -45,6 +47,8 @@ const DICT: Record<AppLang, Record<string, string>> = {
     'nav.rankings': 'Rankings',
     'nav.apiStatus': 'API Status',
     'nav.pastEvents': 'Past Events',
+    'nav.nextFights': 'Next Fights',
+    'nav.predictions': 'Predictions',
     'nav.active': 'Live',
     'nav.brandTag': 'Combat intelligence',
     'nav.version': 'Version 1.0',
@@ -103,6 +107,8 @@ export class I18nService {
       'saved-cards': 'nav.savedCards',
       rankings: 'nav.rankings',
       'past-events': 'nav.pastEvents',
+      'next-fights': 'nav.nextFights',
+      'predictions': 'nav.predictions',
       'api-status': 'nav.apiStatus',
     };
     return map[id] ? this.t(map[id]) : fallback;

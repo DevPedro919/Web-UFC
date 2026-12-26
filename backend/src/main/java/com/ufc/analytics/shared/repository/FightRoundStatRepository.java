@@ -10,6 +10,7 @@ import org.springframework.data.repository.query.Param;
 public interface FightRoundStatRepository extends JpaRepository<FightRoundStat, Long> {
     List<FightRoundStat> findByFightRecordPublicIdOrderByRoundNumberAsc(String fightRecordPublicId);
     List<FightRoundStat> findByFightRecordAthletePublicId(String athletePublicId);
+    List<FightRoundStat> findByFightRecordIdIn(List<Long> fightRecordIds);
 
     @Modifying
     @Query("delete from FightRoundStat r where r.fightRecord.athlete.id in :athleteIds")

@@ -436,3 +436,11 @@
   .theme-label { display: none; }
   .theme-toggle { padding: 0 10px; }
 }
+
+@media print {
+  .sidebar, .topbar { display: none !important; }
+  .main { margin-left: 0 !important; background: #fff !important; min-height: auto; }
+  .app-shell.collapsed .main { margin-left: 0 !important; }
+  .content { padding: 0 !important; max-width: none !important; background: #fff !important; }
+  .app-shell { background: #fff !important; }
+}

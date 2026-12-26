@@ -1,0 +1,51 @@
+<section class="belts-page">
+  <header class="hero">
+    <p class="kicker">História do UFC</p>
+    <h2>Linha do Tempo do <span class="accent">Cinturão</span></h2>
+    <p class="lead">Cada reinado por categoria: quem tomou o cinturão de quem, quantas defesas e quanto tempo durou.</p>
+  </header>
+
+  @if (loading()) {
+    <p class="muted">Carregando...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <div class="divisions">
+      @for (d of divisions(); track d) {
+        <button type="button" [class.active]="selected() === d" (click)="selected.set(d)">{{ d }}</button>
+      }
+    </div>
+
+    @if (!reigns().length) {
+      <p class="muted">Sem disputas de cinturão registradas nessa categoria.</p>
+    } @else {
+      <ol class="timeline">
+        @for (r of reigns(); track $index) {
+          <li class="reign" [class.current]="r.current && !r.endedAt">
+            <span class="dot">{{ r.current && !r.endedAt ? '🏆' : '•' }}</span>
+            <img [src]="photo(r)" [alt]="r.champion" loading="lazy" (error)="onImgError($event)" />
+            <div class="reign-main">
+              <div class="reign-head">
+                @if (r.championPublicId) {
+                  <a [routerLink]="['/fighters', r.championPublicId]"><strong>{{ r.champion }}</strong></a>
+                } @else {
+                  <strong>{{ r.champion }}</strong>
+                }
+                @if (r.current && !r.endedAt) { <span class="badge">Campeão atual</span> }
+                @if (r.promotedToUndisputed) { <span class="badge">Interino → Linear</span> }
+                @else if (r.interim) { <span class="badge">Interino</span> }
+                <span class="defenses">{{ r.defenses }} {{ r.defenses === 1 ? 'defesa' : 'defesas' }}</span>
+              </div>
+              <small>
+                Conquistou em {{ r.wonAt }} contra {{ r.wonAgainst }} ({{ r.wonEvent }})
+                @if (r.endedAt) { · perdeu em {{ r.endedAt }} para {{ r.lostTo }} }
+                @if (reignDays(r) !== null) { · {{ reignDays(r) }} dias de reinado }
+                @if (r.note) { <br />{{ r.note }} }
+              </small>
+            </div>
+          </li>
+        }
+      </ol>
+    }
+  }
+</section>
